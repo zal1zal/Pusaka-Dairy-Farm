@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": "example-review-002",
+      "text": "Pengiriman lama dan kemasan rusak.",
+      "label": "negative",
+      "confidence": 0.93,
+      "benefit_topics": [],
+      "created_at": "2026-12-07T11:00:00+07:00",
+      "priority_level": "high",
+      "alert_reason": "Negative sentiment requires follow-up"
+    }
+  ],
+  "meta": {
+    "request_id": "example-request-004",
+    "latency_ms": 15.0,
+    "fallback_used": false,
+    "model_version": "example-v1"
+  }
+}

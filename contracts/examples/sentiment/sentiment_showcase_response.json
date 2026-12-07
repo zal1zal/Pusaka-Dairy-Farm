@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": "example-review-001",
+      "text": "Rasanya enak dan anak saya suka.",
+      "label": "positive",
+      "confidence": 0.94,
+      "benefit_topics": ["rasa"],
+      "created_at": "2026-12-07T10:00:00+07:00"
+    }
+  ],
+  "meta": {
+    "request_id": "example-request-003",
+    "latency_ms": 15.0,
+    "fallback_used": false,
+    "model_version": "example-v1"
+  }
+}
