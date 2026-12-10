@@ -1,0 +1,103 @@
+{
+  "umkm_profile": {
+    "name": "Pusaka Dairy Farm",
+    "location": "Bandung, Jawa Barat",
+    "product_category": "Susu Kambing Pasteurisasi Beku",
+    "production_source": "Peternakan sendiri",
+    "marketplaces": {
+      "shopee": "https://shopee.co.id/pusakadairyfarm",
+      "tokopedia": "https://www.tokopedia.com/pusakadairyfarm"
+    },
+    "notes": "Harga dan tautan produk di bawah ini adalah struktur awal katalog untuk pengembangan MVP; sesuaikan kembali dengan daftar harga resmi dari pemilik UMKM sebelum rilis final."
+  },
+  "products": [
+    {
+      "id": "pdf-goat-250ml",
+      "name": "Susu Kambing Pasteurisasi Beku Original 250 ml",
+      "category": "Konsumsi Harian",
+      "volume_ml": 250,
+      "packaging": "Botol food-grade tersegel (kondisi beku)",
+      "price_idr": 25000,
+      "price_note": "Harga referensi awal; konfirmasi ulang dengan pemilik UMKM",
+      "target_audience": [
+        "Keluarga dan dewasa yang ingin mencoba varian ukuran praktis",
+        "Konsumsi rutin harian 1 botol per sajian"
+      ],
+      "highlights": [
+        "Dipasteurisasi dan langsung dibekukan untuk menjaga kesegaran tanpa pengawet",
+        "Sumber protein hewani, kalsium, dan nutrisi alami susu kambing"
+      ],
+      "storage": "Simpan di freezer (-18°C). Setelah dicairkan di kulkas bawah (chiller), habiskan dalam 24–48 jam.",
+      "marketplace_links": {
+        "shopee": "https://shopee.co.id/pusakadairyfarm",
+        "tokopedia": "https://www.tokopedia.com/pusakadairyfarm"
+      }
+    },
+    {
+      "id": "pdf-goat-500ml",
+      "name": "Susu Kambing Pasteurisasi Beku Original 500 ml",
+      "category": "Paket Keluarga",
+      "volume_ml": 500,
+      "packaging": "Botol food-grade tersegel (kondisi beku)",
+      "price_idr": 45000,
+      "price_note": "Harga referensi awal; konfirmasi ulang dengan pemilik UMKM",
+      "target_audience": [
+        "Ibu-ibu dan keluarga untuk stok konsumsi beberapa hari",
+        "Konsumen rutin yang menjaga asupan nutrisi tulang, sendi, dan vitalitas"
+      ],
+      "highlights": [
+        "Lebih hemat untuk konsumsi keluarga",
+        "Diproses higienis dari peternakan sendiri tanpa tambahan gula atau pengawet"
+      ],
+      "storage": "Simpan di freezer (-18°C). Cairkan bertahap di chiller sebelum dikonsumsi.",
+      "marketplace_links": {
+        "shopee": "https://shopee.co.id/pusakadairyfarm",
+        "tokopedia": "https://www.tokopedia.com/pusakadairyfarm"
+      }
+    },
+    {
+      "id": "pdf-goat-pack-4",
+      "name": "Paket Hemat Mingguan (4 x 250 ml)",
+      "category": "Paket Bundling",
+      "volume_ml": 1000,
+      "packaging": "4 botol @250 ml dengan kemasan insulasi dingin",
+      "price_idr": 95000,
+      "price_note": "Harga referensi awal; konfirmasi ulang dengan pemilik UMKM",
+      "target_audience": [
+        "Pelanggan yang ingin menjaga konsistensi asupan nutrisi selama 1 minggu",
+        "Pembeli baru dari Meta Ads yang ingin mencoba paket hemat"
+      ],
+      "highlights": [
+        "Porsi pas per botol sehingga sisa botol lain tetap beku sempurna di freezer",
+        "Cocok untuk pengiriman jarak dekat/instan dengan ice pack"
+      ],
+      "storage": "Masukkan langsung ke freezer setelah paket diterima.",
+      "marketplace_links": {
+        "shopee": "https://shopee.co.id/pusakadairyfarm",
+        "tokopedia": "https://www.tokopedia.com/pusakadairyfarm"
+      }
+    },
+    {
+      "id": "pdf-goat-pet-250ml",
+      "name": "Susu Kambing Pasteurisasi Beku untuk Hewan Peliharaan (250 ml)",
+      "category": "Pet Care",
+      "volume_ml": 250,
+      "packaging": "Botol food-grade tersegel (kondisi beku)",
+      "price_idr": 22000,
+      "price_note": "Harga referensi awal; konfirmasi ulang dengan pemilik UMKM",
+      "target_audience": [
+        "Pemilik hewan peliharaan (kucing/anjing) dan pet store owner"
+      ],
+      "highlights": [
+        "Tanpa tambahan gula, perasa, atau pengawet sehingga aman sebagai pelengkap nutrisi hewan peliharaan",
+        "Mendukung hidrasi dan nafsu makan hewan peliharaan (berikan dalam porsi wajar)"
+      ],
+      "storage": "Simpan di freezer (-18°C). Sajikan dalam suhu ruang atau sedikit hangat, jangan mendidih.",
+      "marketplace_links": {
+        "shopee": "https://shopee.co.id/pusakadairyfarm",
+        "tokopedia": "https://www.tokopedia.com/pusakadairyfarm"
+      }
+    }
+  ]
+}
+
