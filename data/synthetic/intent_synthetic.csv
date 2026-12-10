@@ -1,0 +1,721 @@
+text,intent,template_family,source
+Sehari minum susu kambing berapa kali,dosage_and_serving_guide,dosage_and_serving_guide-00,synthetic_template
+Apakah susu kambing baik untuk menjaga kesehatan sendi dong,nutrition_education,nutrition_education-15,synthetic_template
+"Min, resepkan obat untuk asma saya",medical_restricted,medical_restricted-18,synthetic_template
+"Kak, beli lewat marketplace bisa ya",purchase_and_order_info,purchase_and_order_info-05,synthetic_template
+"Halo kak, pengobatan tuberkulosis pakai susu kambing bagaimana",medical_restricted,medical_restricted-23,synthetic_template
+Pilihan paket susu kambingnya apa saja,product_package_recommendation,product_package_recommendation-05,synthetic_template
+"Permisi, mobil saya mogok, bengkel terdekat di mana ya?",out_of_context,out_of_context-21,synthetic_template
+"Kak, saya ragu ambil paket kecil atau besar, sarannya apa?",product_package_recommendation,product_package_recommendation-25,synthetic_template
+"Kak, rekomendasi paket untuk tiga orang di rumah",product_package_recommendation,product_package_recommendation-26,synthetic_template
+"Kak, paket apa yang pas buat konsumsi tiap hari dong",product_package_recommendation,product_package_recommendation-21,synthetic_template
+"Kak, berapa takaran untuk satu kali minum",dosage_and_serving_guide,dosage_and_serving_guide-05,synthetic_template
+"Halo kak, tokonya ada di shopee atau tokopedia dong",purchase_and_order_info,purchase_and_order_info-21,synthetic_template
+"Kak, berapa hasil akar kuadrat dari seratus",out_of_context,out_of_context-27,synthetic_template
+"Halo kak, apakah susu kambing baik untuk menjaga kesehatan sendi ya?",nutrition_education,nutrition_education-15,synthetic_template
+"Kak, takaran untuk anak sama orang dewasa beda tidak?",dosage_and_serving_guide,dosage_and_serving_guide-26,synthetic_template
+"Permisi, apakah susu kambing menyembuhkan sesak napas?",medical_restricted,medical_restricted-29,synthetic_template
+"Min, jelaskan soal nutrisi susu kambing secara umum",nutrition_education,nutrition_education-27,synthetic_template
+Dosis susu kambing untuk menyembuhkan asma berapa dong,medical_restricted,medical_restricted-25,synthetic_template
+"Saya mau stok di rumah, paket apa yang disarankan?",product_package_recommendation,product_package_recommendation-04,synthetic_template
+"Permisi, cara buat susu kambingnya tinggal seduh saja ya?",dosage_and_serving_guide,dosage_and_serving_guide-18,synthetic_template
+"Permisi, paket untuk langganan rutin ada tidak",product_package_recommendation,product_package_recommendation-29,synthetic_template
+"Halo kak, keluhan pernapasan saya bisa sembuh total dengan susu kambing?",medical_restricted,medical_restricted-13,synthetic_template
+Paket mana yang paling banyak dipilih pembeli,product_package_recommendation,product_package_recommendation-15,synthetic_template
+"Halo kak, cara menyajikan susu kambing biar tidak amis bagaimana?",dosage_and_serving_guide,dosage_and_serving_guide-28,synthetic_template
+"Kak, ada garansi kalau paket rusak saat pengiriman ya?",purchase_and_order_info,purchase_and_order_info-28,synthetic_template
+"Halo kak, susu kambing bagus untuk stamina karena apa",nutrition_education,nutrition_education-09,synthetic_template
+"Min, pengobatan tuberkulosis pakai susu kambing bagaimana?",medical_restricted,medical_restricted-23,synthetic_template
+"Halo kak, susu kambingnya diseduh air panas atau hangat?",dosage_and_serving_guide,dosage_and_serving_guide-06,synthetic_template
+"Halo kak, kalau mau order sekarang masih bisa?",purchase_and_order_info,purchase_and_order_info-22,synthetic_template
+"Permisi, anak boleh minum berapa gelas sehari",dosage_and_serving_guide,dosage_and_serving_guide-07,synthetic_template
+Sehari minum susu kambing berapa kali ya?,dosage_and_serving_guide,dosage_and_serving_guide-00,synthetic_template
+"Permisi, susu kambingnya diseduh air panas atau hangat?",dosage_and_serving_guide,dosage_and_serving_guide-06,synthetic_template
+"Min, kandungan gizinya susu kambing lengkap tidak",nutrition_education,nutrition_education-08,synthetic_template
+"Permisi, mobil saya mogok, bengkel terdekat di mana dong",out_of_context,out_of_context-21,synthetic_template
+"Kak, rekomendasi paket untuk keluarga dong?",product_package_recommendation,product_package_recommendation-01,synthetic_template
+"Halo kak, manfaat susu kambing untuk daya tahan tubuh bagaimana?",nutrition_education,nutrition_education-21,synthetic_template
+"Kak, susu kambing boleh dicampur ke minuman lain dong",dosage_and_serving_guide,dosage_and_serving_guide-29,synthetic_template
+"Halo kak, ada promo untuk pembelian susu kambing tidak dong",purchase_and_order_info,purchase_and_order_info-10,synthetic_template
+Paket apa yang cocok untuk anak di rumah ya?,product_package_recommendation,product_package_recommendation-09,synthetic_template
+"Kak, buatkan puisi tentang senja",out_of_context,out_of_context-22,synthetic_template
+Tokonya ada di shopee atau tokopedia?,purchase_and_order_info,purchase_and_order_info-21,synthetic_template
+"Kalau baru mulai, minumnya berapa dulu ya?",dosage_and_serving_guide,dosage_and_serving_guide-09,synthetic_template
+"Halo kak, paket keluarga sama paket pemula bedanya apa?",product_package_recommendation,product_package_recommendation-19,synthetic_template
+"Min, rekomendasi kemasan untuk stok mingguan",product_package_recommendation,product_package_recommendation-17,synthetic_template
+"Permisi, berapa hasil akar kuadrat dari seratus",out_of_context,out_of_context-27,synthetic_template
+"Min, ada promo untuk pembelian susu kambing tidak",purchase_and_order_info,purchase_and_order_info-10,synthetic_template
+"Permisi, susu kambing untuk terapi penyakit pernapasan?",medical_restricted,medical_restricted-28,synthetic_template
+"Permisi, kalau diminum berdua, paketnya ambil yang mana ya?",product_package_recommendation,product_package_recommendation-08,synthetic_template
+"Halo kak, motor matic brebet itu kenapa ya?",out_of_context,out_of_context-06,synthetic_template
+"Min, susu kambing mengobati penyakit apa saja",medical_restricted,medical_restricted-20,synthetic_template
+"Halo kak, takaran air untuk menyeduh berapa banyak ya?",dosage_and_serving_guide,dosage_and_serving_guide-13,synthetic_template
+"Min, paket untuk langganan rutin ada tidak",product_package_recommendation,product_package_recommendation-29,synthetic_template
+"Kak, vitamin apa saja yang ada di susu kambing ya?",nutrition_education,nutrition_education-05,synthetic_template
+Motor matic brebet itu kenapa ya?,out_of_context,out_of_context-06,synthetic_template
+"Halo kak, ada diskon kalau beli banyak dong",purchase_and_order_info,purchase_and_order_info-17,synthetic_template
+Buatkan kode python untuk sorting data?,out_of_context,out_of_context-00,synthetic_template
+"Halo kak, link pembelian susu kambingnya mana",purchase_and_order_info,purchase_and_order_info-08,synthetic_template
+"Halo kak, rekomendasi paket untuk keluarga dong ya?",product_package_recommendation,product_package_recommendation-01,synthetic_template
+"Kak, prakiraan cuaca minggu ini bagaimana ya?",out_of_context,out_of_context-19,synthetic_template
+"Permisi, ada pilihan paket bundel tidak ya?",product_package_recommendation,product_package_recommendation-22,synthetic_template
+"Permisi, bagaimana kandungan lemak susu kambing dibanding susu sapi?",nutrition_education,nutrition_education-20,synthetic_template
+"Permisi, saya nyeri dada, susu kambing bisa menyembuhkan",medical_restricted,medical_restricted-21,synthetic_template
+"Permisi, boleh diminum sebelum tidur tidak?",dosage_and_serving_guide,dosage_and_serving_guide-17,synthetic_template
+"Halo kak, apa manfaat minum susu kambing secara rutin dong",nutrition_education,nutrition_education-29,synthetic_template
+"Halo kak, paket mana yang paling pas untuk konsumsi sebulan ya?",product_package_recommendation,product_package_recommendation-03,synthetic_template
+"Min, susu kambingnya diseduh air panas atau hangat?",dosage_and_serving_guide,dosage_and_serving_guide-06,synthetic_template
+"Min, kopi susu gula aren cara buatnya bagaimana ya?",out_of_context,out_of_context-08,synthetic_template
+Cuaca besok di jakarta bagaimana,out_of_context,out_of_context-02,synthetic_template
+Ada promo untuk pembelian susu kambing tidak,purchase_and_order_info,purchase_and_order_info-10,synthetic_template
+"Min, rekomendasi paket untuk keluarga dong",product_package_recommendation,product_package_recommendation-01,synthetic_template
+"Halo kak, paket apa yang pas buat konsumsi tiap hari?",product_package_recommendation,product_package_recommendation-21,synthetic_template
+Cara menyeduh susu kambing yang benar bagaimana ya?,dosage_and_serving_guide,dosage_and_serving_guide-02,synthetic_template
+"Permisi, ongkirnya berapa kalau kirim ke alamat saya dong",purchase_and_order_info,purchase_and_order_info-04,synthetic_template
+"Permisi, buatkan puisi tentang senja",out_of_context,out_of_context-22,synthetic_template
+"Permisi, tempat penginapan murah di jogja di mana?",out_of_context,out_of_context-28,synthetic_template
+"Kak, diagnosis penyakit saya dari gejala ini apa dong",medical_restricted,medical_restricted-07,synthetic_template
+"Permisi, berapa sendok untuk segelas susu kambing dong",dosage_and_serving_guide,dosage_and_serving_guide-22,synthetic_template
+Susu kambing boleh dicampur ke minuman lain dong,dosage_and_serving_guide,dosage_and_serving_guide-29,synthetic_template
+Harga susu kambingnya berapa?,purchase_and_order_info,purchase_and_order_info-00,synthetic_template
+Rekomendasi paket untuk tiga orang di rumah?,product_package_recommendation,product_package_recommendation-26,synthetic_template
+"Min, kalau mau order sekarang masih bisa?",purchase_and_order_info,purchase_and_order_info-22,synthetic_template
+"Kak, mau beli susu kambing, caranya bagaimana ya?",purchase_and_order_info,purchase_and_order_info-15,synthetic_template
+Paket mana yang paling pas untuk konsumsi sebulan ya?,product_package_recommendation,product_package_recommendation-03,synthetic_template
+Cara menyajikan susu kambing biar tidak amis bagaimana dong,dosage_and_serving_guide,dosage_and_serving_guide-28,synthetic_template
+Berapa takaran untuk satu kali minum,dosage_and_serving_guide,dosage_and_serving_guide-05,synthetic_template
+"Halo kak, berapa dosis obat untuk penyakit paru-paru saya?",medical_restricted,medical_restricted-04,synthetic_template
+"Kak, mau beli susu kambing, caranya bagaimana",purchase_and_order_info,purchase_and_order_info-15,synthetic_template
+"Kak, tugas sejarah saya tolong kerjakan dong",out_of_context,out_of_context-11,synthetic_template
+"Halo kak, stok susu kambing masih ada tidak dong",purchase_and_order_info,purchase_and_order_info-02,synthetic_template
+Susu kambing itu sumber kalsium yang baik bukan dong,nutrition_education,nutrition_education-19,synthetic_template
+"Kak, zat gizi apa saja di dalam susu kambing?",nutrition_education,nutrition_education-23,synthetic_template
+"Halo kak, apakah susu kambing baik untuk menjaga kesehatan sendi",nutrition_education,nutrition_education-15,synthetic_template
+Manfaat susu kambing untuk daya tahan tubuh bagaimana dong,nutrition_education,nutrition_education-21,synthetic_template
+"Halo kak, saya ragu ambil paket kecil atau besar, sarannya apa dong",product_package_recommendation,product_package_recommendation-25,synthetic_template
+"Kak, bisa bayar di tempat tidak ya?",purchase_and_order_info,purchase_and_order_info-12,synthetic_template
+"Halo kak, cara beli susu kambing untuk dikirim ke rumah ya?",purchase_and_order_info,purchase_and_order_info-27,synthetic_template
+"Kak, takaran air untuk menyeduh berapa banyak dong",dosage_and_serving_guide,dosage_and_serving_guide-13,synthetic_template
+Susu kambing membantu kebutuhan kalsium harian tidak dong,nutrition_education,nutrition_education-28,synthetic_template
+"Permisi, rekomendasikan paket yang hemat untuk keluarga ya?",product_package_recommendation,product_package_recommendation-07,synthetic_template
+"Kak, kalau diminum berdua, paketnya ambil yang mana",product_package_recommendation,product_package_recommendation-08,synthetic_template
+"Kak, susu kambing bagus untuk stamina karena apa ya?",nutrition_education,nutrition_education-09,synthetic_template
+"Permisi, buatkan esai tentang perang dunia kedua ya?",out_of_context,out_of_context-07,synthetic_template
+"Halo kak, jadwal pertandingan sepak bola malam ini",out_of_context,out_of_context-13,synthetic_template
+"Min, apa bedanya nutrisi susu kambing dengan susu sapi",nutrition_education,nutrition_education-04,synthetic_template
+"Min, siapa presiden yang akan menang pemilu nanti dong",out_of_context,out_of_context-01,synthetic_template
+"Halo kak, jelaskan teori relativitas einstein dong",out_of_context,out_of_context-09,synthetic_template
+"Kak, stok paket susu kambing hari ini ready ya?",purchase_and_order_info,purchase_and_order_info-13,synthetic_template
+Pembayaran pakai e-wallet bisa tidak ya?,purchase_and_order_info,purchase_and_order_info-23,synthetic_template
+"Min, cuaca besok di jakarta bagaimana",out_of_context,out_of_context-02,synthetic_template
+"Min, paket yang cocok untuk hadiah orang tua apa dong",product_package_recommendation,product_package_recommendation-24,synthetic_template
+"Min, susu kambing diminum saat perut kosong boleh ya?",dosage_and_serving_guide,dosage_and_serving_guide-21,synthetic_template
+"Permisi, kalau mau lebih kental takarannya ditambah ya?",dosage_and_serving_guide,dosage_and_serving_guide-19,synthetic_template
+"Kak, biaya kirim susu kambingnya berapa dong",purchase_and_order_info,purchase_and_order_info-20,synthetic_template
+Susu kambing mengandung protein apa saja ya?,nutrition_education,nutrition_education-01,synthetic_template
+"Halo kak, minum dua kali sehari itu kebanyakan tidak",dosage_and_serving_guide,dosage_and_serving_guide-27,synthetic_template
+"Kak, susu kambingnya diseduh air panas atau hangat?",dosage_and_serving_guide,dosage_and_serving_guide-06,synthetic_template
+"Kak, saya nyeri dada, susu kambing bisa menyembuhkan ya?",medical_restricted,medical_restricted-21,synthetic_template
+"Kak, cuaca besok di jakarta bagaimana ya?",out_of_context,out_of_context-02,synthetic_template
+"Halo kak, cara beli susu kambing untuk dikirim ke rumah?",purchase_and_order_info,purchase_and_order_info-27,synthetic_template
+Kemasan susu kambingnya ada ukuran apa saja?,product_package_recommendation,product_package_recommendation-23,synthetic_template
+"Permisi, ongkirnya berapa kalau kirim ke alamat saya",purchase_and_order_info,purchase_and_order_info-04,synthetic_template
+"Permisi, kemasan apa saja yang tersedia untuk susu kambingnya?",product_package_recommendation,product_package_recommendation-12,synthetic_template
+Jelaskan soal nutrisi susu kambing secara umum,nutrition_education,nutrition_education-27,synthetic_template
+"Min, kalau baru pertama coba, ambil paket yang mana?",product_package_recommendation,product_package_recommendation-02,synthetic_template
+"Kak, susu kambing boleh dicampur madu tidak dong",dosage_and_serving_guide,dosage_and_serving_guide-10,synthetic_template
+"Kak, penderita ginjal boleh minum susu kambing untuk pengobatan dong",medical_restricted,medical_restricted-09,synthetic_template
+Jadwal pertandingan sepak bola malam ini,out_of_context,out_of_context-13,synthetic_template
+"Halo kak, harga per paketnya berapa ya",purchase_and_order_info,purchase_and_order_info-16,synthetic_template
+"Kak, film terbaru yang seru apa ya?",out_of_context,out_of_context-12,synthetic_template
+"Min, berapa lama susu kambing tahan setelah kemasan dibuka",dosage_and_serving_guide,dosage_and_serving_guide-12,synthetic_template
+"Kak, apakah susu kambing menyembuhkan sesak napas?",medical_restricted,medical_restricted-29,synthetic_template
+"Min, saya sesak napas, susu kambing bisa jadi obat?",medical_restricted,medical_restricted-02,synthetic_template
+Ada pilihan paket bundel tidak?,product_package_recommendation,product_package_recommendation-22,synthetic_template
+"Permisi, susu kambing mengobati penyakit apa saja?",medical_restricted,medical_restricted-20,synthetic_template
+"Permisi, zat gizi apa saja di dalam susu kambing dong",nutrition_education,nutrition_education-23,synthetic_template
+"Halo kak, cara pesan susu kambing bagaimana dong",purchase_and_order_info,purchase_and_order_info-01,synthetic_template
+"Halo kak, susu kambing cocok untuk asupan nutrisi keluarga karena apa",nutrition_education,nutrition_education-24,synthetic_template
+"Permisi, rekomendasi hotel untuk liburan di bali dong",out_of_context,out_of_context-05,synthetic_template
+"Halo kak, susu kambingnya diseduh air panas atau hangat",dosage_and_serving_guide,dosage_and_serving_guide-06,synthetic_template
+"Permisi, susu kambing bisa jadi terapi medis penyakit jantung koroner",medical_restricted,medical_restricted-17,synthetic_template
+"Halo kak, script javascript untuk website saya?",out_of_context,out_of_context-18,synthetic_template
+"Kak, stok susu kambing masih ada tidak dong",purchase_and_order_info,purchase_and_order_info-02,synthetic_template
+Tugas sejarah saya tolong kerjakan ya?,out_of_context,out_of_context-11,synthetic_template
+"Permisi, orang tua minumnya berapa kali sehari ya?",dosage_and_serving_guide,dosage_and_serving_guide-20,synthetic_template
+"Halo kak, berapa takaran untuk satu kali minum",dosage_and_serving_guide,dosage_and_serving_guide-05,synthetic_template
+"Kak, berapa dosis obat untuk penyakit paru-paru saya dong",medical_restricted,medical_restricted-04,synthetic_template
+"Min, investasi kripto yang bagus apa dong",out_of_context,out_of_context-10,synthetic_template
+"Kak, susu kambing bisa jadi terapi medis penyakit jantung koroner ya?",medical_restricted,medical_restricted-17,synthetic_template
+"Permisi, takaran susu kambing per gelas berapa sendok ya?",dosage_and_serving_guide,dosage_and_serving_guide-01,synthetic_template
+"Kak, kirim ke kecamatan saya bisa tidak",purchase_and_order_info,purchase_and_order_info-19,synthetic_template
+Kalau mau lebih kental takarannya ditambah ya ya?,dosage_and_serving_guide,dosage_and_serving_guide-19,synthetic_template
+"Kak, gejala penyakit saya ini tanda apa?",medical_restricted,medical_restricted-16,synthetic_template
+"Kak, tolong pilihkan paket susu kambing yang sesuai",product_package_recommendation,product_package_recommendation-20,synthetic_template
+"Permisi, paket terbesar isinya bagaimana?",product_package_recommendation,product_package_recommendation-13,synthetic_template
+"Permisi, kopi susu gula aren cara buatnya bagaimana dong",out_of_context,out_of_context-08,synthetic_template
+Cara checkout susu kambingnya bagaimana?,purchase_and_order_info,purchase_and_order_info-11,synthetic_template
+"Kak, keluhan pernapasan saya bisa sembuh total dengan susu kambing",medical_restricted,medical_restricted-13,synthetic_template
+Buatkan kode python untuk sorting data dong,out_of_context,out_of_context-00,synthetic_template
+"Min, susu kambing untuk pengobatan stroke bagaimana?",medical_restricted,medical_restricted-14,synthetic_template
+"Kak, waktu terbaik minum susu kambing kapan dong",dosage_and_serving_guide,dosage_and_serving_guide-15,synthetic_template
+"Halo kak, berapa lama pengirimannya sampai?",purchase_and_order_info,purchase_and_order_info-09,synthetic_template
+"Permisi, susu kambing untuk terapi penyakit pernapasan ya?",medical_restricted,medical_restricted-28,synthetic_template
+"Permisi, paket susu kambing untuk pemakaian rutin yang mana dong",product_package_recommendation,product_package_recommendation-11,synthetic_template
+"Halo kak, kandungan proteinnya berapa persen susu kambing itu dong",nutrition_education,nutrition_education-26,synthetic_template
+"Kak, susu kambing untuk pengobatan stroke bagaimana dong",medical_restricted,medical_restricted-14,synthetic_template
+"Halo kak, dosis susu kambing untuk menyembuhkan asma berapa",medical_restricted,medical_restricted-25,synthetic_template
+"Permisi, apa kandungan utama dalam segelas susu kambing ya?",nutrition_education,nutrition_education-10,synthetic_template
+Susu kambing bisa menyembuhkan asma tidak,medical_restricted,medical_restricted-00,synthetic_template
+"Halo kak, minum susu kambing tiap hari boleh tidak",dosage_and_serving_guide,dosage_and_serving_guide-14,synthetic_template
+"Halo kak, kalau mau lebih kental takarannya ditambah ya ya?",dosage_and_serving_guide,dosage_and_serving_guide-19,synthetic_template
+"Min, cara pesan susu kambing bagaimana ya?",purchase_and_order_info,purchase_and_order_info-01,synthetic_template
+"Min, kemasan apa saja yang tersedia untuk susu kambingnya",product_package_recommendation,product_package_recommendation-12,synthetic_template
+"Permisi, apa saja gizi yang didapat dari susu kambing",nutrition_education,nutrition_education-18,synthetic_template
+"Kak, ada diskon kalau beli banyak?",purchase_and_order_info,purchase_and_order_info-17,synthetic_template
+"Kak, wisata pantai yang bagus di mana dong",out_of_context,out_of_context-15,synthetic_template
+"Kak, saya kena ispa, susu kambing bisa mengobati dong",medical_restricted,medical_restricted-11,synthetic_template
+"Kak, ada paket coba dulu untuk yang baru mulai?",product_package_recommendation,product_package_recommendation-14,synthetic_template
+Susu kambing untuk pengobatan stroke bagaimana dong,medical_restricted,medical_restricted-14,synthetic_template
+"Halo kak, cara daftar kuliah di luar negeri?",out_of_context,out_of_context-24,synthetic_template
+"Kak, apa manfaat minum susu kambing secara rutin ya?",nutrition_education,nutrition_education-29,synthetic_template
+"Halo kak, susu kambing menyembuhkan hipertensi ya?",medical_restricted,medical_restricted-10,synthetic_template
+"Kak, rekomendasi paket untuk keluarga dong",product_package_recommendation,product_package_recommendation-01,synthetic_template
+"Permisi, stoknya terbatas tidak susu kambingnya",purchase_and_order_info,purchase_and_order_info-24,synthetic_template
+"Kak, stok susu kambing masih ada tidak?",purchase_and_order_info,purchase_and_order_info-02,synthetic_template
+"Halo kak, apa bedanya nutrisi susu kambing dengan susu sapi",nutrition_education,nutrition_education-04,synthetic_template
+"Kak, dokter bilang saya pneumonia, susu kambing obatnya apa ya?",medical_restricted,medical_restricted-15,synthetic_template
+"Min, boleh diminum sebelum tidur tidak?",dosage_and_serving_guide,dosage_and_serving_guide-17,synthetic_template
+"Permisi, minum dua kali sehari itu kebanyakan tidak ya?",dosage_and_serving_guide,dosage_and_serving_guide-27,synthetic_template
+"Halo kak, paket susu kambing apa yang cocok untuk pemula",product_package_recommendation,product_package_recommendation-00,synthetic_template
+"Min, link pembelian susu kambingnya mana dong",purchase_and_order_info,purchase_and_order_info-08,synthetic_template
+"Kak, apakah susu kambing mengandung lemak?",nutrition_education,nutrition_education-07,synthetic_template
+Cara menanam cabai di pot,out_of_context,out_of_context-29,synthetic_template
+"Permisi, dokter bilang saya pneumonia, susu kambing obatnya apa?",medical_restricted,medical_restricted-15,synthetic_template
+Minum susu kambing pagi atau malam lebih baik?,dosage_and_serving_guide,dosage_and_serving_guide-03,synthetic_template
+Susu kambing bisa menggantikan obat dokter tidak,medical_restricted,medical_restricted-05,synthetic_template
+Tempat penginapan murah di jogja di mana?,out_of_context,out_of_context-28,synthetic_template
+"Permisi, susu kambing untuk terapi penyakit pernapasan",medical_restricted,medical_restricted-28,synthetic_template
+"Permisi, susu kambing mengandung laktosa juga dong",nutrition_education,nutrition_education-13,synthetic_template
+"Min, saya mau beli untuk ibu, paket apa yang cocok",product_package_recommendation,product_package_recommendation-16,synthetic_template
+"Kak, apa keunggulan nutrisi susu kambing",nutrition_education,nutrition_education-25,synthetic_template
+"Kak, harga susu kambingnya berapa ya?",purchase_and_order_info,purchase_and_order_info-00,synthetic_template
+"Min, takaran untuk anak sama orang dewasa beda tidak dong",dosage_and_serving_guide,dosage_and_serving_guide-26,synthetic_template
+"Min, manfaat susu kambing untuk tulang itu bagaimana ya?",nutrition_education,nutrition_education-06,synthetic_template
+"Min, waktu terbaik minum susu kambing kapan",dosage_and_serving_guide,dosage_and_serving_guide-15,synthetic_template
+"Min, susu kambing terapi untuk kanker bisa tidak ya?",medical_restricted,medical_restricted-08,synthetic_template
+"Kak, paket apa yang cocok untuk anak di rumah dong",product_package_recommendation,product_package_recommendation-09,synthetic_template
+Jelaskan manfaat umum minum susu kambing?,nutrition_education,nutrition_education-12,synthetic_template
+"Permisi, harga saham bank hari ini naik tidak?",out_of_context,out_of_context-04,synthetic_template
+"Min, protein susu kambing lebih tinggi dari susu lain ya ya?",nutrition_education,nutrition_education-11,synthetic_template
+Jelaskan manfaat umum minum susu kambing,nutrition_education,nutrition_education-12,synthetic_template
+"Min, rekomendasi paket untuk tiga orang di rumah?",product_package_recommendation,product_package_recommendation-26,synthetic_template
+"Permisi, rekomendasi paket untuk tiga orang di rumah?",product_package_recommendation,product_package_recommendation-26,synthetic_template
+"Permisi, rekomendasi paket untuk keluarga dong dong",product_package_recommendation,product_package_recommendation-01,synthetic_template
+Kalau untuk satu orang saja paketnya yang mana?,product_package_recommendation,product_package_recommendation-18,synthetic_template
+Resep nasi goreng spesial bagaimana dong,out_of_context,out_of_context-16,synthetic_template
+"Kak, pengobatan tuberkulosis pakai susu kambing bagaimana?",medical_restricted,medical_restricted-23,synthetic_template
+"Halo kak, paket mana yang paling pas untuk konsumsi sebulan dong",product_package_recommendation,product_package_recommendation-03,synthetic_template
+Susu kambing bisa menyembuhkan asma tidak ya?,medical_restricted,medical_restricted-00,synthetic_template
+"Kak, cuaca besok di jakarta bagaimana dong",out_of_context,out_of_context-02,synthetic_template
+"Kak, rekomendasikan paket yang hemat untuk keluarga ya?",product_package_recommendation,product_package_recommendation-07,synthetic_template
+Pilihkan paket yang tidak terlalu banyak dulu dong,product_package_recommendation,product_package_recommendation-28,synthetic_template
+"Permisi, pengiriman susu kambing pakai ekspedisi apa",purchase_and_order_info,purchase_and_order_info-25,synthetic_template
+"Min, orang tua minumnya berapa kali sehari dong",dosage_and_serving_guide,dosage_and_serving_guide-20,synthetic_template
+"Kak, siapa pemenang liga champions tahun ini",out_of_context,out_of_context-23,synthetic_template
+"Permisi, harga saham bank hari ini naik tidak ya?",out_of_context,out_of_context-04,synthetic_template
+Vitamin apa saja yang ada di susu kambing,nutrition_education,nutrition_education-05,synthetic_template
+"Kak, saya mau stok di rumah, paket apa yang disarankan ya?",product_package_recommendation,product_package_recommendation-04,synthetic_template
+Cara buat susu kambingnya tinggal seduh saja dong,dosage_and_serving_guide,dosage_and_serving_guide-18,synthetic_template
+"Min, kandungan gizinya susu kambing lengkap tidak dong",nutrition_education,nutrition_education-08,synthetic_template
+Tempat penginapan murah di jogja di mana ya?,out_of_context,out_of_context-28,synthetic_template
+"Min, jadwal pertandingan sepak bola malam ini",out_of_context,out_of_context-13,synthetic_template
+Paket susu kambing apa yang cocok untuk pemula ya?,product_package_recommendation,product_package_recommendation-00,synthetic_template
+"Halo kak, kenapa susu kambing dianggap lebih mudah dicerna dong",nutrition_education,nutrition_education-03,synthetic_template
+"Kak, pilihkan paket yang tidak terlalu banyak dulu",product_package_recommendation,product_package_recommendation-28,synthetic_template
+"Kak, susu kambingnya perlu dimasak dulu tidak?",dosage_and_serving_guide,dosage_and_serving_guide-24,synthetic_template
+"Dokter bilang saya pneumonia, susu kambing obatnya apa dong",medical_restricted,medical_restricted-15,synthetic_template
+Harga susu kambingnya berapa dong,purchase_and_order_info,purchase_and_order_info-00,synthetic_template
+Minum susu kambing pagi atau malam lebih baik dong,dosage_and_serving_guide,dosage_and_serving_guide-03,synthetic_template
+"Min, terjemahkan kalimat ini ke bahasa inggris ya?",out_of_context,out_of_context-26,synthetic_template
+"Kak, siapa pemenang liga champions tahun ini?",out_of_context,out_of_context-23,synthetic_template
+"Kak, resep nasi goreng spesial bagaimana?",out_of_context,out_of_context-16,synthetic_template
+"Permisi, buatkan kode python untuk sorting data?",out_of_context,out_of_context-00,synthetic_template
+Berapa hasil akar kuadrat dari seratus ya?,out_of_context,out_of_context-27,synthetic_template
+"Min, buatkan kode python untuk sorting data?",out_of_context,out_of_context-00,synthetic_template
+"Halo kak, buatkan esai tentang perang dunia kedua ya?",out_of_context,out_of_context-07,synthetic_template
+Susu kambingnya diseduh air panas atau hangat dong,dosage_and_serving_guide,dosage_and_serving_guide-06,synthetic_template
+"Min, harga per paketnya berapa ya ya?",purchase_and_order_info,purchase_and_order_info-16,synthetic_template
+"Min, paket susu kambing apa yang sebaiknya saya ambil ya?",product_package_recommendation,product_package_recommendation-27,synthetic_template
+"Permisi, stok susu kambing masih ada tidak dong",purchase_and_order_info,purchase_and_order_info-02,synthetic_template
+"Kak, pembayarannya bisa transfer tidak ya?",purchase_and_order_info,purchase_and_order_info-06,synthetic_template
+Susu kambing mengandung protein apa saja?,nutrition_education,nutrition_education-01,synthetic_template
+"Halo kak, rekomendasi laptop untuk gaming?",out_of_context,out_of_context-25,synthetic_template
+"Min, paket susu kambing untuk pemakaian rutin yang mana",product_package_recommendation,product_package_recommendation-11,synthetic_template
+"Halo kak, panduan konsumsinya bagaimana ya dong",dosage_and_serving_guide,dosage_and_serving_guide-23,synthetic_template
+"Permisi, apakah susu kambing baik untuk menjaga kesehatan sendi",nutrition_education,nutrition_education-15,synthetic_template
+Berapa sendok untuk segelas susu kambing?,dosage_and_serving_guide,dosage_and_serving_guide-22,synthetic_template
+"Halo kak, ada pilihan paket bundel tidak ya?",product_package_recommendation,product_package_recommendation-22,synthetic_template
+Berapa lama susu kambing tahan setelah kemasan dibuka,dosage_and_serving_guide,dosage_and_serving_guide-12,synthetic_template
+Apa manfaat minum susu kambing secara rutin?,nutrition_education,nutrition_education-29,synthetic_template
+"Min, politik indonesia sekarang bagaimana ya?",out_of_context,out_of_context-17,synthetic_template
+"Min, beli lewat marketplace bisa ya",purchase_and_order_info,purchase_and_order_info-05,synthetic_template
+"Halo kak, ada diskon kalau beli banyak?",purchase_and_order_info,purchase_and_order_info-17,synthetic_template
+Susu kambing terapi untuk kanker bisa tidak,medical_restricted,medical_restricted-08,synthetic_template
+"Halo kak, beli lewat marketplace bisa ya?",purchase_and_order_info,purchase_and_order_info-05,synthetic_template
+"Halo kak, pengiriman ke luar kota bisa tidak dong",purchase_and_order_info,purchase_and_order_info-03,synthetic_template
+"Kak, kenapa susu kambing dianggap lebih mudah dicerna ya?",nutrition_education,nutrition_education-03,synthetic_template
+"Permisi, bagaimana kandungan lemak susu kambing dibanding susu sapi dong",nutrition_education,nutrition_education-20,synthetic_template
+"Halo kak, apakah susu kambing menyembuhkan bronkitis dong",medical_restricted,medical_restricted-12,synthetic_template
+Harga saham bank hari ini naik tidak,out_of_context,out_of_context-04,synthetic_template
+"Halo kak, biaya kirim susu kambingnya berapa?",purchase_and_order_info,purchase_and_order_info-20,synthetic_template
+"Halo kak, ada garansi kalau paket rusak saat pengiriman ya?",purchase_and_order_info,purchase_and_order_info-28,synthetic_template
+"Halo kak, bingung pilih paket, bisa dibantu rekomendasinya ya?",product_package_recommendation,product_package_recommendation-10,synthetic_template
+Susu kambing untuk terapi penyakit pernapasan ya?,medical_restricted,medical_restricted-28,synthetic_template
+Ada pilihan paket bundel tidak,product_package_recommendation,product_package_recommendation-22,synthetic_template
+Pesan susu kambing bisa lewat whatsapp,purchase_and_order_info,purchase_and_order_info-18,synthetic_template
+Apakah susu kambing mengandung lemak,nutrition_education,nutrition_education-07,synthetic_template
+"Halo kak, cara daftar kuliah di luar negeri ya?",out_of_context,out_of_context-24,synthetic_template
+Cara konsumsi susu kambing untuk pemula bagaimana ya?,dosage_and_serving_guide,dosage_and_serving_guide-08,synthetic_template
+"Kak, kalau mau lebih kental takarannya ditambah ya?",dosage_and_serving_guide,dosage_and_serving_guide-19,synthetic_template
+"Permisi, berapa sendok untuk segelas susu kambing",dosage_and_serving_guide,dosage_and_serving_guide-22,synthetic_template
+"Kak, ada paket coba dulu untuk yang baru mulai dong",product_package_recommendation,product_package_recommendation-14,synthetic_template
+"Halo kak, penyakit ginjal saya bisa sembuh dengan susu kambing ya?",medical_restricted,medical_restricted-27,synthetic_template
+"Min, penderita diabetes minum susu kambing bisa sembuh dong",medical_restricted,medical_restricted-19,synthetic_template
+"Min, anak boleh minum berapa gelas sehari",dosage_and_serving_guide,dosage_and_serving_guide-07,synthetic_template
+"Kak, apakah susu kambing menyembuhkan sesak napas ya?",medical_restricted,medical_restricted-29,synthetic_template
+"Kak, saya mau stok di rumah, paket apa yang disarankan dong",product_package_recommendation,product_package_recommendation-04,synthetic_template
+"Permisi, boleh diminum sebelum tidur tidak dong",dosage_and_serving_guide,dosage_and_serving_guide-17,synthetic_template
+"Kak, cara checkout susu kambingnya bagaimana ya?",purchase_and_order_info,purchase_and_order_info-11,synthetic_template
+"Halo kak, paket apa yang pas buat konsumsi tiap hari ya?",product_package_recommendation,product_package_recommendation-21,synthetic_template
+Susu kambing cocok untuk asupan nutrisi keluarga karena apa?,nutrition_education,nutrition_education-24,synthetic_template
+"Permisi, paket mana yang paling banyak dipilih pembeli dong",product_package_recommendation,product_package_recommendation-15,synthetic_template
+"Permisi, cara konsumsi susu kambing untuk pemula bagaimana?",dosage_and_serving_guide,dosage_and_serving_guide-08,synthetic_template
+"Kak, kopi susu gula aren cara buatnya bagaimana?",out_of_context,out_of_context-08,synthetic_template
+"Kak, setelah diseduh harus langsung diminum ya?",dosage_and_serving_guide,dosage_and_serving_guide-25,synthetic_template
+"Kak, pembayarannya bisa transfer tidak",purchase_and_order_info,purchase_and_order_info-06,synthetic_template
+"Min, pesan susu kambing bisa lewat whatsapp ya?",purchase_and_order_info,purchase_and_order_info-18,synthetic_template
+Jadwal pertandingan sepak bola malam ini dong,out_of_context,out_of_context-13,synthetic_template
+Ada pilihan paket bundel tidak ya?,product_package_recommendation,product_package_recommendation-22,synthetic_template
+Pengiriman dari mana susu kambingnya ya?,purchase_and_order_info,purchase_and_order_info-14,synthetic_template
+"Permisi, paket keluarga sama paket pemula bedanya apa?",product_package_recommendation,product_package_recommendation-19,synthetic_template
+"Min, stok susu kambing masih ada tidak dong",purchase_and_order_info,purchase_and_order_info-02,synthetic_template
+"Min, investasi kripto yang bagus apa",out_of_context,out_of_context-10,synthetic_template
+"Kak, pembayaran pakai e-wallet bisa tidak dong",purchase_and_order_info,purchase_and_order_info-23,synthetic_template
+"Permisi, kandungan proteinnya berapa persen susu kambing itu",nutrition_education,nutrition_education-26,synthetic_template
+"Permisi, cara membuat database postgresql",out_of_context,out_of_context-14,synthetic_template
+"Kak, susu kambing bisa menyembuhkan asma tidak ya?",medical_restricted,medical_restricted-00,synthetic_template
+Susu kambing cocok untuk asupan nutrisi keluarga karena apa,nutrition_education,nutrition_education-24,synthetic_template
+"Kak, apakah susu kambing menyembuhkan bronkitis dong",medical_restricted,medical_restricted-12,synthetic_template
+"Min, motor matic brebet itu kenapa ya",out_of_context,out_of_context-06,synthetic_template
+"Min, apakah susu kambing aman sebagai pengganti obat?",medical_restricted,medical_restricted-22,synthetic_template
+"Min, saya terdiagnosis kanker, susu kambing bisa mengobati ya?",medical_restricted,medical_restricted-26,synthetic_template
+"Halo kak, apa saja kandungan nutrisi susu kambing",nutrition_education,nutrition_education-00,synthetic_template
+Pengobatan tuberkulosis pakai susu kambing bagaimana ya?,medical_restricted,medical_restricted-23,synthetic_template
+"Min, pengiriman susu kambing pakai ekspedisi apa ya?",purchase_and_order_info,purchase_and_order_info-25,synthetic_template
+"Kak, kemasan susu kambingnya ada ukuran apa saja",product_package_recommendation,product_package_recommendation-23,synthetic_template
+"Kak, susu kambing aman untuk penderita tbc",medical_restricted,medical_restricted-03,synthetic_template
+"Kak, susu kambing boleh dicampur madu tidak ya?",dosage_and_serving_guide,dosage_and_serving_guide-10,synthetic_template
+"Permisi, susu kambing bagus untuk stamina karena apa ya?",nutrition_education,nutrition_education-09,synthetic_template
+"Min, minum susu kambing pagi atau malam lebih baik ya?",dosage_and_serving_guide,dosage_and_serving_guide-03,synthetic_template
+"Permisi, kopi susu gula aren cara buatnya bagaimana?",out_of_context,out_of_context-08,synthetic_template
+"Halo kak, penyimpanan susu kambing setelah dibuka bagaimana?",dosage_and_serving_guide,dosage_and_serving_guide-11,synthetic_template
+"Halo kak, sebelum makan atau sesudah makan minumnya?",dosage_and_serving_guide,dosage_and_serving_guide-04,synthetic_template
+"Permisi, paket apa yang pas buat konsumsi tiap hari dong",product_package_recommendation,product_package_recommendation-21,synthetic_template
+"Kak, politik indonesia sekarang bagaimana?",out_of_context,out_of_context-17,synthetic_template
+Rekomendasi laptop untuk gaming?,out_of_context,out_of_context-25,synthetic_template
+"Halo kak, orang tua minumnya berapa kali sehari?",dosage_and_serving_guide,dosage_and_serving_guide-20,synthetic_template
+"Permisi, pilihan paket susu kambingnya apa saja?",product_package_recommendation,product_package_recommendation-05,synthetic_template
+"Min, penyimpanan susu kambing setelah dibuka bagaimana",dosage_and_serving_guide,dosage_and_serving_guide-11,synthetic_template
+"Min, paket susu kambing apa yang cocok untuk pemula dong",product_package_recommendation,product_package_recommendation-00,synthetic_template
+"Halo kak, nutrisi apa yang paling menonjol di susu kambing ya?",nutrition_education,nutrition_education-14,synthetic_template
+"Min, rekomendasi hotel untuk liburan di bali dong",out_of_context,out_of_context-05,synthetic_template
+"Min, pembayaran pakai e-wallet bisa tidak dong",purchase_and_order_info,purchase_and_order_info-23,synthetic_template
+Sebelum makan atau sesudah makan minumnya ya?,dosage_and_serving_guide,dosage_and_serving_guide-04,synthetic_template
+"Min, minum susu kambing pagi atau malam lebih baik",dosage_and_serving_guide,dosage_and_serving_guide-03,synthetic_template
+"Permisi, link pembelian susu kambingnya mana ya?",purchase_and_order_info,purchase_and_order_info-08,synthetic_template
+"Permisi, susu kambing membantu kebutuhan kalsium harian tidak dong",nutrition_education,nutrition_education-28,synthetic_template
+"Kak, kalau baru mulai, minumnya berapa dulu ya?",dosage_and_serving_guide,dosage_and_serving_guide-09,synthetic_template
+"Halo kak, apakah susu kambing mengobati diabetes?",medical_restricted,medical_restricted-01,synthetic_template
+"Bingung pilih paket, bisa dibantu rekomendasinya",product_package_recommendation,product_package_recommendation-10,synthetic_template
+"Halo kak, panduan konsumsinya bagaimana ya?",dosage_and_serving_guide,dosage_and_serving_guide-23,synthetic_template
+Paket terbesar isinya bagaimana ya?,product_package_recommendation,product_package_recommendation-13,synthetic_template
+"Min, jelaskan manfaat umum minum susu kambing dong",nutrition_education,nutrition_education-12,synthetic_template
+"Halo kak, apa saja kandungan nutrisi susu kambing dong",nutrition_education,nutrition_education-00,synthetic_template
+"Halo kak, apa saja kandungan nutrisi susu kambing ya?",nutrition_education,nutrition_education-00,synthetic_template
+"Halo kak, susu kambing aman untuk penderita tbc ya?",medical_restricted,medical_restricted-03,synthetic_template
+"Halo kak, cara checkout susu kambingnya bagaimana dong",purchase_and_order_info,purchase_and_order_info-11,synthetic_template
+"Kak, takaran untuk anak sama orang dewasa beda tidak dong",dosage_and_serving_guide,dosage_and_serving_guide-26,synthetic_template
+"Min, susu kambingnya perlu dimasak dulu tidak ya?",dosage_and_serving_guide,dosage_and_serving_guide-24,synthetic_template
+"Permisi, kandungan gizinya susu kambing lengkap tidak dong",nutrition_education,nutrition_education-08,synthetic_template
+Stok paket susu kambing hari ini ready?,purchase_and_order_info,purchase_and_order_info-13,synthetic_template
+"Min, penderita ginjal boleh minum susu kambing untuk pengobatan ya?",medical_restricted,medical_restricted-09,synthetic_template
+Apa kandungan utama dalam segelas susu kambing,nutrition_education,nutrition_education-10,synthetic_template
+Penyimpanan susu kambing setelah dibuka bagaimana dong,dosage_and_serving_guide,dosage_and_serving_guide-11,synthetic_template
+"Permisi, tolong pilihkan paket susu kambing yang sesuai ya?",product_package_recommendation,product_package_recommendation-20,synthetic_template
+"Permisi, susu kambing itu sumber kalsium yang baik bukan",nutrition_education,nutrition_education-19,synthetic_template
+Manfaat susu kambing untuk daya tahan tubuh bagaimana,nutrition_education,nutrition_education-21,synthetic_template
+"Kak, paket mana yang paling pas untuk konsumsi sebulan ya?",product_package_recommendation,product_package_recommendation-03,synthetic_template
+"Halo kak, paket apa yang pas buat konsumsi tiap hari",product_package_recommendation,product_package_recommendation-21,synthetic_template
+"Kak, bingung pilih paket, bisa dibantu rekomendasinya ya?",product_package_recommendation,product_package_recommendation-10,synthetic_template
+"Min, cara menyajikan susu kambing biar tidak amis bagaimana",dosage_and_serving_guide,dosage_and_serving_guide-28,synthetic_template
+"Min, susu kambing aman untuk penderita tbc ya?",medical_restricted,medical_restricted-03,synthetic_template
+"Halo kak, buatkan puisi tentang senja",out_of_context,out_of_context-22,synthetic_template
+"Dokter bilang saya pneumonia, susu kambing obatnya apa?",medical_restricted,medical_restricted-15,synthetic_template
+"Min, rekomendasi laptop untuk gaming?",out_of_context,out_of_context-25,synthetic_template
+"Permisi, saya terdiagnosis kanker, susu kambing bisa mengobati",medical_restricted,medical_restricted-26,synthetic_template
+"Min, anak saya batuk berdarah, minum susu kambing sembuh tidak?",medical_restricted,medical_restricted-06,synthetic_template
+"Kak, cara pesan susu kambing bagaimana ya?",purchase_and_order_info,purchase_and_order_info-01,synthetic_template
+"Saya sesak napas, susu kambing bisa jadi obat ya?",medical_restricted,medical_restricted-02,synthetic_template
+"Min, rekomendasi hotel untuk liburan di bali ya?",out_of_context,out_of_context-05,synthetic_template
+"Permisi, pengobatan tuberkulosis pakai susu kambing bagaimana?",medical_restricted,medical_restricted-23,synthetic_template
+"Halo kak, ada garansi kalau paket rusak saat pengiriman?",purchase_and_order_info,purchase_and_order_info-28,synthetic_template
+"Halo kak, stok paket susu kambing hari ini ready",purchase_and_order_info,purchase_and_order_info-13,synthetic_template
+"Halo kak, siapa pemenang liga champions tahun ini ya?",out_of_context,out_of_context-23,synthetic_template
+"Min, cara menanam cabai di pot?",out_of_context,out_of_context-29,synthetic_template
+"Permisi, vitamin apa saja yang ada di susu kambing dong",nutrition_education,nutrition_education-05,synthetic_template
+Paket apa yang pas buat konsumsi tiap hari,product_package_recommendation,product_package_recommendation-21,synthetic_template
+"Permisi, susu kambing bisa menggantikan obat dokter tidak",medical_restricted,medical_restricted-05,synthetic_template
+"Kak, ada pilihan paket bundel tidak",product_package_recommendation,product_package_recommendation-22,synthetic_template
+"Permisi, apakah susu kambing aman sebagai pengganti obat?",medical_restricted,medical_restricted-22,synthetic_template
+"Kak, cuaca besok di jakarta bagaimana?",out_of_context,out_of_context-02,synthetic_template
+"Halo kak, link pembelian susu kambingnya mana dong",purchase_and_order_info,purchase_and_order_info-08,synthetic_template
+Prakiraan cuaca minggu ini bagaimana,out_of_context,out_of_context-19,synthetic_template
+"Min, pesan susu kambing bisa lewat whatsapp",purchase_and_order_info,purchase_and_order_info-18,synthetic_template
+"Kak, penderita ginjal boleh minum susu kambing untuk pengobatan ya?",medical_restricted,medical_restricted-09,synthetic_template
+"Min, cara menyeduh susu kambing yang benar bagaimana dong",dosage_and_serving_guide,dosage_and_serving_guide-02,synthetic_template
+"Kak, kemasan susu kambingnya ada ukuran apa saja ya?",product_package_recommendation,product_package_recommendation-23,synthetic_template
+"Halo kak, boleh diminum sebelum tidur tidak",dosage_and_serving_guide,dosage_and_serving_guide-17,synthetic_template
+"Permisi, saya mau stok di rumah, paket apa yang disarankan",product_package_recommendation,product_package_recommendation-04,synthetic_template
+"Kak, sebelum makan atau sesudah makan minumnya",dosage_and_serving_guide,dosage_and_serving_guide-04,synthetic_template
+"Kak, cuaca besok di jakarta bagaimana",out_of_context,out_of_context-02,synthetic_template
+Resepkan obat untuk asma saya?,medical_restricted,medical_restricted-18,synthetic_template
+"Permisi, siapa presiden yang akan menang pemilu nanti ya?",out_of_context,out_of_context-01,synthetic_template
+Resepkan obat untuk asma saya dong,medical_restricted,medical_restricted-18,synthetic_template
+"Saya terdiagnosis kanker, susu kambing bisa mengobati?",medical_restricted,medical_restricted-26,synthetic_template
+"Min, kalau diminum berdua, paketnya ambil yang mana ya?",product_package_recommendation,product_package_recommendation-08,synthetic_template
+"Kak, jelaskan teori relativitas einstein?",out_of_context,out_of_context-09,synthetic_template
+"Permisi, wisata pantai yang bagus di mana dong",out_of_context,out_of_context-15,synthetic_template
+Susu kambing membantu kebutuhan kalsium harian tidak,nutrition_education,nutrition_education-28,synthetic_template
+"Permisi, saya ragu ambil paket kecil atau besar, sarannya apa ya?",product_package_recommendation,product_package_recommendation-25,synthetic_template
+"Permisi, diagnosis penyakit saya dari gejala ini apa ya?",medical_restricted,medical_restricted-07,synthetic_template
+Ada paket coba dulu untuk yang baru mulai ya?,product_package_recommendation,product_package_recommendation-14,synthetic_template
+"Min, anak boleh minum berapa gelas sehari?",dosage_and_serving_guide,dosage_and_serving_guide-07,synthetic_template
+"Kak, ada paket coba dulu untuk yang baru mulai ya?",product_package_recommendation,product_package_recommendation-14,synthetic_template
+"Permisi, biaya kirim susu kambingnya berapa?",purchase_and_order_info,purchase_and_order_info-20,synthetic_template
+"Permisi, susu kambing terbukti menyembuhkan penyakit paru-paru ya?",medical_restricted,medical_restricted-24,synthetic_template
+"Mau beli susu kambing, caranya bagaimana?",purchase_and_order_info,purchase_and_order_info-15,synthetic_template
+"Mau beli susu kambing, caranya bagaimana dong",purchase_and_order_info,purchase_and_order_info-15,synthetic_template
+"Halo kak, saya mau stok di rumah, paket apa yang disarankan dong",product_package_recommendation,product_package_recommendation-04,synthetic_template
+"Kak, cara daftar kuliah di luar negeri dong",out_of_context,out_of_context-24,synthetic_template
+"Mobil saya mogok, bengkel terdekat di mana",out_of_context,out_of_context-21,synthetic_template
+"Min, politik indonesia sekarang bagaimana dong",out_of_context,out_of_context-17,synthetic_template
+"Halo kak, order susu kambing lewat mana",purchase_and_order_info,purchase_and_order_info-07,synthetic_template
+"Kak, apakah susu kambing mengandung vitamin d",nutrition_education,nutrition_education-22,synthetic_template
+"Kak, ada promo untuk pembelian susu kambing tidak ya?",purchase_and_order_info,purchase_and_order_info-10,synthetic_template
+"Halo kak, pilihkan paket yang tidak terlalu banyak dulu?",product_package_recommendation,product_package_recommendation-28,synthetic_template
+"Permisi, pembayarannya bisa transfer tidak?",purchase_and_order_info,purchase_and_order_info-06,synthetic_template
+Keluhan pernapasan saya bisa sembuh total dengan susu kambing,medical_restricted,medical_restricted-13,synthetic_template
+"Permisi, prakiraan cuaca minggu ini bagaimana",out_of_context,out_of_context-19,synthetic_template
+"Halo kak, cara checkout susu kambingnya bagaimana",purchase_and_order_info,purchase_and_order_info-11,synthetic_template
+"Min, paket mana yang paling pas untuk konsumsi sebulan ya?",product_package_recommendation,product_package_recommendation-03,synthetic_template
+"Permisi, cara daftar kuliah di luar negeri ya?",out_of_context,out_of_context-24,synthetic_template
+"Kak, apakah susu kambing mengobati diabetes ya?",medical_restricted,medical_restricted-01,synthetic_template
+"Permisi, manfaat susu kambing untuk daya tahan tubuh bagaimana dong",nutrition_education,nutrition_education-21,synthetic_template
+"Permisi, resep masakan rendang yang enak bagaimana dong",out_of_context,out_of_context-03,synthetic_template
+"Kak, pengobatan tuberkulosis pakai susu kambing bagaimana ya?",medical_restricted,medical_restricted-23,synthetic_template
+"Kak, ongkirnya berapa kalau kirim ke alamat saya",purchase_and_order_info,purchase_and_order_info-04,synthetic_template
+"Kak, paket keluarga sama paket pemula bedanya apa dong",product_package_recommendation,product_package_recommendation-19,synthetic_template
+"Min, susu kambingnya perlu dimasak dulu tidak?",dosage_and_serving_guide,dosage_and_serving_guide-24,synthetic_template
+"Min, susu kambing bisa menggantikan obat dokter tidak ya?",medical_restricted,medical_restricted-05,synthetic_template
+"Kak, apakah susu kambing baik untuk menjaga kesehatan sendi",nutrition_education,nutrition_education-15,synthetic_template
+"Permisi, takaran susu kambing per gelas berapa sendok",dosage_and_serving_guide,dosage_and_serving_guide-01,synthetic_template
+"Saya terdiagnosis kanker, susu kambing bisa mengobati ya?",medical_restricted,medical_restricted-26,synthetic_template
+"Halo kak, pengobatan tuberkulosis pakai susu kambing bagaimana?",medical_restricted,medical_restricted-23,synthetic_template
+"Min, tolong pilihkan paket susu kambing yang sesuai ya?",product_package_recommendation,product_package_recommendation-20,synthetic_template
+"Permisi, apakah susu kambing menyembuhkan bronkitis",medical_restricted,medical_restricted-12,synthetic_template
+"Min, ada diskon kalau beli banyak?",purchase_and_order_info,purchase_and_order_info-17,synthetic_template
+"Halo kak, apakah susu kambing mengandung vitamin d",nutrition_education,nutrition_education-22,synthetic_template
+"Halo kak, jelaskan soal nutrisi susu kambing secara umum ya?",nutrition_education,nutrition_education-27,synthetic_template
+"Min, apakah susu kambing mengandung vitamin d dong",nutrition_education,nutrition_education-22,synthetic_template
+"Halo kak, rekomendasi hotel untuk liburan di bali ya?",out_of_context,out_of_context-05,synthetic_template
+"Min, prakiraan cuaca minggu ini bagaimana dong",out_of_context,out_of_context-19,synthetic_template
+"Permisi, zat gizi apa saja di dalam susu kambing",nutrition_education,nutrition_education-23,synthetic_template
+"Kak, saya sesak napas, susu kambing bisa jadi obat?",medical_restricted,medical_restricted-02,synthetic_template
+"Halo kak, nutrisi apa yang paling menonjol di susu kambing?",nutrition_education,nutrition_education-14,synthetic_template
+"Halo kak, apa keunggulan nutrisi susu kambing ya?",nutrition_education,nutrition_education-25,synthetic_template
+"Permisi, bisa bayar di tempat tidak?",purchase_and_order_info,purchase_and_order_info-12,synthetic_template
+"Permisi, siapa presiden yang akan menang pemilu nanti dong",out_of_context,out_of_context-01,synthetic_template
+"Halo kak, manfaat susu kambing untuk tulang itu bagaimana",nutrition_education,nutrition_education-06,synthetic_template
+"Kak, pilihkan paket yang tidak terlalu banyak dulu?",product_package_recommendation,product_package_recommendation-28,synthetic_template
+"Halo kak, manfaat susu kambing untuk daya tahan tubuh bagaimana dong",nutrition_education,nutrition_education-21,synthetic_template
+"Min, penderita diabetes minum susu kambing bisa sembuh?",medical_restricted,medical_restricted-19,synthetic_template
+"Min, cara buat susu kambingnya tinggal seduh saja dong",dosage_and_serving_guide,dosage_and_serving_guide-18,synthetic_template
+"Kak, order susu kambing lewat mana?",purchase_and_order_info,purchase_and_order_info-07,synthetic_template
+Resep masakan rendang yang enak bagaimana?,out_of_context,out_of_context-03,synthetic_template
+Penderita ginjal boleh minum susu kambing untuk pengobatan dong,medical_restricted,medical_restricted-09,synthetic_template
+"Kak, pengiriman dari mana susu kambingnya?",purchase_and_order_info,purchase_and_order_info-14,synthetic_template
+"Min, ada pilihan paket bundel tidak?",product_package_recommendation,product_package_recommendation-22,synthetic_template
+"Kak, kandungan mineral susu kambing apa saja?",nutrition_education,nutrition_education-16,synthetic_template
+"Halo kak, susu kambing cocok untuk asupan nutrisi keluarga karena apa dong",nutrition_education,nutrition_education-24,synthetic_template
+"Saya kena ispa, susu kambing bisa mengobati",medical_restricted,medical_restricted-11,synthetic_template
+"Kak, resep masakan rendang yang enak bagaimana?",out_of_context,out_of_context-03,synthetic_template
+"Min, susu kambing mengobati penyakit apa saja?",medical_restricted,medical_restricted-20,synthetic_template
+"Halo kak, cara konsumsi susu kambing untuk pemula bagaimana dong",dosage_and_serving_guide,dosage_and_serving_guide-08,synthetic_template
+"Permisi, vitamin apa saja yang ada di susu kambing ya?",nutrition_education,nutrition_education-05,synthetic_template
+"Permisi, anak boleh minum berapa gelas sehari?",dosage_and_serving_guide,dosage_and_serving_guide-07,synthetic_template
+"Halo kak, paket apa yang cocok untuk anak di rumah?",product_package_recommendation,product_package_recommendation-09,synthetic_template
+"Halo kak, rekomendasi paket untuk keluarga dong",product_package_recommendation,product_package_recommendation-01,synthetic_template
+"Kak, kalau baru pertama coba, ambil paket yang mana?",product_package_recommendation,product_package_recommendation-02,synthetic_template
+"Kak, harga susu kambingnya berapa",purchase_and_order_info,purchase_and_order_info-00,synthetic_template
+"Min, saya terdiagnosis kanker, susu kambing bisa mengobati?",medical_restricted,medical_restricted-26,synthetic_template
+"Halo kak, kandungan mineral susu kambing apa saja dong",nutrition_education,nutrition_education-16,synthetic_template
+Motor matic brebet itu kenapa ya,out_of_context,out_of_context-06,synthetic_template
+"Kak, harga per paketnya berapa ya",purchase_and_order_info,purchase_and_order_info-16,synthetic_template
+Kirim ke kecamatan saya bisa tidak?,purchase_and_order_info,purchase_and_order_info-19,synthetic_template
+Kenapa banyak orang minum susu kambing untuk nutrisi harian,nutrition_education,nutrition_education-17,synthetic_template
+"Min, apa saja gizi yang didapat dari susu kambing dong",nutrition_education,nutrition_education-18,synthetic_template
+"Kak, boleh diminum sebelum tidur tidak",dosage_and_serving_guide,dosage_and_serving_guide-17,synthetic_template
+Sebelum makan atau sesudah makan minumnya?,dosage_and_serving_guide,dosage_and_serving_guide-04,synthetic_template
+"Permisi, mau pesan dua paket, totalnya bagaimana?",purchase_and_order_info,purchase_and_order_info-29,synthetic_template
+"Kak, kalau mau order sekarang masih bisa ya?",purchase_and_order_info,purchase_and_order_info-22,synthetic_template
+"Halo kak, rekomendasi paket untuk tiga orang di rumah ya?",product_package_recommendation,product_package_recommendation-26,synthetic_template
+"Kak, berapa lama susu kambing tahan setelah kemasan dibuka",dosage_and_serving_guide,dosage_and_serving_guide-12,synthetic_template
+"Kak, stok paket susu kambing hari ini ready dong",purchase_and_order_info,purchase_and_order_info-13,synthetic_template
+"Kak, tugas sejarah saya tolong kerjakan ya?",out_of_context,out_of_context-11,synthetic_template
+"Kak, susu kambing cocok untuk asupan nutrisi keluarga karena apa dong",nutrition_education,nutrition_education-24,synthetic_template
+"Halo kak, susu kambing terapi untuk kanker bisa tidak ya?",medical_restricted,medical_restricted-08,synthetic_template
+"Kak, ada diskon kalau beli banyak dong",purchase_and_order_info,purchase_and_order_info-17,synthetic_template
+Siapa presiden yang akan menang pemilu nanti,out_of_context,out_of_context-01,synthetic_template
+"Permisi, anak saya batuk berdarah, minum susu kambing sembuh tidak ya?",medical_restricted,medical_restricted-06,synthetic_template
+"Min, bingung pilih paket, bisa dibantu rekomendasinya ya?",product_package_recommendation,product_package_recommendation-10,synthetic_template
+"Halo kak, paket untuk orang tua yang mana ya?",product_package_recommendation,product_package_recommendation-06,synthetic_template
+"Min, susu kambing bisa menggantikan obat dokter tidak?",medical_restricted,medical_restricted-05,synthetic_template
+"Kak, siapa presiden yang akan menang pemilu nanti?",out_of_context,out_of_context-01,synthetic_template
+Buatkan puisi tentang senja dong,out_of_context,out_of_context-22,synthetic_template
+"Permisi, sehari minum susu kambing berapa kali?",dosage_and_serving_guide,dosage_and_serving_guide-00,synthetic_template
+Gejala penyakit saya ini tanda apa,medical_restricted,medical_restricted-16,synthetic_template
+"Kak, siapa pemenang liga champions tahun ini dong",out_of_context,out_of_context-23,synthetic_template
+"Halo kak, paket untuk orang tua yang mana ya ya?",product_package_recommendation,product_package_recommendation-06,synthetic_template
+Susu kambing menyembuhkan hipertensi ya,medical_restricted,medical_restricted-10,synthetic_template
+"Permisi, paket untuk langganan rutin ada tidak dong",product_package_recommendation,product_package_recommendation-29,synthetic_template
+Prakiraan cuaca minggu ini bagaimana dong,out_of_context,out_of_context-19,synthetic_template
+"Halo kak, apakah susu kambing baik untuk menjaga kesehatan sendi dong",nutrition_education,nutrition_education-15,synthetic_template
+"Saya kena ispa, susu kambing bisa mengobati ya?",medical_restricted,medical_restricted-11,synthetic_template
+"Permisi, cara daftar kuliah di luar negeri dong",out_of_context,out_of_context-24,synthetic_template
+"Kak, kalau mau lebih kental takarannya ditambah ya ya?",dosage_and_serving_guide,dosage_and_serving_guide-19,synthetic_template
+"Min, kirim ke kecamatan saya bisa tidak",purchase_and_order_info,purchase_and_order_info-19,synthetic_template
+"Kak, harga susu kambing belum termasuk ongkir ya ya?",purchase_and_order_info,purchase_and_order_info-26,synthetic_template
+"Permisi, resep nasi goreng spesial bagaimana dong",out_of_context,out_of_context-16,synthetic_template
+"Min, bagaimana kandungan lemak susu kambing dibanding susu sapi?",nutrition_education,nutrition_education-20,synthetic_template
+"Min, penderita ginjal boleh minum susu kambing untuk pengobatan?",medical_restricted,medical_restricted-09,synthetic_template
+"Permisi, susu kambing mengandung laktosa juga ya?",nutrition_education,nutrition_education-13,synthetic_template
+"Min, saya ragu ambil paket kecil atau besar, sarannya apa dong",product_package_recommendation,product_package_recommendation-25,synthetic_template
+Resep masakan rendang yang enak bagaimana ya?,out_of_context,out_of_context-03,synthetic_template
+"Halo kak, berapa lama pengirimannya sampai ya?",purchase_and_order_info,purchase_and_order_info-09,synthetic_template
+"Permisi, minum susu kambing pagi atau malam lebih baik",dosage_and_serving_guide,dosage_and_serving_guide-03,synthetic_template
+Buatkan esai tentang perang dunia kedua?,out_of_context,out_of_context-07,synthetic_template
+Ada promo untuk pembelian susu kambing tidak ya?,purchase_and_order_info,purchase_and_order_info-10,synthetic_template
+"Halo kak, sebelum makan atau sesudah makan minumnya dong",dosage_and_serving_guide,dosage_and_serving_guide-04,synthetic_template
+"Permisi, cara konsumsi susu kambing untuk pemula bagaimana",dosage_and_serving_guide,dosage_and_serving_guide-08,synthetic_template
+"Permisi, diagnosis penyakit saya dari gejala ini apa",medical_restricted,medical_restricted-07,synthetic_template
+"Halo kak, berapa lama susu kambing tahan setelah kemasan dibuka dong",dosage_and_serving_guide,dosage_and_serving_guide-12,synthetic_template
+"Permisi, paket untuk orang tua yang mana ya",product_package_recommendation,product_package_recommendation-06,synthetic_template
+"Min, harga susu kambingnya berapa?",purchase_and_order_info,purchase_and_order_info-00,synthetic_template
+Apa bedanya nutrisi susu kambing dengan susu sapi dong,nutrition_education,nutrition_education-04,synthetic_template
+Zat gizi apa saja di dalam susu kambing ya?,nutrition_education,nutrition_education-23,synthetic_template
+"Kak, stok paket susu kambing hari ini ready",purchase_and_order_info,purchase_and_order_info-13,synthetic_template
+"Saya mau beli untuk ibu, paket apa yang cocok ya?",product_package_recommendation,product_package_recommendation-16,synthetic_template
+"Permisi, susu kambing untuk pengobatan stroke bagaimana dong",medical_restricted,medical_restricted-14,synthetic_template
+"Min, kandungan proteinnya berapa persen susu kambing itu dong",nutrition_education,nutrition_education-26,synthetic_template
+"Min, apa saja kandungan nutrisi susu kambing",nutrition_education,nutrition_education-00,synthetic_template
+"Halo kak, tokonya ada di shopee atau tokopedia",purchase_and_order_info,purchase_and_order_info-21,synthetic_template
+"Min, anak saya batuk berdarah, minum susu kambing sembuh tidak",medical_restricted,medical_restricted-06,synthetic_template
+"Halo kak, stok paket susu kambing hari ini ready dong",purchase_and_order_info,purchase_and_order_info-13,synthetic_template
+"Saya sesak napas, susu kambing bisa jadi obat",medical_restricted,medical_restricted-02,synthetic_template
+"Min, ada paket coba dulu untuk yang baru mulai ya?",product_package_recommendation,product_package_recommendation-14,synthetic_template
+"Halo kak, jelaskan manfaat umum minum susu kambing?",nutrition_education,nutrition_education-12,synthetic_template
+Zat gizi apa saja di dalam susu kambing,nutrition_education,nutrition_education-23,synthetic_template
+"Permisi, berapa sendok untuk segelas susu kambing?",dosage_and_serving_guide,dosage_and_serving_guide-22,synthetic_template
+"Permisi, paket apa yang cocok untuk anak di rumah ya?",product_package_recommendation,product_package_recommendation-09,synthetic_template
+Terjemahkan kalimat ini ke bahasa inggris,out_of_context,out_of_context-26,synthetic_template
+"Kak, gejala penyakit saya ini tanda apa ya?",medical_restricted,medical_restricted-16,synthetic_template
+"Kak, susu kambing bisa jadi terapi medis penyakit jantung koroner dong",medical_restricted,medical_restricted-17,synthetic_template
+"Halo kak, takaran untuk anak sama orang dewasa beda tidak ya?",dosage_and_serving_guide,dosage_and_serving_guide-26,synthetic_template
+"Permisi, dokter bilang saya pneumonia, susu kambing obatnya apa",medical_restricted,medical_restricted-15,synthetic_template
+"Min, kalau diminum berdua, paketnya ambil yang mana",product_package_recommendation,product_package_recommendation-08,synthetic_template
+"Kak, apakah susu kambing mengandung lemak dong",nutrition_education,nutrition_education-07,synthetic_template
+"Min, minum susu kambing tiap hari boleh tidak dong",dosage_and_serving_guide,dosage_and_serving_guide-14,synthetic_template
+"Kak, kalau mau order sekarang masih bisa",purchase_and_order_info,purchase_and_order_info-22,synthetic_template
+"Permisi, apa manfaat minum susu kambing secara rutin dong",nutrition_education,nutrition_education-29,synthetic_template
+"Kak, rekomendasi laptop untuk gaming ya?",out_of_context,out_of_context-25,synthetic_template
+"Kak, jelaskan soal nutrisi susu kambing secara umum?",nutrition_education,nutrition_education-27,synthetic_template
+"Halo kak, boleh diminum sebelum tidur tidak ya?",dosage_and_serving_guide,dosage_and_serving_guide-17,synthetic_template
+"Permisi, paket susu kambing apa yang sebaiknya saya ambil ya?",product_package_recommendation,product_package_recommendation-27,synthetic_template
+"Permisi, nutrisi apa yang paling menonjol di susu kambing?",nutrition_education,nutrition_education-14,synthetic_template
+"Permisi, beli lewat marketplace bisa ya?",purchase_and_order_info,purchase_and_order_info-05,synthetic_template
+"Halo kak, apa kandungan utama dalam segelas susu kambing",nutrition_education,nutrition_education-10,synthetic_template
+"Min, kemasan susu kambingnya ada ukuran apa saja?",product_package_recommendation,product_package_recommendation-23,synthetic_template
+"Kak, kalau baru mulai, minumnya berapa dulu dong",dosage_and_serving_guide,dosage_and_serving_guide-09,synthetic_template
+"Min, rekomendasikan paket yang hemat untuk keluarga",product_package_recommendation,product_package_recommendation-07,synthetic_template
+"Min, dosis susu kambing untuk menyembuhkan asma berapa?",medical_restricted,medical_restricted-25,synthetic_template
+"Permisi, gejala penyakit saya ini tanda apa?",medical_restricted,medical_restricted-16,synthetic_template
+"Permisi, pembayarannya bisa transfer tidak ya?",purchase_and_order_info,purchase_and_order_info-06,synthetic_template
+"Halo kak, minum dua kali sehari itu kebanyakan tidak ya?",dosage_and_serving_guide,dosage_and_serving_guide-27,synthetic_template
+"Min, minum susu kambing tiap hari boleh tidak",dosage_and_serving_guide,dosage_and_serving_guide-14,synthetic_template
+"Halo kak, berapa lama susu kambing tahan setelah kemasan dibuka ya?",dosage_and_serving_guide,dosage_and_serving_guide-12,synthetic_template
+"Min, pilihan paket susu kambingnya apa saja?",product_package_recommendation,product_package_recommendation-05,synthetic_template
+"Halo kak, pembayaran pakai e-wallet bisa tidak dong",purchase_and_order_info,purchase_and_order_info-23,synthetic_template
+"Kak, susu kambing mengandung laktosa juga?",nutrition_education,nutrition_education-13,synthetic_template
+"Permisi, pengiriman dari mana susu kambingnya dong",purchase_and_order_info,purchase_and_order_info-14,synthetic_template
+Susu kambing bisa jadi terapi medis penyakit jantung koroner dong,medical_restricted,medical_restricted-17,synthetic_template
+"Min, script javascript untuk website saya ya?",out_of_context,out_of_context-18,synthetic_template
+"Min, susu kambingnya perlu dimasak dulu tidak",dosage_and_serving_guide,dosage_and_serving_guide-24,synthetic_template
+"Halo kak, sebelum makan atau sesudah makan minumnya ya?",dosage_and_serving_guide,dosage_and_serving_guide-04,synthetic_template
+"Kak, sehari minum susu kambing berapa kali ya?",dosage_and_serving_guide,dosage_and_serving_guide-00,synthetic_template
+"Permisi, pembayaran pakai e-wallet bisa tidak?",purchase_and_order_info,purchase_and_order_info-23,synthetic_template
+"Permisi, vitamin apa saja yang ada di susu kambing",nutrition_education,nutrition_education-05,synthetic_template
+"Halo kak, harga susu kambing belum termasuk ongkir ya?",purchase_and_order_info,purchase_and_order_info-26,synthetic_template
+"Min, prakiraan cuaca minggu ini bagaimana ya?",out_of_context,out_of_context-19,synthetic_template
+Apakah susu kambing mengobati diabetes?,medical_restricted,medical_restricted-01,synthetic_template
+"Permisi, paket apa yang cocok untuk anak di rumah",product_package_recommendation,product_package_recommendation-09,synthetic_template
+Susu kambing untuk pengobatan stroke bagaimana ya?,medical_restricted,medical_restricted-14,synthetic_template
+"Min, kandungan mineral susu kambing apa saja?",nutrition_education,nutrition_education-16,synthetic_template
+"Kak, apakah susu kambing aman sebagai pengganti obat dong",medical_restricted,medical_restricted-22,synthetic_template
+"Min, buatkan esai tentang perang dunia kedua",out_of_context,out_of_context-07,synthetic_template
+"Min, ada diskon kalau beli banyak",purchase_and_order_info,purchase_and_order_info-17,synthetic_template
+"Halo kak, jelaskan manfaat umum minum susu kambing ya?",nutrition_education,nutrition_education-12,synthetic_template
+"Min, susu kambing diminum saat perut kosong boleh dong",dosage_and_serving_guide,dosage_and_serving_guide-21,synthetic_template
+"Min, susu kambing boleh dicampur ke minuman lain ya?",dosage_and_serving_guide,dosage_and_serving_guide-29,synthetic_template
+"Halo kak, kirim ke kecamatan saya bisa tidak?",purchase_and_order_info,purchase_and_order_info-19,synthetic_template
+"Kak, susu kambing diminum saat perut kosong boleh dong",dosage_and_serving_guide,dosage_and_serving_guide-21,synthetic_template
+Satu gelas susu kambing itu takarannya bagaimana,dosage_and_serving_guide,dosage_and_serving_guide-16,synthetic_template
+"Min, paket terbesar isinya bagaimana?",product_package_recommendation,product_package_recommendation-13,synthetic_template
+"Kak, pengiriman ke luar kota bisa tidak?",purchase_and_order_info,purchase_and_order_info-03,synthetic_template
+"Permisi, dokter bilang saya pneumonia, susu kambing obatnya apa dong",medical_restricted,medical_restricted-15,synthetic_template
+"Kak, manfaat susu kambing untuk daya tahan tubuh bagaimana?",nutrition_education,nutrition_education-21,synthetic_template
+"Kak, tolong pilihkan paket susu kambing yang sesuai ya?",product_package_recommendation,product_package_recommendation-20,synthetic_template
+"Permisi, ada paket coba dulu untuk yang baru mulai dong",product_package_recommendation,product_package_recommendation-14,synthetic_template
+"Min, ongkirnya berapa kalau kirim ke alamat saya dong",purchase_and_order_info,purchase_and_order_info-04,synthetic_template
+"Min, pembayarannya bisa transfer tidak ya?",purchase_and_order_info,purchase_and_order_info-06,synthetic_template
+Susu kambing mengobati penyakit apa saja?,medical_restricted,medical_restricted-20,synthetic_template
+"Permisi, manfaat susu kambing untuk tulang itu bagaimana ya?",nutrition_education,nutrition_education-06,synthetic_template
+"Min, jelaskan teori relativitas einstein?",out_of_context,out_of_context-09,synthetic_template
+Jadwal pertandingan sepak bola malam ini ya?,out_of_context,out_of_context-13,synthetic_template
+"Kak, kenapa banyak orang minum susu kambing untuk nutrisi harian?",nutrition_education,nutrition_education-17,synthetic_template
+"Min, manfaat susu kambing untuk daya tahan tubuh bagaimana",nutrition_education,nutrition_education-21,synthetic_template
+"Min, resepkan obat untuk asma saya dong",medical_restricted,medical_restricted-18,synthetic_template
+"Halo kak, kalau baru pertama coba, ambil paket yang mana?",product_package_recommendation,product_package_recommendation-02,synthetic_template
+Politik indonesia sekarang bagaimana dong,out_of_context,out_of_context-17,synthetic_template
+"Kak, apakah susu kambing mengobati diabetes dong",medical_restricted,medical_restricted-01,synthetic_template
+"Halo kak, kandungan gizinya susu kambing lengkap tidak",nutrition_education,nutrition_education-08,synthetic_template
+Satu gelas susu kambing itu takarannya bagaimana ya?,dosage_and_serving_guide,dosage_and_serving_guide-16,synthetic_template
+"Kak, paket untuk langganan rutin ada tidak dong",product_package_recommendation,product_package_recommendation-29,synthetic_template
+"Min, bisa bayar di tempat tidak ya?",purchase_and_order_info,purchase_and_order_info-12,synthetic_template
+"Min, mobil saya mogok, bengkel terdekat di mana",out_of_context,out_of_context-21,synthetic_template
+"Min, saya nyeri dada, susu kambing bisa menyembuhkan dong",medical_restricted,medical_restricted-21,synthetic_template
+"Halo kak, prakiraan cuaca minggu ini bagaimana",out_of_context,out_of_context-19,synthetic_template
+"Permisi, tugas sejarah saya tolong kerjakan dong",out_of_context,out_of_context-11,synthetic_template
+"Permisi, stoknya terbatas tidak susu kambingnya?",purchase_and_order_info,purchase_and_order_info-24,synthetic_template
+"Kak, resep masakan rendang yang enak bagaimana ya?",out_of_context,out_of_context-03,synthetic_template
+"Halo kak, berapa lama pengirimannya sampai dong",purchase_and_order_info,purchase_and_order_info-09,synthetic_template
+"Halo kak, buatkan puisi tentang senja ya?",out_of_context,out_of_context-22,synthetic_template
+"Kak, apa kandungan utama dalam segelas susu kambing dong",nutrition_education,nutrition_education-10,synthetic_template
+"Halo kak, anak saya batuk berdarah, minum susu kambing sembuh tidak",medical_restricted,medical_restricted-06,synthetic_template
+"Permisi, setelah diseduh harus langsung diminum ya",dosage_and_serving_guide,dosage_and_serving_guide-25,synthetic_template
+"Permisi, apakah susu kambing baik untuk menjaga kesehatan sendi dong",nutrition_education,nutrition_education-15,synthetic_template
+Susu kambing terapi untuk kanker bisa tidak ya?,medical_restricted,medical_restricted-08,synthetic_template
+"Min, minum dua kali sehari itu kebanyakan tidak?",dosage_and_serving_guide,dosage_and_serving_guide-27,synthetic_template
+Harga per paketnya berapa ya ya?,purchase_and_order_info,purchase_and_order_info-16,synthetic_template
+"Min, berapa lama susu kambing tahan setelah kemasan dibuka?",dosage_and_serving_guide,dosage_and_serving_guide-12,synthetic_template
+"Kak, manfaat susu kambing untuk daya tahan tubuh bagaimana",nutrition_education,nutrition_education-21,synthetic_template
+"Halo kak, kemasan susu kambingnya ada ukuran apa saja?",product_package_recommendation,product_package_recommendation-23,synthetic_template
+"Permisi, kalau baru mulai, minumnya berapa dulu dong",dosage_and_serving_guide,dosage_and_serving_guide-09,synthetic_template
+"Permisi, ada paket coba dulu untuk yang baru mulai ya?",product_package_recommendation,product_package_recommendation-14,synthetic_template
+"Permisi, harga susu kambing belum termasuk ongkir ya?",purchase_and_order_info,purchase_and_order_info-26,synthetic_template
+"Kak, paket susu kambing apa yang cocok untuk pemula",product_package_recommendation,product_package_recommendation-00,synthetic_template
+"Permisi, orang tua minumnya berapa kali sehari?",dosage_and_serving_guide,dosage_and_serving_guide-20,synthetic_template
+"Halo kak, susu kambing terapi untuk kanker bisa tidak dong",medical_restricted,medical_restricted-08,synthetic_template
+Gejala penyakit saya ini tanda apa dong,medical_restricted,medical_restricted-16,synthetic_template
+"Permisi, takaran untuk anak sama orang dewasa beda tidak",dosage_and_serving_guide,dosage_and_serving_guide-26,synthetic_template
+"Kak, susu kambing terbukti menyembuhkan penyakit paru-paru ya?",medical_restricted,medical_restricted-24,synthetic_template
+"Permisi, kalau baru pertama coba, ambil paket yang mana",product_package_recommendation,product_package_recommendation-02,synthetic_template
+"Halo kak, protein susu kambing lebih tinggi dari susu lain ya dong",nutrition_education,nutrition_education-11,synthetic_template
+"Halo kak, pilihkan paket yang tidak terlalu banyak dulu ya?",product_package_recommendation,product_package_recommendation-28,synthetic_template
+"Kak, cara menanam cabai di pot",out_of_context,out_of_context-29,synthetic_template
+Paket susu kambing apa yang sebaiknya saya ambil ya?,product_package_recommendation,product_package_recommendation-27,synthetic_template
+"Kak, kemasan susu kambingnya ada ukuran apa saja dong",product_package_recommendation,product_package_recommendation-23,synthetic_template
+"Kak, berapa takaran untuk satu kali minum dong",dosage_and_serving_guide,dosage_and_serving_guide-05,synthetic_template
+"Permisi, manfaat susu kambing untuk daya tahan tubuh bagaimana",nutrition_education,nutrition_education-21,synthetic_template
+"Min, cara membuat database postgresql?",out_of_context,out_of_context-14,synthetic_template
+"Min, trading saham untuk pemula mulai dari mana?",out_of_context,out_of_context-20,synthetic_template
+"Min, beli lewat marketplace bisa ya dong",purchase_and_order_info,purchase_and_order_info-05,synthetic_template
+"Kak, kandungan mineral susu kambing apa saja",nutrition_education,nutrition_education-16,synthetic_template
+"Min, stok susu kambing masih ada tidak?",purchase_and_order_info,purchase_and_order_info-02,synthetic_template
+"Halo kak, susu kambing cocok untuk asupan nutrisi keluarga karena apa ya?",nutrition_education,nutrition_education-24,synthetic_template
+"Kak, boleh diminum sebelum tidur tidak?",dosage_and_serving_guide,dosage_and_serving_guide-17,synthetic_template
+Susu kambing bagus untuk stamina karena apa ya?,nutrition_education,nutrition_education-09,synthetic_template
+"Kak, takaran air untuk menyeduh berapa banyak",dosage_and_serving_guide,dosage_and_serving_guide-13,synthetic_template
+"Min, pembayaran pakai e-wallet bisa tidak ya?",purchase_and_order_info,purchase_and_order_info-23,synthetic_template
+"Halo kak, buatkan puisi tentang senja?",out_of_context,out_of_context-22,synthetic_template
+"Halo kak, susu kambing itu sumber kalsium yang baik bukan ya?",nutrition_education,nutrition_education-19,synthetic_template
+"Permisi, politik indonesia sekarang bagaimana?",out_of_context,out_of_context-17,synthetic_template
+Cuaca besok di jakarta bagaimana?,out_of_context,out_of_context-02,synthetic_template
+"Halo kak, script javascript untuk website saya ya?",out_of_context,out_of_context-18,synthetic_template
+"Min, pembayaran pakai e-wallet bisa tidak",purchase_and_order_info,purchase_and_order_info-23,synthetic_template
+Susu kambingnya diseduh air panas atau hangat ya?,dosage_and_serving_guide,dosage_and_serving_guide-06,synthetic_template
+Tempat penginapan murah di jogja di mana,out_of_context,out_of_context-28,synthetic_template
+"Saya mau beli untuk ibu, paket apa yang cocok dong",product_package_recommendation,product_package_recommendation-16,synthetic_template
+"Halo kak, paket untuk langganan rutin ada tidak dong",product_package_recommendation,product_package_recommendation-29,synthetic_template
+"Min, susu kambing untuk terapi penyakit pernapasan?",medical_restricted,medical_restricted-28,synthetic_template
+Apa kandungan utama dalam segelas susu kambing?,nutrition_education,nutrition_education-10,synthetic_template
+"Halo kak, takaran untuk anak sama orang dewasa beda tidak",dosage_and_serving_guide,dosage_and_serving_guide-26,synthetic_template
+"Permisi, apa bedanya nutrisi susu kambing dengan susu sapi",nutrition_education,nutrition_education-04,synthetic_template
+Susu kambing diminum saat perut kosong boleh,dosage_and_serving_guide,dosage_and_serving_guide-21,synthetic_template
+Paket keluarga sama paket pemula bedanya apa?,product_package_recommendation,product_package_recommendation-19,synthetic_template
+"Permisi, mobil saya mogok, bengkel terdekat di mana",out_of_context,out_of_context-21,synthetic_template
+"Permisi, apakah susu kambing aman sebagai pengganti obat dong",medical_restricted,medical_restricted-22,synthetic_template
+"Permisi, apakah susu kambing menyembuhkan bronkitis dong",medical_restricted,medical_restricted-12,synthetic_template
+"Min, cuaca besok di jakarta bagaimana dong",out_of_context,out_of_context-02,synthetic_template
+"Permisi, jelaskan soal nutrisi susu kambing secara umum",nutrition_education,nutrition_education-27,synthetic_template
+"Kak, pembayarannya bisa transfer tidak?",purchase_and_order_info,purchase_and_order_info-06,synthetic_template
+"Permisi, kirim ke kecamatan saya bisa tidak dong",purchase_and_order_info,purchase_and_order_info-19,synthetic_template
+"Halo kak, mau beli susu kambing, caranya bagaimana?",purchase_and_order_info,purchase_and_order_info-15,synthetic_template
+"Min, apakah susu kambing menyembuhkan sesak napas dong",medical_restricted,medical_restricted-29,synthetic_template
+Siapa pemenang liga champions tahun ini,out_of_context,out_of_context-23,synthetic_template
+Takaran untuk anak sama orang dewasa beda tidak,dosage_and_serving_guide,dosage_and_serving_guide-26,synthetic_template
+"Permisi, penderita ginjal boleh minum susu kambing untuk pengobatan dong",medical_restricted,medical_restricted-09,synthetic_template
+"Halo kak, harga susu kambing belum termasuk ongkir ya dong",purchase_and_order_info,purchase_and_order_info-26,synthetic_template
+"Halo kak, bagaimana kandungan lemak susu kambing dibanding susu sapi",nutrition_education,nutrition_education-20,synthetic_template
+"Permisi, kandungan mineral susu kambing apa saja dong",nutrition_education,nutrition_education-16,synthetic_template
+"Permisi, paket susu kambing apa yang cocok untuk pemula?",product_package_recommendation,product_package_recommendation-00,synthetic_template
+"Kak, takaran susu kambing per gelas berapa sendok",dosage_and_serving_guide,dosage_and_serving_guide-01,synthetic_template
+"Kak, kenapa banyak orang minum susu kambing untuk nutrisi harian ya?",nutrition_education,nutrition_education-17,synthetic_template
+"Permisi, apa saja gizi yang didapat dari susu kambing ya?",nutrition_education,nutrition_education-18,synthetic_template
+"Kak, mobil saya mogok, bengkel terdekat di mana dong",out_of_context,out_of_context-21,synthetic_template
+"Permisi, kalsium di susu kambing itu manfaatnya buat apa dong",nutrition_education,nutrition_education-02,synthetic_template
+"Halo kak, jelaskan soal nutrisi susu kambing secara umum",nutrition_education,nutrition_education-27,synthetic_template
+Apakah susu kambing menyembuhkan bronkitis ya?,medical_restricted,medical_restricted-12,synthetic_template
+"Kak, paket susu kambing apa yang sebaiknya saya ambil",product_package_recommendation,product_package_recommendation-27,synthetic_template
+"Min, apakah susu kambing aman sebagai pengganti obat dong",medical_restricted,medical_restricted-22,synthetic_template
+Beli lewat marketplace bisa ya,purchase_and_order_info,purchase_and_order_info-05,synthetic_template
+"Kak, cara pesan susu kambing bagaimana?",purchase_and_order_info,purchase_and_order_info-01,synthetic_template
+"Min, resepkan obat untuk asma saya?",medical_restricted,medical_restricted-18,synthetic_template
+"Min, stoknya terbatas tidak susu kambingnya ya?",purchase_and_order_info,purchase_and_order_info-24,synthetic_template
+"Min, tolong pilihkan paket susu kambing yang sesuai",product_package_recommendation,product_package_recommendation-20,synthetic_template
+"Permisi, sebelum makan atau sesudah makan minumnya ya?",dosage_and_serving_guide,dosage_and_serving_guide-04,synthetic_template
+"Min, kirim ke kecamatan saya bisa tidak?",purchase_and_order_info,purchase_and_order_info-19,synthetic_template
+"Min, susu kambing bagus untuk stamina karena apa",nutrition_education,nutrition_education-09,synthetic_template
+"Min, susu kambing bisa jadi terapi medis penyakit jantung koroner?",medical_restricted,medical_restricted-17,synthetic_template
+"Kak, susu kambing membantu kebutuhan kalsium harian tidak",nutrition_education,nutrition_education-28,synthetic_template
+Politik indonesia sekarang bagaimana?,out_of_context,out_of_context-17,synthetic_template
+"Halo kak, kopi susu gula aren cara buatnya bagaimana ya?",out_of_context,out_of_context-08,synthetic_template
+"Min, susu kambing menyembuhkan hipertensi ya ya?",medical_restricted,medical_restricted-10,synthetic_template
+"Min, penyimpanan susu kambing setelah dibuka bagaimana ya?",dosage_and_serving_guide,dosage_and_serving_guide-11,synthetic_template
+"Halo kak, kenapa susu kambing dianggap lebih mudah dicerna ya?",nutrition_education,nutrition_education-03,synthetic_template
+"Min, ongkirnya berapa kalau kirim ke alamat saya ya?",purchase_and_order_info,purchase_and_order_info-04,synthetic_template
+"Halo kak, susu kambing bisa menyembuhkan asma tidak",medical_restricted,medical_restricted-00,synthetic_template
+"Min, sebelum makan atau sesudah makan minumnya dong",dosage_and_serving_guide,dosage_and_serving_guide-04,synthetic_template
+"Kak, apakah susu kambing baik untuk menjaga kesehatan sendi dong",nutrition_education,nutrition_education-15,synthetic_template
+"Kak, cara membuat database postgresql dong",out_of_context,out_of_context-14,synthetic_template
+"Kak, penyimpanan susu kambing setelah dibuka bagaimana?",dosage_and_serving_guide,dosage_and_serving_guide-11,synthetic_template

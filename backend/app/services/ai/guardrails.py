@@ -162,9 +162,35 @@ def normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", normalized).strip()
 
 
+_GREETING_WORDS = {
+    "halo",
+    "hai",
+    "hi",
+    "hello",
+    "hei",
+    "pagi",
+    "siang",
+    "sore",
+    "malam",
+    "selamat",
+    "assalamualaikum",
+    "permisi",
+}
+# Words people add when addressing the admin, as in "halo kak" or
+# "selamat pagi min". They only count as part of a greeting when nothing
+# else is in the message, so "halo kak, harga berapa" still goes through
+# the normal checks.
+_ADDRESS_WORDS = {"kak", "min", "admin", "bang", "mbak", "mas", "bu", "pak"}
+
+
 def is_greeting(text: str) -> bool:
     cleaned = normalize_text(text).lower().strip("!.?,")
-    return cleaned in _GREETINGS
+    if cleaned in _GREETINGS:
+        return True
+    words = re.findall(r"[a-z]+", cleaned)
+    return bool(words) and all(
+        word in _GREETING_WORDS or word in _ADDRESS_WORDS for word in words
+    )
 
 
 def _matches_any(patterns: list[str], text: str) -> bool:
