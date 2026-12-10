@@ -65,6 +65,10 @@ def test_endpoint_returns_envelope(client):
 def test_endpoint_rejects_invalid_input(client):
     assert client.post("/api/v1/intent/predict", json={"text": "a"}).status_code == 422
     assert (
+        client.post("/api/v1/intent/predict", json={"text": "   "}).status_code
+        == 422
+    )
+    assert (
         client.post(
             "/api/v1/intent/predict", json={"text": "halo", "extra": 1}
         ).status_code
@@ -87,3 +91,12 @@ def test_greeting_prefix_does_not_skip_other_checks():
     assert not is_greeting("Halo kak, harga susu kambing berapa?")
     decision = evaluate_input("Halo kak, susu kambing bisa menyembuhkan asma?")
     assert decision.allowed is False
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["Halo min mau pesan", "Pagi min info paketnya", "halo kak mau order"],
+)
+def test_informal_greeting_with_question_is_not_greeting(text):
+    # No punctuation, still a real question after the greeting.
+    assert not is_greeting(text)
