@@ -43,10 +43,24 @@ __pycache__/
 htmlcov/
 .ipynb_checkpoints/
 
+data/*
+!data/data_dictionary.md
+!data/raw/
 data/raw/*
 !data/raw/.gitkeep
+!data/processed/
 data/processed/*
 !data/processed/.gitkeep
+!data/synthetic/
+data/synthetic/*
+!data/synthetic/.gitkeep
+!data/knowledge_base/
+data/knowledge_base/*
+!data/knowledge_base/.gitkeep
+*.csv
+*.xlsx
+*.xls
+*.parquet
 uploads/
 tmp/
 temp/
@@ -81,6 +95,25 @@ hf_cache/
 backend/app/models_store/*
 !backend/app/models_store/.gitkeep
 
+data/*
+!data/data_dictionary.md
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+!data/synthetic/
+data/synthetic/*
+!data/synthetic/.gitkeep
+!data/knowledge_base/
+data/knowledge_base/*
+!data/knowledge_base/.gitkeep
+*.csv
+*.xlsx
+*.xls
+*.parquet
+
 *.log
 logs/
 *.zip
@@ -96,4 +129,3 @@ Desktop.ini
 *.swp
 *.swo
 *~
-
