@@ -1,0 +1,733 @@
+{
+  "meta": {
+    "sumber": "shopee",
+    "is_synthetic": true,
+    "basis_status": "dibuat",
+    "periode_mulai": "2026-09-01",
+    "periode_selesai": "2026-11-29",
+    "jumlah_hari_efektif": 90,
+    "tanggal_dikecualikan": [],
+    "definisi_konversi": "pesanan / produk diklik (definisi Shopee)",
+    "generated_at": "2026-12-11T07:18:18Z"
+  },
+  "kpi": {
+    "total_penjualan_idr": 33768077.0,
+    "total_pesanan": 574,
+    "total_pengunjung": 2974,
+    "total_produk_diklik": 3260,
+    "aov_idr": 58829.0,
+    "konversi_klik_pct": 17.61,
+    "konversi_pengunjung_pct": 19.3,
+    "rata2_penjualan_harian_idr": 375201.0,
+    "rata2_pesanan_harian": 6.38,
+    "pesanan_batal": 66,
+    "penjualan_batal_idr": 3979225.0
+  },
+  "tren_harian": [
+    {
+      "tanggal": "2026-09-01",
+      "penjualan_idr": 193404.0,
+      "pesanan": 3,
+      "pengunjung": 18,
+      "produk_diklik": 20
+    },
+    {
+      "tanggal": "2026-09-02",
+      "penjualan_idr": 416858.0,
+      "pesanan": 7,
+      "pengunjung": 27,
+      "produk_diklik": 23
+    },
+    {
+      "tanggal": "2026-09-03",
+      "penjualan_idr": 226636.0,
+      "pesanan": 4,
+      "pengunjung": 26,
+      "produk_diklik": 31
+    },
+    {
+      "tanggal": "2026-09-04",
+      "penjualan_idr": 308339.0,
+      "pesanan": 6,
+      "pengunjung": 27,
+      "produk_diklik": 33
+    },
+    {
+      "tanggal": "2026-09-05",
+      "penjualan_idr": 518335.0,
+      "pesanan": 8,
+      "pengunjung": 37,
+      "produk_diklik": 41
+    },
+    {
+      "tanggal": "2026-09-06",
+      "penjualan_idr": 210331.0,
+      "pesanan": 3,
+      "pengunjung": 27,
+      "produk_diklik": 28
+    },
+    {
+      "tanggal": "2026-09-07",
+      "penjualan_idr": 356644.0,
+      "pesanan": 5,
+      "pengunjung": 26,
+      "produk_diklik": 30
+    },
+    {
+      "tanggal": "2026-09-08",
+      "penjualan_idr": 276066.0,
+      "pesanan": 4,
+      "pengunjung": 23,
+      "produk_diklik": 23
+    },
+    {
+      "tanggal": "2026-09-09",
+      "penjualan_idr": 279234.0,
+      "pesanan": 5,
+      "pengunjung": 24,
+      "produk_diklik": 28
+    },
+    {
+      "tanggal": "2026-09-10",
+      "penjualan_idr": 67840.0,
+      "pesanan": 1,
+      "pengunjung": 29,
+      "produk_diklik": 26
+    },
+    {
+      "tanggal": "2026-09-11",
+      "penjualan_idr": 241605.0,
+      "pesanan": 4,
+      "pengunjung": 20,
+      "produk_diklik": 21
+    },
+    {
+      "tanggal": "2026-09-12",
+      "penjualan_idr": 306174.0,
+      "pesanan": 6,
+      "pengunjung": 38,
+      "produk_diklik": 31
+    },
+    {
+      "tanggal": "2026-09-13",
+      "penjualan_idr": 477961.0,
+      "pesanan": 8,
+      "pengunjung": 36,
+      "produk_diklik": 38
+    },
+    {
+      "tanggal": "2026-09-14",
+      "penjualan_idr": 358859.0,
+      "pesanan": 6,
+      "pengunjung": 27,
+      "produk_diklik": 30
+    },
+    {
+      "tanggal": "2026-09-15",
+      "penjualan_idr": 165688.0,
+      "pesanan": 3,
+      "pengunjung": 18,
+      "produk_diklik": 17
+    },
+    {
+      "tanggal": "2026-09-16",
+      "penjualan_idr": 497455.0,
+      "pesanan": 10,
+      "pengunjung": 34,
+      "produk_diklik": 47
+    },
+    {
+      "tanggal": "2026-09-17",
+      "penjualan_idr": 303182.0,
+      "pesanan": 5,
+      "pengunjung": 42,
+      "produk_diklik": 47
+    },
+    {
+      "tanggal": "2026-09-18",
+      "penjualan_idr": 366301.0,
+      "pesanan": 7,
+      "pengunjung": 25,
+      "produk_diklik": 31
+    },
+    {
+      "tanggal": "2026-09-19",
+      "penjualan_idr": 317389.0,
+      "pesanan": 5,
+      "pengunjung": 32,
+      "produk_diklik": 32
+    },
+    {
+      "tanggal": "2026-09-20",
+      "penjualan_idr": 458648.0,
+      "pesanan": 7,
+      "pengunjung": 32,
+      "produk_diklik": 37
+    },
+    {
+      "tanggal": "2026-09-21",
+      "penjualan_idr": 323841.0,
+      "pesanan": 6,
+      "pengunjung": 21,
+      "produk_diklik": 25
+    },
+    {
+      "tanggal": "2026-09-22",
+      "penjualan_idr": 472426.0,
+      "pesanan": 7,
+      "pengunjung": 28,
+      "produk_diklik": 36
+    },
+    {
+      "tanggal": "2026-09-23",
+      "penjualan_idr": 492562.0,
+      "pesanan": 8,
+      "pengunjung": 28,
+      "produk_diklik": 31
+    },
+    {
+      "tanggal": "2026-09-24",
+      "penjualan_idr": 429994.0,
+      "pesanan": 7,
+      "pengunjung": 31,
+      "produk_diklik": 32
+    },
+    {
+      "tanggal": "2026-09-25",
+      "penjualan_idr": 421767.0,
+      "pesanan": 7,
+      "pengunjung": 38,
+      "produk_diklik": 43
+    },
+    {
+      "tanggal": "2026-09-26",
+      "penjualan_idr": 340045.0,
+      "pesanan": 6,
+      "pengunjung": 28,
+      "produk_diklik": 31
+    },
+    {
+      "tanggal": "2026-09-27",
+      "penjualan_idr": 470503.0,
+      "pesanan": 9,
+      "pengunjung": 41,
+      "produk_diklik": 48
+    },
+    {
+      "tanggal": "2026-09-28",
+      "penjualan_idr": 439575.0,
+      "pesanan": 8,
+      "pengunjung": 26,
+      "produk_diklik": 26
+    },
+    {
+      "tanggal": "2026-09-29",
+      "penjualan_idr": 205922.0,
+      "pesanan": 4,
+      "pengunjung": 26,
+      "produk_diklik": 33
+    },
+    {
+      "tanggal": "2026-09-30",
+      "penjualan_idr": 521432.0,
+      "pesanan": 10,
+      "pengunjung": 30,
+      "produk_diklik": 34
+    },
+    {
+      "tanggal": "2026-10-01",
+      "penjualan_idr": 177739.0,
+      "pesanan": 3,
+      "pengunjung": 28,
+      "produk_diklik": 29
+    },
+    {
+      "tanggal": "2026-10-02",
+      "penjualan_idr": 235978.0,
+      "pesanan": 5,
+      "pengunjung": 30,
+      "produk_diklik": 42
+    },
+    {
+      "tanggal": "2026-10-03",
+      "penjualan_idr": 453795.0,
+      "pesanan": 7,
+      "pengunjung": 27,
+      "produk_diklik": 25
+    },
+    {
+      "tanggal": "2026-10-04",
+      "penjualan_idr": 264005.0,
+      "pesanan": 5,
+      "pengunjung": 32,
+      "produk_diklik": 30
+    },
+    {
+      "tanggal": "2026-10-05",
+      "penjualan_idr": 244824.0,
+      "pesanan": 4,
+      "pengunjung": 28,
+      "produk_diklik": 28
+    },
+    {
+      "tanggal": "2026-10-06",
+      "penjualan_idr": 110505.0,
+      "pesanan": 2,
+      "pengunjung": 28,
+      "produk_diklik": 31
+    },
+    {
+      "tanggal": "2026-10-07",
+      "penjualan_idr": 640947.0,
+      "pesanan": 9,
+      "pengunjung": 35,
+      "produk_diklik": 38
+    },
+    {
+      "tanggal": "2026-10-08",
+      "penjualan_idr": 491164.0,
+      "pesanan": 8,
+      "pengunjung": 34,
+      "produk_diklik": 31
+    },
+    {
+      "tanggal": "2026-10-09",
+      "penjualan_idr": 233524.0,
+      "pesanan": 4,
+      "pengunjung": 38,
+      "produk_diklik": 35
+    },
+    {
+      "tanggal": "2026-10-10",
+      "penjualan_idr": 156521.0,
+      "pesanan": 3,
+      "pengunjung": 30,
+      "produk_diklik": 30
+    },
+    {
+      "tanggal": "2026-10-11",
+      "penjualan_idr": 504902.0,
+      "pesanan": 8,
+      "pengunjung": 38,
+      "produk_diklik": 46
+    },
+    {
+      "tanggal": "2026-10-12",
+      "penjualan_idr": 657041.0,
+      "pesanan": 9,
+      "pengunjung": 40,
+      "produk_diklik": 38
+    },
+    {
+      "tanggal": "2026-10-13",
+      "penjualan_idr": 61874.0,
+      "pesanan": 1,
+      "pengunjung": 25,
+      "produk_diklik": 26
+    },
+    {
+      "tanggal": "2026-10-14",
+      "penjualan_idr": 227839.0,
+      "pesanan": 4,
+      "pengunjung": 26,
+      "produk_diklik": 23
+    },
+    {
+      "tanggal": "2026-10-15",
+      "penjualan_idr": 264954.0,
+      "pesanan": 4,
+      "pengunjung": 29,
+      "produk_diklik": 30
+    },
+    {
+      "tanggal": "2026-10-16",
+      "penjualan_idr": 175115.0,
+      "pesanan": 3,
+      "pengunjung": 28,
+      "produk_diklik": 38
+    },
+    {
+      "tanggal": "2026-10-17",
+      "penjualan_idr": 638068.0,
+      "pesanan": 11,
+      "pengunjung": 41,
+      "produk_diklik": 53
+    },
+    {
+      "tanggal": "2026-10-18",
+      "penjualan_idr": 429353.0,
+      "pesanan": 6,
+      "pengunjung": 25,
+      "produk_diklik": 36
+    },
+    {
+      "tanggal": "2026-10-19",
+      "penjualan_idr": 519139.0,
+      "pesanan": 7,
+      "pengunjung": 27,
+      "produk_diklik": 24
+    },
+    {
+      "tanggal": "2026-10-20",
+      "penjualan_idr": 191192.0,
+      "pesanan": 3,
+      "pengunjung": 21,
+      "produk_diklik": 21
+    },
+    {
+      "tanggal": "2026-10-21",
+      "penjualan_idr": 414419.0,
+      "pesanan": 8,
+      "pengunjung": 36,
+      "produk_diklik": 36
+    },
+    {
+      "tanggal": "2026-10-22",
+      "penjualan_idr": 178144.0,
+      "pesanan": 3,
+      "pengunjung": 22,
+      "produk_diklik": 23
+    },
+    {
+      "tanggal": "2026-10-23",
+      "penjualan_idr": 222178.0,
+      "pesanan": 4,
+      "pengunjung": 34,
+      "produk_diklik": 39
+    },
+    {
+      "tanggal": "2026-10-24",
+      "penjualan_idr": 292619.0,
+      "pesanan": 6,
+      "pengunjung": 36,
+      "produk_diklik": 42
+    },
+    {
+      "tanggal": "2026-10-25",
+      "penjualan_idr": 411565.0,
+      "pesanan": 7,
+      "pengunjung": 43,
+      "produk_diklik": 41
+    },
+    {
+      "tanggal": "2026-10-26",
+      "penjualan_idr": 479685.0,
+      "pesanan": 9,
+      "pengunjung": 37,
+      "produk_diklik": 48
+    },
+    {
+      "tanggal": "2026-10-27",
+      "penjualan_idr": 125331.0,
+      "pesanan": 2,
+      "pengunjung": 25,
+      "produk_diklik": 29
+    },
+    {
+      "tanggal": "2026-10-28",
+      "penjualan_idr": 696190.0,
+      "pesanan": 13,
+      "pengunjung": 36,
+      "produk_diklik": 40
+    },
+    {
+      "tanggal": "2026-10-29",
+      "penjualan_idr": 605484.0,
+      "pesanan": 13,
+      "pengunjung": 43,
+      "produk_diklik": 46
+    },
+    {
+      "tanggal": "2026-10-30",
+      "penjualan_idr": 314776.0,
+      "pesanan": 5,
+      "pengunjung": 42,
+      "produk_diklik": 47
+    },
+    {
+      "tanggal": "2026-10-31",
+      "penjualan_idr": 583070.0,
+      "pesanan": 8,
+      "pengunjung": 44,
+      "produk_diklik": 47
+    },
+    {
+      "tanggal": "2026-11-01",
+      "penjualan_idr": 481219.0,
+      "pesanan": 8,
+      "pengunjung": 44,
+      "produk_diklik": 57
+    },
+    {
+      "tanggal": "2026-11-02",
+      "penjualan_idr": 308140.0,
+      "pesanan": 5,
+      "pengunjung": 26,
+      "produk_diklik": 29
+    },
+    {
+      "tanggal": "2026-11-03",
+      "penjualan_idr": 383192.0,
+      "pesanan": 7,
+      "pengunjung": 31,
+      "produk_diklik": 37
+    },
+    {
+      "tanggal": "2026-11-04",
+      "penjualan_idr": 311991.0,
+      "pesanan": 4,
+      "pengunjung": 33,
+      "produk_diklik": 35
+    },
+    {
+      "tanggal": "2026-11-05",
+      "penjualan_idr": 486735.0,
+      "pesanan": 8,
+      "pengunjung": 28,
+      "produk_diklik": 35
+    },
+    {
+      "tanggal": "2026-11-06",
+      "penjualan_idr": 547508.0,
+      "pesanan": 9,
+      "pengunjung": 39,
+      "produk_diklik": 43
+    },
+    {
+      "tanggal": "2026-11-07",
+      "penjualan_idr": 672427.0,
+      "pesanan": 10,
+      "pengunjung": 47,
+      "produk_diklik": 47
+    },
+    {
+      "tanggal": "2026-11-08",
+      "penjualan_idr": 479416.0,
+      "pesanan": 8,
+      "pengunjung": 42,
+      "produk_diklik": 42
+    },
+    {
+      "tanggal": "2026-11-09",
+      "penjualan_idr": 547501.0,
+      "pesanan": 9,
+      "pengunjung": 36,
+      "produk_diklik": 39
+    },
+    {
+      "tanggal": "2026-11-10",
+      "penjualan_idr": 504500.0,
+      "pesanan": 9,
+      "pengunjung": 29,
+      "produk_diklik": 36
+    },
+    {
+      "tanggal": "2026-11-11",
+      "penjualan_idr": 240231.0,
+      "pesanan": 4,
+      "pengunjung": 40,
+      "produk_diklik": 46
+    },
+    {
+      "tanggal": "2026-11-12",
+      "penjualan_idr": 326610.0,
+      "pesanan": 6,
+      "pengunjung": 39,
+      "produk_diklik": 36
+    },
+    {
+      "tanggal": "2026-11-13",
+      "penjualan_idr": 433624.0,
+      "pesanan": 9,
+      "pengunjung": 37,
+      "produk_diklik": 48
+    },
+    {
+      "tanggal": "2026-11-14",
+      "penjualan_idr": 386496.0,
+      "pesanan": 9,
+      "pengunjung": 55,
+      "produk_diklik": 57
+    },
+    {
+      "tanggal": "2026-11-15",
+      "penjualan_idr": 931813.0,
+      "pesanan": 15,
+      "pengunjung": 65,
+      "produk_diklik": 78
+    },
+    {
+      "tanggal": "2026-11-16",
+      "penjualan_idr": 224802.0,
+      "pesanan": 4,
+      "pengunjung": 34,
+      "produk_diklik": 36
+    },
+    {
+      "tanggal": "2026-11-17",
+      "penjualan_idr": 466408.0,
+      "pesanan": 7,
+      "pengunjung": 27,
+      "produk_diklik": 31
+    },
+    {
+      "tanggal": "2026-11-18",
+      "penjualan_idr": 316403.0,
+      "pesanan": 5,
+      "pengunjung": 25,
+      "produk_diklik": 24
+    },
+    {
+      "tanggal": "2026-11-19",
+      "penjualan_idr": 417821.0,
+      "pesanan": 7,
+      "pengunjung": 25,
+      "produk_diklik": 24
+    },
+    {
+      "tanggal": "2026-11-20",
+      "penjualan_idr": 368810.0,
+      "pesanan": 6,
+      "pengunjung": 36,
+      "produk_diklik": 36
+    },
+    {
+      "tanggal": "2026-11-21",
+      "penjualan_idr": 500049.0,
+      "pesanan": 9,
+      "pengunjung": 44,
+      "produk_diklik": 57
+    },
+    {
+      "tanggal": "2026-11-22",
+      "penjualan_idr": 416248.0,
+      "pesanan": 7,
+      "pengunjung": 40,
+      "produk_diklik": 48
+    },
+    {
+      "tanggal": "2026-11-23",
+      "penjualan_idr": 214066.0,
+      "pesanan": 4,
+      "pengunjung": 38,
+      "produk_diklik": 36
+    },
+    {
+      "tanggal": "2026-11-24",
+      "penjualan_idr": 445700.0,
+      "pesanan": 8,
+      "pengunjung": 28,
+      "produk_diklik": 35
+    },
+    {
+      "tanggal": "2026-11-25",
+      "penjualan_idr": 447670.0,
+      "pesanan": 7,
+      "pengunjung": 38,
+      "produk_diklik": 37
+    },
+    {
+      "tanggal": "2026-11-26",
+      "penjualan_idr": 288697.0,
+      "pesanan": 5,
+      "pengunjung": 49,
+      "produk_diklik": 48
+    },
+    {
+      "tanggal": "2026-11-27",
+      "penjualan_idr": 382095.0,
+      "pesanan": 6,
+      "pengunjung": 39,
+      "produk_diklik": 49
+    },
+    {
+      "tanggal": "2026-11-28",
+      "penjualan_idr": 397274.0,
+      "pesanan": 8,
+      "pengunjung": 49,
+      "produk_diklik": 48
+    },
+    {
+      "tanggal": "2026-11-29",
+      "penjualan_idr": 373675.0,
+      "pesanan": 8,
+      "pengunjung": 38,
+      "produk_diklik": 41
+    }
+  ],
+  "pola_hari": [
+    {
+      "hari": "Senin",
+      "jumlah_hari": 12,
+      "rata2_penjualan_idr": 389510.0,
+      "rata2_pesanan": 6.33,
+      "rata2_pengunjung": 30.5
+    },
+    {
+      "hari": "Selasa",
+      "jumlah_hari": 13,
+      "rata2_penjualan_idr": 277093.0,
+      "rata2_pesanan": 4.62,
+      "rata2_pengunjung": 25.15
+    },
+    {
+      "hari": "Rabu",
+      "jumlah_hari": 13,
+      "rata2_penjualan_idr": 423325.0,
+      "rata2_pesanan": 7.23,
+      "rata2_pengunjung": 31.69
+    },
+    {
+      "hari": "Kamis",
+      "jumlah_hari": 13,
+      "rata2_penjualan_idr": 328077.0,
+      "rata2_pesanan": 5.69,
+      "rata2_pengunjung": 32.69
+    },
+    {
+      "hari": "Jumat",
+      "jumlah_hari": 13,
+      "rata2_penjualan_idr": 327048.0,
+      "rata2_pesanan": 5.77,
+      "rata2_pengunjung": 33.31
+    },
+    {
+      "hari": "Sabtu",
+      "jumlah_hari": 13,
+      "rata2_penjualan_idr": 427866.0,
+      "rata2_pesanan": 7.38,
+      "rata2_pengunjung": 39.08
+    },
+    {
+      "hari": "Minggu",
+      "jumlah_hari": 13,
+      "rata2_penjualan_idr": 454588.0,
+      "rata2_pesanan": 7.62,
+      "rata2_pengunjung": 38.69
+    }
+  ],
+  "funnel_status": [
+    {
+      "status": "dibuat",
+      "pesanan": 574,
+      "penjualan_idr": 33768077.0,
+      "persen_dari_dibuat": 100.0
+    },
+    {
+      "status": "siap_dikirim",
+      "pesanan": 546,
+      "penjualan_idr": 32177202.0,
+      "persen_dari_dibuat": 95.12
+    },
+    {
+      "status": "dibayar",
+      "pesanan": 534,
+      "penjualan_idr": 31373059.0,
+      "persen_dari_dibuat": 93.03
+    }
+  ],
+  "insights": [
+    "Rata-rata penjualan tertinggi pada hari Minggu.",
+    "93.03% pesanan dibuat sampai dibayar."
+  ]
+}
