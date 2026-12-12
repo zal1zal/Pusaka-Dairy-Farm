@@ -1,5 +1,7 @@
 """RAG consultation orchestration service."""
 
+import difflib
+import re
 import time
 from typing import Callable
 from uuid import uuid4
@@ -15,7 +17,12 @@ from app.schemas.chat import (
 )
 from app.schemas.common import ResponseMeta
 from app.schemas.intent import IntentLabel
-from app.services.ai.guardrails import check_output, evaluate_input
+from app.services.ai.guardrails import (
+    _OFF_TOPIC_PATTERNS,
+    _matches_any,
+    check_output,
+    evaluate_input,
+)
 from app.services.ai.llm_client import LLMClient, LLMClientError
 from app.services.ai.vector_store import SearchResult, VectorStore
 from scripts.ingest_knowledge_base import load_knowledge_base_documents
@@ -25,15 +32,67 @@ IntentPredictor = Callable[[str], tuple[IntentLabel | None, float | None]]
 _DOMAIN_INTENT_KEYWORDS: list[tuple[IntentLabel, tuple[str, ...]]] = [
     (
         IntentLabel.PURCHASE_AND_ORDER_INFO,
-        ("beli", "pesan", "order", "checkout", "shopee", "tokopedia", "bayar", "kirim"),
+        (
+            "beli",
+            "pesan",
+            "order",
+            "checkout",
+            "shopee",
+            "tokopedia",
+            "bayar",
+            "kirim",
+            "link",
+            "toko",
+        ),
     ),
     (
         IntentLabel.DOSAGE_AND_SERVING_GUIDE,
-        ("takaran", "dosis", "minum", "saji", "cair", "simpan", "freezer", "chiller"),
+        (
+            "takaran",
+            "dosis",
+            "minum",
+            "saji",
+            "cair",
+            "mencairkan",
+            "simpan",
+            "menyimpan",
+            "freezer",
+            "chiller",
+        ),
     ),
     (
         IntentLabel.PRODUCT_PACKAGE_RECOMMENDATION,
-        ("paket", "varian", "ukuran", "harga", "botol", "250", "500", "pet", "hewan"),
+        ("paket", "varian", "ukuran", "harga", "botol", "250", "500", "200", "pcs", "pet", "hewan"),
+    ),
+    (
+        IntentLabel.NUTRITION_EDUCATION,
+        (
+            "nutrisi",
+            "gizi",
+            "manfaat",
+            "kandungan",
+            "kalsium",
+            "fosfor",
+            "magnesium",
+            "kalium",
+            "selenium",
+            "zinc",
+            "protein",
+            "vitamin",
+            "prebiotik",
+            "oligosakarida",
+            "kasein",
+            "laktosa",
+            "mct",
+            "globula",
+            "pencernaan",
+            "lambung",
+            "tulang",
+            "sendi",
+            "stamina",
+            "imun",
+            "prengus",
+        ),
     ),
 ]
 
@@ -58,6 +117,207 @@ def _build_extractive_fallback(results: list[SearchResult]) -> str:
     )
 
 
+_SLANG_TYPO_MAP: dict[str, str] = {
+    "gmn": "gimana",
+    "gmna": "gimana",
+    "gimna": "gimana",
+    "bgmn": "bagaimana",
+    "cr": "cara",
+    "cra": "cara",
+    "brp": "berapa",
+    "brpa": "berapa",
+    "hrg": "harga",
+    "hrga": "harga",
+    "hrgny": "harga",
+    "hrgnya": "harga",
+    "hargany": "harga",
+    "dmn": "dimana",
+    "dmna": "dimana",
+    "bwt": "buat",
+    "yg": "yang",
+    "utk": "untuk",
+    "ga": "tidak",
+    "gak": "tidak",
+    "gk": "tidak",
+    "ngga": "tidak",
+    "nggak": "tidak",
+    "tp": "tapi",
+    "sm": "sama",
+    "dlm": "dalam",
+    "bgt": "banget",
+    "bkn": "bukan",
+    "jd": "jadi",
+    "klo": "kalau",
+    "klu": "kalau",
+    "jg": "juga",
+    "blh": "boleh",
+    "bs": "bisa",
+    "bsa": "bisa",
+    "skrg": "sekarang",
+    "sdh": "sudah",
+    "udh": "sudah",
+    "blm": "belum",
+    "ordr": "order",
+    "orderny": "order",
+    "ordernya": "order",
+    "irder": "order",
+    "irderny": "order",
+    "irdernya": "order",
+    "bli": "beli",
+    "bliny": "beli",
+    "blinya": "beli",
+    "beliny": "beli",
+    "belinya": "beli",
+    "psn": "pesan",
+    "psen": "pesan",
+    "pesen": "pesan",
+    "pesanny": "pesan",
+    "pesannya": "pesan",
+    "chkout": "checkout",
+    "cekout": "checkout",
+    "co": "checkout",
+    "shope": "shopee",
+    "shopi": "shopee",
+    "shpee": "shopee",
+    "sopi": "shopee",
+    "lnk": "link",
+    "ling": "link",
+    "linkny": "link",
+    "linknya": "link",
+    "nyairin": "mencairkan",
+    "nyairinny": "mencairkan",
+    "nyairinnya": "mencairkan",
+    "cairin": "mencairkan",
+    "ncairin": "mencairkan",
+    "nyimpen": "menyimpan",
+    "simpen": "simpan",
+    "mnfaat": "manfaat",
+    "mnfaatny": "manfaat",
+    "mnfaatnya": "manfaat",
+    "manfat": "manfaat",
+    "pkt": "paket",
+    "pket": "paket",
+    "paketny": "paket",
+    "paketnya": "paket",
+    "btl": "botol",
+    "ssu": "susu",
+    "kmbing": "kambing",
+    "kmbng": "kambing",
+    "prngus": "prengus",
+    "lmbng": "lambung",
+    "krm": "kirim",
+    "ongkr": "ongkir",
+}
+
+_FUZZY_DOMAIN_VOCAB = (
+    "order",
+    "shopee",
+    "paket",
+    "harga",
+    "pesan",
+    "checkout",
+    "kambing",
+    "prengus",
+    "mencairkan",
+    "manfaat",
+    "nutrisi",
+    "freezer",
+    "chiller",
+    "katalog",
+)
+
+
+def normalize_indonesian_chat(text: str) -> str:
+    """Normalize Indonesian chat abbreviations and 1-char domain typos cleanly."""
+    tokens = re.findall(r"[A-Za-z0-9]+|[^A-Za-z0-9]+", text)
+    normalized_parts: list[str] = []
+    for token in tokens:
+        if not token.isalnum():
+            normalized_parts.append(token)
+            continue
+        low = token.lower()
+        if low in _SLANG_TYPO_MAP:
+            normalized_parts.append(_SLANG_TYPO_MAP[low])
+            continue
+        # Strip colloquial possessive suffixes "-ny" / "-nya" on known stems
+        if len(low) >= 5 and (low.endswith("nya") or low.endswith("ny")):
+            stem = low[:-3] if low.endswith("nya") else low[:-2]
+            if stem in _SLANG_TYPO_MAP:
+                normalized_parts.append(_SLANG_TYPO_MAP[stem])
+                continue
+            if stem in _FUZZY_DOMAIN_VOCAB:
+                normalized_parts.append(stem)
+                continue
+        # Fuzzy match 1-character typos for domain terms (len >= 5 to avoid false positives)
+        if len(low) >= 5 and low not in _FUZZY_DOMAIN_VOCAB:
+            matches = difflib.get_close_matches(low, _FUZZY_DOMAIN_VOCAB, n=1, cutoff=0.8)
+            if matches:
+                normalized_parts.append(matches[0])
+                continue
+        normalized_parts.append(token)
+    return "".join(normalized_parts)
+
+
+_EXPLICIT_ORDER_SIGNALS = (
+    "link order",
+    "link beli",
+    "link shopee",
+    "link toko",
+    "cara order",
+    "cara beli",
+    "cara pesan",
+    "ordernya",
+    "belinya",
+    "pesannya",
+    "mau order",
+    "mau beli",
+    "mau pesan",
+    "checkout",
+    "shopee",
+    "order",
+)
+
+
+def _has_whole_word(text: str, phrase: str) -> bool:
+    return bool(re.search(rf"\b{re.escape(phrase)}\b", text))
+
+
+def _is_contextual_followup(
+    query: str, history: list[dict[str, str]]
+) -> bool:
+    """Return True if a short follow-up references terms from the previous turn."""
+    if not history:
+        return False
+    lowered = query.lower()
+    if _matches_any(_OFF_TOPIC_PATTERNS, lowered):
+        return False
+    last_assistant = next(
+        (
+            turn.get("content", "").lower()
+            for turn in reversed(history)
+            if turn.get("role") == "assistant"
+        ),
+        "",
+    )
+    if not last_assistant:
+        return False
+    stopwords = {
+        "yang", "untuk", "dari", "pada", "dengan", "atau", "juga", "bisa",
+        "akan", "tidak", "dalam", "adalah", "sebagai", "lebih", "sangat",
+        "kalau", "gimana", "bagaimana", "apakah", "berapa", "kenapa",
+        "mana", "saja", "buat", "sama", "kakak", "halo", "terima", "kasih",
+    }
+    query_terms = {
+        tok for tok in re.findall(r"[a-z0-9]{4,}", lowered) if tok not in stopwords
+    }
+    assistant_terms = {
+        tok
+        for tok in re.findall(r"[a-z0-9]{4,}", last_assistant)
+        if tok not in stopwords
+    }
+    return bool(query_terms & assistant_terms)
+
+
 def _default_intent_predictor(
     text: str,
 ) -> tuple[IntentLabel | None, float | None]:
@@ -65,7 +325,26 @@ def _default_intent_predictor(
     try:
         from app.services.ai.intent_classifier import predict_intent
 
-        prediction = predict_intent(text)
+        cleaned = normalize_indonesian_chat(text)
+        prediction = predict_intent(cleaned)
+        lowered = cleaned.lower()
+        # Never rescue messages that match explicit off-topic patterns (e.g. stocks,
+        # recipes, essays, travel) or medical restrictions.
+        if (
+            prediction.intent is not IntentLabel.MEDICAL_RESTRICTED
+            and not _matches_any(_OFF_TOPIC_PATTERNS, lowered)
+            and (
+                prediction.intent is IntentLabel.OUT_OF_CONTEXT
+                or prediction.confidence < 0.55
+            )
+        ):
+            if any(_has_whole_word(lowered, sig) for sig in _EXPLICIT_ORDER_SIGNALS):
+                return IntentLabel.PURCHASE_AND_ORDER_INFO, max(
+                    prediction.confidence, 0.78
+                )
+            for domain_intent, keywords in _DOMAIN_INTENT_KEYWORDS:
+                if any(_has_whole_word(lowered, kw) for kw in keywords):
+                    return domain_intent, max(prediction.confidence, 0.72)
         return prediction.intent, prediction.confidence
     except (ImportError, FileNotFoundError, ValueError):
         return None, None
@@ -111,13 +390,27 @@ class RAGService:
         started = time.perf_counter()
         req_id = request_id or f"chat-{uuid4().hex[:12]}"
 
+        normalized_query = normalize_indonesian_chat(request.message)
+        history_dicts = [
+            {"role": turn.role.value, "content": turn.content}
+            for turn in request.conversation_history
+        ]
+
         intent: IntentLabel | None = None
         confidence: float | None = None
         if self.intent_predictor is not None:
-            intent, confidence = self.intent_predictor(request.message)
+            intent, confidence = self.intent_predictor(normalized_query)
+
+        # Allow genuine follow-up questions referencing terms from the prior
+        # assistant turn (e.g., "gunanya fosfor apa?").
+        if (
+            intent is IntentLabel.OUT_OF_CONTEXT
+            and _is_contextual_followup(normalized_query, history_dicts)
+        ):
+            intent, confidence = _infer_provisional_intent(normalized_query)
 
         guardrail_decision = evaluate_input(
-            request.message,
+            normalized_query,
             intent=intent,
             confidence=confidence,
         )
@@ -166,8 +459,11 @@ class RAGService:
             )
 
         self.ensure_knowledge_loaded()
+        search_query = guardrail_decision.normalized_text
+        if history_dicts and len(search_query.split()) <= 6 and "susu" not in search_query.lower():
+            search_query = f"{search_query} susu kambing"
         search_results = self.vector_store.search(
-            guardrail_decision.normalized_text,
+            search_query,
             top_k=self.top_k,
         )
 

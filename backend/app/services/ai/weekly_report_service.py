@@ -105,11 +105,11 @@ def _build_deterministic_report(
         )
     if buy_clicks is not None and visitors and ctr is not None and ctr < 5.0:
         actions.append(
-            "Optimalkan ajakan CTA tombol Beli Shopee/Tokopedia di Landing Page dan respons chatbot."
+            "Optimalkan ajakan CTA tombol Beli Shopee di Landing Page dan respons chatbot."
         )
     if revenue is None:
         actions.append(
-            "Unggah file export CSV/Excel penjualan terbaru dari Shopee/Tokopedia untuk melengkapi analitik pendapatan."
+            "Unggah file export CSV/Excel penjualan terbaru dari Shopee untuk melengkapi analitik pendapatan."
         )
     if not actions:
         actions.append(

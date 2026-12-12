@@ -18,6 +18,7 @@ Spesifikasi OpenAPI lengkap berada di [`contracts/openapi.yaml`](../contracts/op
 | `POST` | `/api/v1/reports/weekly-performance` | Menghasilkan laporan performa mingguan berdasarkan KPI terkunci (metrik `null` tetap dilaporkan belum tersedia). | `contracts/examples/reports/weekly_report_response.json` |
 | `GET` | `/api/v1/whatsapp/webhook` | Verifikasi webhook WhatsApp Cloud API (`hub.mode`, `hub.verify_token`, `hub.challenge`). | — |
 | `POST` | `/api/v1/whatsapp/webhook` | Menerima pesan teks dari nomor uji WhatsApp Cloud API dan meneruskannya ke pipeline RAG. | — |
+| `POST` | `/api/v1/telegram/webhook` | Menerima update pesan Telegram Bot (`@BotFather`) dan membalas otomatis melalui pipeline RAG + Gemini. | — |
 
 ---
 
@@ -38,7 +39,7 @@ Dari folder `backend/` (dengan `.venv` aktif):
 
 ```powershell
 $env:PYTHONPATH="."
-python -c "import uvicorn; from fastapi import FastAPI; from app.api.v1 import chat, intent, reports, sentiment, whatsapp; app = FastAPI(title='Pusaka Dairy Farm AI API'); app.include_router(intent.router); app.include_router(chat.router); app.include_router(sentiment.router); app.include_router(reports.router); app.include_router(whatsapp.router); uvicorn.run(app, host='127.0.0.1', port=8000)"
+python -c "import uvicorn; from fastapi import FastAPI; from app.api.v1 import chat, intent, reports, sentiment, telegram, whatsapp; app = FastAPI(title='Pusaka Dairy Farm AI API'); app.include_router(intent.router); app.include_router(chat.router); app.include_router(sentiment.router); app.include_router(reports.router); app.include_router(whatsapp.router); app.include_router(telegram.router); uvicorn.run(app, host='127.0.0.1', port=8000)"
 ```
 
 Buka browser ke `http://127.0.0.1:8000/docs` untuk mencoba seluruh endpoint secara langsung.

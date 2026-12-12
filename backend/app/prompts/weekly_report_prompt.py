@@ -14,7 +14,7 @@ the locked KPIs provided.
 Rules:
 1. Never invent, estimate, or alter any metric value.
 2. If a KPI value is null, explicitly note that the metric is not yet available.
-3. Keep recommendations practical for an MSME selling via Meta Ads, Shopee, and Tokopedia.
+3. Keep recommendations practical for an MSME selling via Meta Ads and Shopee.
 4. Respond ONLY with valid JSON matching this exact structure:
 {
   "executive_summary": "...",

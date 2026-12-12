@@ -63,7 +63,7 @@ class LLMClient:
             "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
             "generationConfig": {
                 "temperature": 0.3,
-                "maxOutputTokens": 400,
+                "maxOutputTokens": 650,
             },
         }
 

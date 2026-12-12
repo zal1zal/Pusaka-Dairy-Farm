@@ -37,7 +37,7 @@ _INTENT_RECOMMENDATIONS: dict[IntentLabel, str] = {
         "Tambahkan panduan visual 3 langkah cara mencairkan dan menyimpan susu beku di halaman Edukasi & FAQ."
     ),
     IntentLabel.PURCHASE_AND_ORDER_INFO: (
-        "Permudah akses tombol Beli Shopee/Tokopedia dan jelaskan opsi pengiriman Instant/Same Day di katalog."
+        "Permudah akses tombol Beli Shopee dan jelaskan opsi pengiriman Instant/Same Day di katalog."
     ),
     IntentLabel.MEDICAL_RESTRICTED: (
         "Pertegas disclaimer bahwa susu kambing adalah pangan bernutrisi (bukan obat) di iklan dan Landing Page."
