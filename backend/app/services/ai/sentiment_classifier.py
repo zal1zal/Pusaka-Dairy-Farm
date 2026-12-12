@@ -31,10 +31,14 @@ from app.schemas.sentiment import (
     Testimonial,
 )
 
-MODEL_VERSION = "sentiment-tfidf-lr-balanced-v1"
+MODEL_VERSION = "sentiment-prdect-goatmilk-lr-v2"
 _DATA_ENV = "SENTIMENT_DATA_PATH"
-_DATA_RELATIVE = Path("data") / "synthetic" / "sample_reviews.csv"
-_SHOWCASE_MIN_CONFIDENCE = 0.65
+_DATA_CANDIDATES = (
+    Path("data") / "processed" / "sentiment_combined.csv",
+    Path("data") / "synthetic" / "sample_reviews.csv",
+)
+_ARTIFACT_PATH = Path(__file__).resolve().parents[2] / "models_store" / "sentiment_classifier.joblib"
+_SHOWCASE_MIN_CONFIDENCE = 0.55
 
 _lock = threading.Lock()
 _pipeline: Pipeline | None = None
@@ -88,9 +92,10 @@ def _find_data_file() -> Path | None:
         return path
 
     for parent in Path(__file__).resolve().parents:
-        candidate = parent / _DATA_RELATIVE
-        if candidate.is_file():
-            return candidate
+        for rel_path in _DATA_CANDIDATES:
+            candidate = parent / rel_path
+            if candidate.is_file():
+                return candidate
     return None
 
 
@@ -120,11 +125,20 @@ def build_pipeline() -> Pipeline:
     """Word + character TF-IDF with balanced Logistic Regression for Indonesian reviews."""
     features = FeatureUnion(
         [
-            ("word", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=2)),
+            (
+                "word",
+                TfidfVectorizer(
+                    ngram_range=(1, 2), sublinear_tf=True, min_df=2, max_features=25000
+                ),
+            ),
             (
                 "char",
                 TfidfVectorizer(
-                    analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, min_df=2
+                    analyzer="char_wb",
+                    ngram_range=(3, 5),
+                    sublinear_tf=True,
+                    min_df=3,
+                    max_features=35000,
                 ),
             ),
         ]
@@ -134,7 +148,7 @@ def build_pipeline() -> Pipeline:
             ("features", features),
             (
                 "classifier",
-                LogisticRegression(max_iter=1000, class_weight="balanced", C=3.0),
+                LogisticRegression(max_iter=1000, class_weight="balanced", C=2.0),
             ),
         ]
     )
@@ -145,10 +159,15 @@ def _get_pipeline() -> Pipeline:
     if _pipeline is None:
         with _lock:
             if _pipeline is None:
-                texts, labels = _load_rows()
-                pipeline = build_pipeline()
-                pipeline.fit(texts, labels)
-                _pipeline = pipeline
+                if not os.environ.get(_DATA_ENV) and _ARTIFACT_PATH.is_file():
+                    import joblib
+
+                    _pipeline = joblib.load(_ARTIFACT_PATH)
+                else:
+                    texts, labels = _load_rows()
+                    pipeline = build_pipeline()
+                    pipeline.fit(texts, labels)
+                    _pipeline = pipeline
     return _pipeline
 
 

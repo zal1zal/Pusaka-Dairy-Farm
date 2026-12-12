@@ -27,7 +27,7 @@ def test_positive_review_marked_as_showcase_candidate() -> None:
     prediction = predict_sentiment(text, review_id="rev-pos-1")
 
     assert prediction.label == SentimentLabel.POSITIVE
-    assert prediction.confidence >= 0.65
+    assert prediction.confidence >= 0.55
     assert prediction.is_showcase_candidate is True
     assert prediction.is_priority_alert is False
     topics = extract_benefit_topics(text)
@@ -82,7 +82,7 @@ def test_sentiment_fastapi_endpoints_end_to_end() -> None:
     body_pos = res_pos.json()
     assert body_pos["data"]["label"] == "positive"
     assert body_pos["data"]["is_showcase_candidate"] is True
-    assert body_pos["meta"]["model_version"] == "sentiment-tfidf-lr-balanced-v1"
+    assert body_pos["meta"]["model_version"] == "sentiment-prdect-goatmilk-lr-v2"
 
     # Batch predict (neutral + negative high-priority)
     res_batch = client.post(
