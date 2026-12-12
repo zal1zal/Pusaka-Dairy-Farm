@@ -1,7 +1,9 @@
 """Tests for knowledge base ingestion, vector retrieval, RAG service, and WhatsApp."""
 
+import json
 from pathlib import Path
 
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -28,31 +30,99 @@ class _StubLLMClient:
         return LLMGenerationResult(text=self._reply_text, model_version="stub-v1")
 
 
-def test_load_knowledge_base_documents_has_chunks():
-    docs = load_knowledge_base_documents()
-    assert len(docs) >= 10
+@pytest.fixture()
+def sample_kb_dir(tmp_path: Path) -> Path:
+    """Create a self-contained synthetic knowledge base for reproducible tests."""
+    kb = tmp_path / "knowledge_base"
+    kb.mkdir(parents=True, exist_ok=True)
+
+    catalog = {
+        "umkm_profile": {
+            "name": "Pusaka Dairy Farm",
+            "location": "Bandung",
+            "product_category": "Susu Kambing Pasteurisasi Beku",
+            "marketplaces": {
+                "shopee": "https://shopee.co.id/pusakadairyfarm",
+                "tokopedia": "https://www.tokopedia.com/pusakadairyfarm",
+            },
+        },
+        "products": [
+            {
+                "id": "pdf-goat-250ml",
+                "name": "Susu Kambing Pasteurisasi Beku 250 ml",
+                "category": "Konsumsi Harian",
+                "volume_ml": 250,
+                "price_idr": 25000,
+                "packaging": "Botol tersegel beku",
+                "target_audience": ["Keluarga"],
+                "highlights": ["Tanpa pengawet"],
+                "storage": "Simpan di freezer, cairkan di chiller.",
+            },
+            {
+                "id": "pdf-goat-500ml",
+                "name": "Susu Kambing Pasteurisasi Beku 500 ml",
+                "category": "Paket Keluarga",
+                "volume_ml": 500,
+                "price_idr": 45000,
+                "packaging": "Botol tersegel beku",
+                "target_audience": ["Ibu-ibu dan keluarga"],
+                "highlights": ["Hemat untuk keluarga"],
+                "storage": "Cairkan bertahap di chiller sebelum diminum.",
+            },
+        ],
+    }
+    (kb / "products_catalog.json").write_text(
+        json.dumps(catalog, ensure_ascii=False), encoding="utf-8"
+    )
+    (kb / "faq_pusaka_dairy.md").write_text(
+        "# FAQ\n\n"
+        "## Cara Mencairkan Susu Beku\n"
+        "Pindahkan botol dari freezer ke chiller kulkas agar mencair bertahap.\n\n"
+        "## Cara Pemesanan\n"
+        "Pembelian dilakukan melalui Shopee dan Tokopedia Pusaka Dairy Farm.\n",
+        encoding="utf-8",
+    )
+    (kb / "goat_milk_benefits.md").write_text(
+        "# Manfaat Nutrisi\n\n"
+        "## Nutrisi Tulang dan Sendi\n"
+        "Susu kambing mengandung kalsium dan protein alami untuk nutrisi tulang dan sendi.\n",
+        encoding="utf-8",
+    )
+    return kb
+
+
+def test_load_knowledge_base_documents_has_chunks(sample_kb_dir: Path):
+    docs = load_knowledge_base_documents(kb_dir=sample_kb_dir)
+    assert len(docs) >= 6
     chunk_ids = {doc["chunk_id"] for doc in docs}
     assert "catalog-profile" in chunk_ids
     assert any(cid.startswith("catalog-pdf-goat") for cid in chunk_ids)
 
 
-def test_vector_store_persists_and_retrieves_relevant_chunks(tmp_path: Path):
+def test_vector_store_persists_and_retrieves_relevant_chunks(
+    tmp_path: Path, sample_kb_dir: Path
+):
     index_file = tmp_path / "knowledge_index.json"
-    store = build_and_save_index(index_path=index_file)
+    store = build_and_save_index(kb_dir=sample_kb_dir, index_path=index_file)
     assert index_file.exists()
-    assert store.count() >= 10
+    assert store.count() >= 6
 
     reloaded = VectorStore(index_path=index_file)
     assert reloaded.load() is True
     results = reloaded.search("cara mencairkan susu kambing beku di chiller", top_k=3)
     assert len(results) == 3
     assert all(0.0 <= item.relevance_score <= 1.0 for item in results)
-    assert any("cair" in item.content.lower() or "chiller" in item.content.lower() for item in results)
+    assert any(
+        "cair" in item.content.lower() or "chiller" in item.content.lower()
+        for item in results
+    )
 
 
-def test_rag_service_answers_domain_question_with_citations(tmp_path: Path):
+def test_rag_service_answers_domain_question_with_citations(
+    tmp_path: Path, sample_kb_dir: Path
+):
     index_file = tmp_path / "knowledge_index.json"
-    store = build_and_save_index(index_path=index_file)
+    store = build_and_save_index(kb_dir=sample_kb_dir, index_path=index_file)
     rag = RAGService(
         vector_store=store,
         llm_client=_StubLLMClient(
@@ -67,9 +137,11 @@ def test_rag_service_answers_domain_question_with_citations(tmp_path: Path):
     assert response.meta.fallback_used is False
 
 
-def test_rag_service_blocks_medical_and_out_of_context_before_llm(tmp_path: Path):
+def test_rag_service_blocks_medical_and_out_of_context_before_llm(
+    tmp_path: Path, sample_kb_dir: Path
+):
     index_file = tmp_path / "knowledge_index.json"
-    store = build_and_save_index(index_path=index_file)
+    store = build_and_save_index(kb_dir=sample_kb_dir, index_path=index_file)
     rag = RAGService(
         vector_store=store,
         llm_client=_StubLLMClient("Tidak boleh terpanggil"),
@@ -88,9 +160,11 @@ def test_rag_service_blocks_medical_and_out_of_context_before_llm(tmp_path: Path
     assert off_topic.data.citations == []
 
 
-def test_rag_service_falls_back_cleanly_without_llm_api_key(tmp_path: Path):
+def test_rag_service_falls_back_cleanly_without_llm_api_key(
+    tmp_path: Path, sample_kb_dir: Path
+):
     index_file = tmp_path / "knowledge_index.json"
-    store = build_and_save_index(index_path=index_file)
+    store = build_and_save_index(kb_dir=sample_kb_dir, index_path=index_file)
     rag = RAGService(vector_store=store, fallback_on_llm_error=True)
 
     response = rag.answer(ChatRequest(message="Bagaimana cara pesan di Shopee?"))
@@ -99,9 +173,11 @@ def test_rag_service_falls_back_cleanly_without_llm_api_key(tmp_path: Path):
     assert "Pusaka Dairy Farm" in response.data.reply
 
 
-def test_whatsapp_service_verification_and_webhook_processing(tmp_path: Path):
+def test_whatsapp_service_verification_and_webhook_processing(
+    tmp_path: Path, sample_kb_dir: Path
+):
     index_file = tmp_path / "knowledge_index.json"
-    store = build_and_save_index(index_path=index_file)
+    store = build_and_save_index(kb_dir=sample_kb_dir, index_path=index_file)
     rag = RAGService(
         vector_store=store,
         llm_client=_StubLLMClient("Pemesanan dapat dilakukan lewat Shopee atau Tokopedia."),
@@ -142,9 +218,11 @@ def test_whatsapp_service_verification_and_webhook_processing(tmp_path: Path):
     assert ack.sent_replies == 0
 
 
-def test_combined_fastapi_chat_and_whatsapp_routes(tmp_path: Path):
+def test_combined_fastapi_chat_and_whatsapp_routes(
+    tmp_path: Path, sample_kb_dir: Path
+):
     index_file = tmp_path / "knowledge_index.json"
-    store = build_and_save_index(index_path=index_file)
+    store = build_and_save_index(kb_dir=sample_kb_dir, index_path=index_file)
     rag = RAGService(
         vector_store=store,
         llm_client=_StubLLMClient(
@@ -188,4 +266,3 @@ def test_combined_fastapi_chat_and_whatsapp_routes(tmp_path: Path):
     )
     assert wa_verify.status_code == 200
     assert wa_verify.text == "ok-token"
-
