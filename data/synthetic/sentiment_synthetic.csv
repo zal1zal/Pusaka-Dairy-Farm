@@ -1,0 +1,451 @@
+text,label,template_family,fold_id,source
+"Sudah beberapa kali pesan, kemasan rapi, rasa susu kambing biasa.",neutral,neutral-23,0,synthetic_template
+"Anak muntah karena rasanya terlalu amis, tidak recommended",negative,negative-10,4,synthetic_template
+"Kemasan tidak bocor, sampai rumah aman, admin ramah ya.",positive,positive-19,1,synthetic_template
+"Sudah beberapa kali pesan, ada sedikit rasa amis tapi masih wajar, standar saja sih.",neutral,neutral-07,3,synthetic_template
+"Sudah beberapa kali pesan, rasanya oke, cuma aromanya agak kuat, standar saja ya.",neutral,neutral-20,2,synthetic_template
+"Bau prengusnya nempel, gelas saja masih bau, tidak recommended sih.",negative,negative-27,2,synthetic_template
+"Kemarin pesan, kemasan tidak bocor, sampai rumah aman, tidak amis sih.",positive,positive-19,1,synthetic_template
+"Sudah beberapa kali pesan, pengiriman agak lama tapi masih dalam estimasi, lumayan ya.",neutral,neutral-13,3,synthetic_template
+"Kemarin pesan, rasanya tidak berubah dari pembelian sebelumnya, biasa saja.",neutral,neutral-26,1,synthetic_template
+"Kemarin pesan, cukup puas, walau ekspektasi saya lebih tinggi, belum terasa bedanya",neutral,neutral-25,2,synthetic_template
+"Sudah beberapa kali pesan, rasanya creamy dan tidak amis sama sekali, admin ramah banget.",positive,positive-00,0,synthetic_template
+"Sudah beberapa kali pesan, kualitas menurun, tidak segar seperti dulu, pengiriman lama sih.",negative,negative-28,2,synthetic_template
+"Kemasan tidak bocor, sampai rumah aman, bakal pesan lagi",positive,positive-19,1,synthetic_template
+"Kemasan tidak bocor, sampai rumah aman",positive,positive-19,1,synthetic_template
+"Kemarin pesan, rasanya amis banget, anak saya tidak mau minum, kecewa banget sih.",negative,negative-00,0,synthetic_template
+"Anak saya minum setengah, sisanya tidak habis, belum bisa menilai ya.",neutral,neutral-18,1,synthetic_template
+"Anak saya suka, biasanya susah minum susu, anak suka ya.",positive,positive-02,1,synthetic_template
+"Kemarin pesan, teksturnya lembut, enak diminum hangat, pengiriman cepat ya.",positive,positive-16,3,synthetic_template
+"Baru coba, bau prengusnya nempel, gelas saja masih bau, amis banget ya.",negative,negative-27,2,synthetic_template
+"Kemarin pesan, pengemasan rapi pakai ice gel, tetap segar, rasanya enak ya.",positive,positive-28,1,synthetic_template
+"Kemarin pesan, kemasan sederhana, isinya sesuai deskripsi, belum terasa bedanya sih.",neutral,neutral-11,3,synthetic_template
+"Baru coba, admin ramah tapi balasnya agak lama.",neutral,neutral-21,4,synthetic_template
+"Baru coba, kemasan penyok dan segelnya rusak, amis banget sih.",negative,negative-15,4,synthetic_template
+"Botolnya pecah di jalan, kecewa banget, pengiriman lama ya.",negative,negative-08,1,synthetic_template
+"Baru coba, rasa susunya aneh, seperti sudah basi, kecewa banget",negative,negative-20,0,synthetic_template
+"Baru coba, kemasan rapi, rasa susu kambing biasa, tidak istimewa ya.",neutral,neutral-23,0,synthetic_template
+"Rasanya creamy dan tidak amis sama sekali, segar banget banget.",positive,positive-00,0,synthetic_template
+"Kemasan bocor, isinya tumpah di kardus, pengiriman lama banget.",negative,negative-02,3,synthetic_template
+"Kemarin pesan, suami yang awalnya tidak suka susu kambing jadi ikut minum, pengiriman cepat sih.",positive,positive-20,4,synthetic_template
+"Tidak enek, diminum pagi enak banget, rasanya enak sih.",positive,positive-06,3,synthetic_template
+"Sudah beberapa kali pesan, belum bisa menilai, baru minum dua kali, tidak istimewa",neutral,neutral-09,4,synthetic_template
+"Rasanya tidak berubah dari pembelian sebelumnya, cukup oke ya.",neutral,neutral-26,1,synthetic_template
+"Sudah beberapa kali pesan, admin balasnya standar, cukup membantu, lumayan.",neutral,neutral-05,1,synthetic_template
+"Baru coba, sudah repeat order tiga kali, puas, admin ramah ya.",positive,positive-17,4,synthetic_template
+"Sudah beberapa kali pesan, suami diare setelah minum semalam, kecewa banget banget.",negative,negative-18,3,synthetic_template
+"Kemarin pesan, harganya wajar untuk ukuran segini, standar saja",neutral,neutral-19,2,synthetic_template
+"Kemarin pesan, kemasan bocor, isinya tumpah di kardus, admin slow respon.",negative,negative-02,3,synthetic_template
+"Kemarin pesan, tidak sesuai deskripsi, isinya kurang banget.",negative,negative-17,0,synthetic_template
+"Pelayanannya bagus, dikirim sesuai jadwal, segar banget sih.",positive,positive-15,0,synthetic_template
+"Baru coba, rasanya amis banget, anak saya tidak mau minum, tidak enak ya.",negative,negative-00,0,synthetic_template
+"Tidak ada keluhan, tapi juga tidak ada yang spesial, tidak istimewa",neutral,neutral-16,2,synthetic_template
+"Baru coba, rasanya creamy dan tidak amis sama sekali, admin ramah sih.",positive,positive-00,0,synthetic_template
+"Kemarin pesan, pengiriman sesuai estimasi, tidak cepat tidak lambat, standar saja ya.",neutral,neutral-02,2,synthetic_template
+"Sudah beberapa kali pesan, pelayanannya buruk, admin judes pas ditanya, amis banget",negative,negative-19,0,synthetic_template
+"Kemarin pesan, recommended buat yang baru mau coba susu kambing, kemasan rapi sih.",positive,positive-26,4,synthetic_template
+"Baru coba, suami yang awalnya tidak suka susu kambing jadi ikut minum, tidak mengecewakan.",positive,positive-20,4,synthetic_template
+"Belum terasa efek apa-apa, masih observasi, biasa saja sih.",neutral,neutral-22,3,synthetic_template
+"Kualitas menurun, tidak segar seperti dulu, admin slow respon sih.",negative,negative-28,2,synthetic_template
+"Baru coba, admin slow respon, ditanya tidak dibalas-balas, amis banget sih.",negative,negative-04,1,synthetic_template
+"Kemarin pesan, pelayanannya bagus, dikirim sesuai jadwal, pengiriman cepat sih.",positive,positive-15,0,synthetic_template
+"Sudah beberapa kali pesan, orderan salah kirim dan lama diganti, pengiriman lama sih.",negative,negative-26,1,synthetic_template
+"Kemarin pesan, perut saya mules setelah minum ini, pengiriman lama.",negative,negative-06,2,synthetic_template
+"Baru coba, teksturnya lembut, enak diminum hangat, recommended.",positive,positive-16,3,synthetic_template
+"Anak minta dibuatkan lagi, doyan banget sih.",positive,positive-14,3,synthetic_template
+"Kemarin pesan, anak minta dibuatkan lagi, doyan banget, segar banget",positive,positive-14,3,synthetic_template
+"Rasanya biasa saja, standar susu kambing, belum terasa bedanya ya.",neutral,neutral-00,4,synthetic_template
+"Sudah beberapa kali pesan, rasanya tidak berubah dari pembelian sebelumnya, cukup oke.",neutral,neutral-26,1,synthetic_template
+"Baru coba, rasanya creamy dan tidak amis sama sekali, pengiriman cepat.",positive,positive-00,0,synthetic_template
+"Kemarin pesan, admin slow respon, ditanya tidak dibalas-balas, pengiriman lama.",negative,negative-04,1,synthetic_template
+"Pengiriman agak lama tapi masih dalam estimasi, belum bisa menilai sih.",neutral,neutral-13,3,synthetic_template
+"Rasanya lumayan, tapi tidak sampai bikin nagih, standar saja",neutral,neutral-04,3,synthetic_template
+"Admin slow respon, ditanya tidak dibalas-balas",negative,negative-04,1,synthetic_template
+"Baru coba, ada sedikit rasa amis tapi masih wajar, tidak istimewa ya.",neutral,neutral-07,3,synthetic_template
+"Baru coba, rasa susunya gurih, tidak terlalu manis, anak suka.",positive,positive-09,0,synthetic_template
+"Sudah beberapa kali pesan, rasanya mirip susu segar, tidak ada rasa aneh, tidak amis banget.",positive,positive-18,4,synthetic_template
+"Awalnya ragu karena takut amis, ternyata tidak, admin ramah ya.",positive,positive-08,2,synthetic_template
+"Baru coba, pengirimannya cepat, kemasan rapi dan aman, rasanya enak",positive,positive-03,2,synthetic_template
+"Kemarin pesan, enak dicampur madu, anak-anak suka, bakal pesan lagi ya.",positive,positive-21,1,synthetic_template
+"Sudah beberapa kali pesan, baru dibuka sudah bau asam menyengat, amis banget",negative,negative-16,3,synthetic_template
+"Sudah beberapa kali pesan, pengiriman lama banget, sampai rumah sudah tidak dingin, admin slow respon ya.",negative,negative-03,1,synthetic_template
+"Sudah beberapa kali pesan, rasanya mirip susu kambing pada umumnya, biasa saja banget.",neutral,neutral-10,4,synthetic_template
+"Kemarin pesan, kemasan sederhana, isinya sesuai deskripsi, standar saja.",neutral,neutral-11,3,synthetic_template
+"Kemarin pesan, anak saya minum setengah, sisanya tidak habis, standar saja",neutral,neutral-18,1,synthetic_template
+"Kemarin pesan, kemasan tidak bocor, sampai rumah aman, rasanya enak",positive,positive-19,1,synthetic_template
+"Kemarin pesan, pengiriman sesuai estimasi, tidak cepat tidak lambat, belum terasa bedanya.",neutral,neutral-02,2,synthetic_template
+"Sudah beberapa kali pesan, tidak enek, diminum pagi enak banget",positive,positive-06,3,synthetic_template
+"Kemarin pesan, ada sedikit rasa amis tapi masih wajar, cukup oke sih.",neutral,neutral-07,3,synthetic_template
+"Baru coba, pengiriman sesuai estimasi, tidak cepat tidak lambat, belum terasa bedanya sih.",neutral,neutral-02,2,synthetic_template
+"Baru coba, susunya asam, sepertinya sudah basi pas sampai, tidak recommended banget.",negative,negative-01,4,synthetic_template
+"Baru coba, tidak amis parah, tapi tetap terasa khas kambingnya, belum bisa menilai sih.",neutral,neutral-24,0,synthetic_template
+"Harga segini kualitasnya oke, tidak mengecewakan, admin ramah",positive,positive-11,3,synthetic_template
+"Baru coba, puas banget, bakal pesan lagi minggu depan, bakal pesan lagi ya.",positive,positive-29,2,synthetic_template
+"Recommended buat yang baru mau coba susu kambing, bakal pesan lagi banget.",positive,positive-26,4,synthetic_template
+"Baru coba, awalnya ragu karena takut amis, ternyata tidak banget.",positive,positive-08,2,synthetic_template
+"Baru coba, harga segini kualitasnya oke, tidak mengecewakan, recommended.",positive,positive-11,3,synthetic_template
+"Sudah beberapa kali pesan, belum bisa menilai, baru minum dua kali, cukup oke ya.",neutral,neutral-09,4,synthetic_template
+"Baru coba, rasanya mirip susu kambing pada umumnya, belum terasa bedanya sih.",neutral,neutral-10,4,synthetic_template
+"Baru coba, rasanya hambar dan amis, tidak enak sama sekali, admin slow respon",negative,negative-14,3,synthetic_template
+"Sudah komplain tapi tidak ada tindak lanjut, pengiriman lama sih.",negative,negative-11,4,synthetic_template
+"Admin balasnya standar, cukup membantu, cukup oke",neutral,neutral-05,1,synthetic_template
+"Baru coba, perut saya mules setelah minum ini, tidak enak ya.",negative,negative-06,2,synthetic_template
+"Sudah beberapa kali pesan, kirain bakal prengus, ternyata segar dan enak, recommended",positive,positive-01,4,synthetic_template
+"Rasa susunya gurih, tidak terlalu manis, admin ramah banget.",positive,positive-09,0,synthetic_template
+"Baru coba, harga segini kualitasnya oke, tidak mengecewakan, recommended banget.",positive,positive-11,3,synthetic_template
+"Baru coba, pengiriman oke, produk sesuai pesanan, belum terasa bedanya banget.",neutral,neutral-28,3,synthetic_template
+"Kemarin pesan, susunya asam, sepertinya sudah basi pas sampai, pengiriman lama ya.",negative,negative-01,4,synthetic_template
+"Kemarin pesan, puas banget, bakal pesan lagi minggu depan, pengiriman cepat banget.",positive,positive-29,2,synthetic_template
+"Sudah beberapa kali pesan, rasa susunya aneh, seperti sudah basi, kecewa banget banget.",negative,negative-20,0,synthetic_template
+"Sudah beberapa kali pesan, rasanya amis banget, anak saya tidak mau minum, tidak recommended banget.",negative,negative-00,0,synthetic_template
+"Baru coba, rasanya kecut, beda jauh dari pembelian sebelumnya, tidak recommended banget.",negative,negative-07,4,synthetic_template
+"Baru coba, botolnya pecah di jalan, kecewa banget, kemasan rusak",negative,negative-08,1,synthetic_template
+"Rasanya creamy dan tidak amis sama sekali, rasanya enak",positive,positive-00,0,synthetic_template
+"Baru sekali coba, belum terasa bedanya, standar saja banget.",neutral,neutral-03,0,synthetic_template
+"Sudah beberapa kali pesan, anak saya suka, biasanya susah minum susu ya.",positive,positive-02,1,synthetic_template
+"Sudah beberapa kali pesan, segar, tidak asam, rasanya pas, rasanya enak sih.",positive,positive-25,4,synthetic_template
+"Baru coba, suami yang awalnya tidak suka susu kambing jadi ikut minum, bakal pesan lagi.",positive,positive-20,4,synthetic_template
+"Sudah beberapa kali pesan, rasanya oke, cuma aromanya agak kuat, tidak istimewa sih.",neutral,neutral-20,2,synthetic_template
+"Sudah beberapa kali pesan, admin ramah tapi balasnya agak lama, lumayan banget.",neutral,neutral-21,4,synthetic_template
+"Kemarin pesan, masih ragu mau langganan atau tidak, biasa saja.",neutral,neutral-29,4,synthetic_template
+"Baru coba, pengiriman lama banget, sampai rumah sudah tidak dingin, tidak recommended ya.",negative,negative-03,1,synthetic_template
+Rasanya mirip susu kambing pada umumnya.,neutral,neutral-10,4,synthetic_template
+"Kemarin pesan, susunya asam, sepertinya sudah basi pas sampai, tidak enak banget.",negative,negative-01,4,synthetic_template
+"Kemarin pesan, kualitasnya sebanding dengan harganya, lumayan banget.",neutral,neutral-08,0,synthetic_template
+"Sudah beberapa kali pesan, tidak amis parah, tapi tetap terasa khas kambingnya, standar saja banget.",neutral,neutral-24,0,synthetic_template
+"Sudah beberapa kali pesan, harga segini kualitasnya oke, tidak mengecewakan, pengiriman cepat ya.",positive,positive-11,3,synthetic_template
+"Kemarin pesan, pengirimannya cepat, kemasan rapi dan aman, tidak mengecewakan sih.",positive,positive-03,2,synthetic_template
+"Sudah beberapa kali pesan, baru dibuka sudah bau asam menyengat, tidak enak",negative,negative-16,3,synthetic_template
+"Kemarin pesan, rasanya mirip susu kambing pada umumnya, cukup oke banget.",neutral,neutral-10,4,synthetic_template
+"Kemarin pesan, tidak recommended, pengiriman dan rasa sama-sama buruk, tidak recommended ya.",negative,negative-29,2,synthetic_template
+"Baru coba, suami diare setelah minum semalam, kecewa banget sih.",negative,negative-18,3,synthetic_template
+"Sudah beberapa kali pesan, adminnya ramah, fast respon pas tanya-tanya, segar banget",positive,positive-04,0,synthetic_template
+"Baru coba, susu sampai dalam keadaan baik, rasa standar, tidak istimewa.",neutral,neutral-17,0,synthetic_template
+"Baru coba, recommended buat yang baru mau coba susu kambing, segar banget.",positive,positive-26,4,synthetic_template
+"Sudah beberapa kali pesan, datang masih dingin, segar pas diminum, tidak mengecewakan",positive,positive-12,1,synthetic_template
+"Baru coba, harga segini kualitasnya oke, tidak mengecewakan, tidak mengecewakan sih.",positive,positive-11,3,synthetic_template
+"Kemarin pesan, suami diare setelah minum semalam, tidak recommended",negative,negative-18,3,synthetic_template
+"Sudah beberapa kali pesan, lumayan buat selingan, bukan yang terbaik, belum bisa menilai sih.",neutral,neutral-27,0,synthetic_template
+"Sudah beberapa kali pesan, tidak bikin perut kembung seperti susu sapi, tidak mengecewakan sih.",positive,positive-23,2,synthetic_template
+"Pelayanannya buruk, admin judes pas ditanya, kecewa banget.",negative,negative-19,0,synthetic_template
+"Baru coba, susunya menggumpal, sepertinya tidak segar, kapok pesan lagi sih.",negative,negative-12,1,synthetic_template
+"Sudah beberapa kali pesan, kualitas menurun, tidak segar seperti dulu, pengiriman lama ya.",negative,negative-28,2,synthetic_template
+"Sudah beberapa kali pesan, baru dibuka sudah bau asam menyengat, tidak enak sih.",negative,negative-16,3,synthetic_template
+"Kemasan penyok dan segelnya rusak, tidak recommended sih.",negative,negative-15,4,synthetic_template
+"Tidak ada keluhan, tapi juga tidak ada yang spesial, standar saja sih.",neutral,neutral-16,2,synthetic_template
+"Sudah beberapa kali pesan, baru sekali coba, belum terasa bedanya, lumayan banget.",neutral,neutral-03,0,synthetic_template
+"Botolnya pecah di jalan, kecewa banget, kemasan rusak sih.",negative,negative-08,1,synthetic_template
+"Sudah beberapa kali pesan, pengiriman lama banget, sampai rumah sudah tidak dingin, kapok pesan lagi ya.",negative,negative-03,1,synthetic_template
+"Baru coba, biasa saja, mungkin perlu coba lagi, belum bisa menilai.",neutral,neutral-15,1,synthetic_template
+"Sudah beberapa kali pesan, pengiriman sesuai estimasi, tidak cepat tidak lambat, belum bisa menilai banget.",neutral,neutral-02,2,synthetic_template
+"Kemarin pesan, admin ramah tapi balasnya agak lama, belum bisa menilai banget.",neutral,neutral-21,4,synthetic_template
+"Kemarin pesan, admin fast respon, pengiriman juga cepat, tidak amis banget.",positive,positive-22,2,synthetic_template
+"Kemarin pesan, pelayanannya bagus, dikirim sesuai jadwal banget.",positive,positive-15,0,synthetic_template
+"Anak mau minum tapi tidak terlalu antusias, belum bisa menilai sih.",neutral,neutral-06,4,synthetic_template
+"Sudah beberapa kali pesan, kirain bakal prengus, ternyata segar dan enak, kemasan rapi banget.",positive,positive-01,4,synthetic_template
+"Baru coba, rasanya ringan, tidak enek sama sekali, tidak amis.",positive,positive-27,3,synthetic_template
+"Baru coba, kualitas menurun, tidak segar seperti dulu, tidak enak ya.",negative,negative-28,2,synthetic_template
+"Kemasan oke, rasa tidak istimewa, standar saja ya.",neutral,neutral-01,1,synthetic_template
+"Kemarin pesan, rasanya kecut, beda jauh dari pembelian sebelumnya, kecewa banget",negative,negative-07,4,synthetic_template
+"Baru coba, kemasannya bersih, susunya terasa segar, recommended",positive,positive-07,2,synthetic_template
+"Kemarin pesan, tidak sesuai deskripsi, isinya kurang, kemasan rusak ya.",negative,negative-17,0,synthetic_template
+"Sudah beberapa kali pesan, belum bisa menilai, baru minum dua kali, belum bisa menilai.",neutral,neutral-09,4,synthetic_template
+"Baru coba, tidak amis parah, tapi tetap terasa khas kambingnya, masih wajar sih.",neutral,neutral-24,0,synthetic_template
+"Sudah beberapa kali pesan, rasanya ringan, tidak enek sama sekali, rasanya enak.",positive,positive-27,3,synthetic_template
+"Kemarin pesan, belum bisa menilai, baru minum dua kali, biasa saja banget.",neutral,neutral-09,4,synthetic_template
+"Baru coba, ada sedikit rasa amis tapi masih wajar, cukup oke banget.",neutral,neutral-07,3,synthetic_template
+"Kemarin pesan, rasa gurihnya terasa, tapi agak enek sedikit, biasa saja",neutral,neutral-14,1,synthetic_template
+"Sudah beberapa kali pesan, pengiriman oke, produk sesuai pesanan, tidak istimewa ya.",neutral,neutral-28,3,synthetic_template
+"Sudah beberapa kali pesan, rasanya creamy dan tidak amis sama sekali, recommended ya.",positive,positive-00,0,synthetic_template
+"Baru coba, datang masih dingin, segar pas diminum, rasanya enak.",positive,positive-12,1,synthetic_template
+"Sudah beberapa kali pesan, pengiriman agak lama tapi masih dalam estimasi, standar saja sih.",neutral,neutral-13,3,synthetic_template
+"Sudah beberapa kali pesan, botolnya pecah di jalan, kecewa banget, amis banget ya.",negative,negative-08,1,synthetic_template
+"Kemarin pesan, segar, tidak asam, rasanya pas sih.",positive,positive-25,4,synthetic_template
+"Kemarin pesan, susu sampai dalam keadaan baik, rasa standar, biasa saja.",neutral,neutral-17,0,synthetic_template
+"Datang masih dingin, segar pas diminum, pengiriman cepat ya.",positive,positive-12,1,synthetic_template
+"Sudah beberapa kali pesan, lumayan buat selingan, bukan yang terbaik, cukup oke ya.",neutral,neutral-27,0,synthetic_template
+"Sudah beberapa kali pesan, tidak bikin perut kembung seperti susu sapi, rasanya enak sih.",positive,positive-23,2,synthetic_template
+"Kemarin pesan, susunya asam, sepertinya sudah basi pas sampai, tidak recommended",negative,negative-01,4,synthetic_template
+"Rasanya amis banget, anak saya tidak mau minum, kemasan rusak.",negative,negative-00,0,synthetic_template
+"Kemarin pesan, kemasan tidak bocor, sampai rumah aman, rasanya enak ya.",positive,positive-19,1,synthetic_template
+"Sudah beberapa kali pesan, susu sampai dalam keadaan baik, rasa standar, biasa saja sih.",neutral,neutral-17,0,synthetic_template
+"Rasa susunya gurih, tidak terlalu manis banget.",positive,positive-09,0,synthetic_template
+"Sudah beberapa kali pesan, tidak sesuai deskripsi, isinya kurang, amis banget ya.",negative,negative-17,0,synthetic_template
+"Kemarin pesan, rasanya mirip susu segar, tidak ada rasa aneh, recommended sih.",positive,positive-18,4,synthetic_template
+"Cukup puas, walau ekspektasi saya lebih tinggi, cukup oke banget.",neutral,neutral-25,2,synthetic_template
+"Baru coba, anak kapok, tidak mau susu kambing lagi.",negative,negative-23,2,synthetic_template
+"Kemarin pesan, sudah langganan, rasanya konsisten enak sih.",positive,positive-05,0,synthetic_template
+"Sudah beberapa kali pesan, segar, tidak asam, rasanya pas, rasanya enak banget.",positive,positive-25,4,synthetic_template
+"Baru coba, anak kapok, tidak mau susu kambing lagi, kemasan rusak banget.",negative,negative-23,2,synthetic_template
+"Anak saya suka, biasanya susah minum susu.",positive,positive-02,1,synthetic_template
+"Sudah beberapa kali pesan, kemasan bocor, isinya tumpah di kardus, tidak enak ya.",negative,negative-02,3,synthetic_template
+"Baru coba, pengemasan rapi pakai ice gel, tetap segar, bakal pesan lagi",positive,positive-28,1,synthetic_template
+"Baru coba, kemasan tidak bocor, sampai rumah aman",positive,positive-19,1,synthetic_template
+"Baru coba, rasanya creamy dan tidak amis sama sekali, bakal pesan lagi.",positive,positive-00,0,synthetic_template
+"Baru coba, awalnya ragu karena takut amis, ternyata tidak, rasanya enak banget.",positive,positive-08,2,synthetic_template
+"Kemarin pesan, belum terasa efek apa-apa, masih observasi, tidak istimewa.",neutral,neutral-22,3,synthetic_template
+"Datang masih dingin, segar pas diminum, anak suka banget.",positive,positive-12,1,synthetic_template
+"Rasanya oke, cuma aromanya agak kuat, tidak istimewa banget.",neutral,neutral-20,2,synthetic_template
+"Baru coba, tidak amis parah, tapi tetap terasa khas kambingnya, belum terasa bedanya.",neutral,neutral-24,0,synthetic_template
+"Kemarin pesan, anak minta dibuatkan lagi, doyan banget, pengiriman cepat ya.",positive,positive-14,3,synthetic_template
+"Sudah beberapa kali pesan, sudah komplain tapi tidak ada tindak lanjut, tidak recommended ya.",negative,negative-11,4,synthetic_template
+"Sudah beberapa kali pesan, anak mau minum tapi tidak terlalu antusias, cukup oke",neutral,neutral-06,4,synthetic_template
+"Sudah beberapa kali pesan, adminnya ramah, fast respon pas tanya-tanya, pengiriman cepat ya.",positive,positive-04,0,synthetic_template
+"Orderan salah kirim dan lama diganti, kemasan rusak sih.",negative,negative-26,1,synthetic_template
+"Rasanya creamy dan tidak amis sama sekali, kemasan rapi banget.",positive,positive-00,0,synthetic_template
+"Puas banget, bakal pesan lagi minggu depan, tidak amis banget.",positive,positive-29,2,synthetic_template
+"Kemarin pesan, kemasan sederhana, isinya sesuai deskripsi ya.",neutral,neutral-11,3,synthetic_template
+"Kemasan penyok dan segelnya rusak, admin slow respon sih.",negative,negative-15,4,synthetic_template
+"Kemarin pesan, anak saya minum setengah, sisanya tidak habis.",neutral,neutral-18,1,synthetic_template
+"Baru coba, rasanya tidak berubah dari pembelian sebelumnya, masih wajar",neutral,neutral-26,1,synthetic_template
+"Rasanya creamy dan tidak amis sama sekali, kemasan rapi ya.",positive,positive-00,0,synthetic_template
+"Kemarin pesan, masih ragu mau langganan atau tidak, biasa saja",neutral,neutral-29,4,synthetic_template
+"Kemarin pesan, ibu saya cocok, katanya badan terasa lebih enak, bakal pesan lagi sih.",positive,positive-10,3,synthetic_template
+"Sudah beberapa kali pesan, belum bisa menilai, baru minum dua kali, cukup oke sih.",neutral,neutral-09,4,synthetic_template
+"Sudah beberapa kali pesan, susunya menggumpal, sepertinya tidak segar, kecewa banget.",negative,negative-12,1,synthetic_template
+"Sudah beberapa kali pesan, ada sedikit rasa amis tapi masih wajar, biasa saja banget.",neutral,neutral-07,3,synthetic_template
+"Baru coba, awalnya ragu karena takut amis, ternyata tidak, tidak mengecewakan.",positive,positive-08,2,synthetic_template
+"Sudah beberapa kali pesan, rasanya hambar dan amis, tidak enak sama sekali, amis banget.",negative,negative-14,3,synthetic_template
+Admin ramah tapi balasnya agak lama banget.,neutral,neutral-21,4,synthetic_template
+"Baru coba, rasanya oke, cuma aromanya agak kuat, biasa saja sih.",neutral,neutral-20,2,synthetic_template
+"Baru coba, pengiriman lama banget, sampai rumah sudah tidak dingin, admin slow respon sih.",negative,negative-03,1,synthetic_template
+"Sudah beberapa kali pesan, rasanya hambar dan amis, tidak enak sama sekali.",negative,negative-14,3,synthetic_template
+"Kemarin pesan, kualitasnya bagus, terasa beda dari yang di pasaran, recommended",positive,positive-24,1,synthetic_template
+"Baru coba, baru sekali coba, belum terasa bedanya ya.",neutral,neutral-03,0,synthetic_template
+"Baru coba, kemasan tidak bocor, sampai rumah aman.",positive,positive-19,1,synthetic_template
+"Kemarin pesan, admin balasnya standar, cukup membantu, standar saja ya.",neutral,neutral-05,1,synthetic_template
+"Sudah beberapa kali pesan, pelayanannya buruk, admin judes pas ditanya, pengiriman lama sih.",negative,negative-19,0,synthetic_template
+"Kemarin pesan, pengiriman oke, produk sesuai pesanan, belum bisa menilai ya.",neutral,neutral-28,3,synthetic_template
+"Sudah beberapa kali pesan, botolnya pecah di jalan, kecewa banget, kapok pesan lagi banget.",negative,negative-08,1,synthetic_template
+"Susunya asam, sepertinya sudah basi pas sampai, kecewa banget banget.",negative,negative-01,4,synthetic_template
+"Baru coba, anak mau minum tapi tidak terlalu antusias, belum bisa menilai banget.",neutral,neutral-06,4,synthetic_template
+"Baru coba, rasanya lumayan, tapi tidak sampai bikin nagih, belum bisa menilai.",neutral,neutral-04,3,synthetic_template
+"Kemarin pesan, bau prengusnya nempel, gelas saja masih bau, kapok pesan lagi ya.",negative,negative-27,2,synthetic_template
+"Sudah beberapa kali pesan, tidak ada bau prengus seperti yang saya takutkan, rasanya enak",positive,positive-13,2,synthetic_template
+"Baru coba, enak dicampur madu, anak-anak suka, segar banget",positive,positive-21,1,synthetic_template
+"Sudah beberapa kali pesan, bau prengusnya nempel, gelas saja masih bau, kecewa banget ya.",negative,negative-27,2,synthetic_template
+"Sudah beberapa kali pesan, bau prengusnya kuat, enek pas diminum, kapok pesan lagi banget.",negative,negative-05,4,synthetic_template
+"Kemarin pesan, kemasan tidak bocor, sampai rumah aman, kemasan rapi ya.",positive,positive-19,1,synthetic_template
+"Baru coba, pengiriman lama banget, sampai rumah sudah tidak dingin, tidak enak sih.",negative,negative-03,1,synthetic_template
+"Sudah beberapa kali pesan, kemasan tidak bocor, sampai rumah aman sih.",positive,positive-19,1,synthetic_template
+"Kemarin pesan, tidak sesuai deskripsi, isinya kurang, amis banget ya.",negative,negative-17,0,synthetic_template
+"Baru coba, recommended buat yang baru mau coba susu kambing, pengiriman cepat banget.",positive,positive-26,4,synthetic_template
+"Baru coba, adminnya ramah, fast respon pas tanya-tanya, anak suka",positive,positive-04,0,synthetic_template
+"Baru coba, tidak ada bau prengus seperti yang saya takutkan, tidak amis.",positive,positive-13,2,synthetic_template
+"Kemasannya bersih, susunya terasa segar, kemasan rapi",positive,positive-07,2,synthetic_template
+"Sudah beberapa kali pesan, tidak recommended, pengiriman dan rasa sama-sama buruk, tidak enak.",negative,negative-29,2,synthetic_template
+"Pelayanannya buruk, admin judes pas ditanya, kapok pesan lagi",negative,negative-19,0,synthetic_template
+"Kemarin pesan, kemasan bocor, isinya tumpah di kardus, pengiriman lama banget.",negative,negative-02,3,synthetic_template
+"Baru coba, harganya wajar untuk ukuran segini, lumayan banget.",neutral,neutral-19,2,synthetic_template
+"Sudah beberapa kali pesan, kemasan bocor, isinya tumpah di kardus.",negative,negative-02,3,synthetic_template
+"Baru coba, kemasan penyok dan segelnya rusak, amis banget banget.",negative,negative-15,4,synthetic_template
+"Baru coba, kemasan bocor lagi, sudah dua kali kejadian, tidak recommended.",negative,negative-24,2,synthetic_template
+"Kemasan bocor, isinya tumpah di kardus, kecewa banget ya.",negative,negative-02,3,synthetic_template
+"Sudah beberapa kali pesan, botolnya pecah di jalan, kecewa banget, admin slow respon",negative,negative-08,1,synthetic_template
+"Baru coba, harganya wajar untuk ukuran segini, standar saja",neutral,neutral-19,2,synthetic_template
+"Sudah beberapa kali pesan, rasanya mirip susu segar, tidak ada rasa aneh, rasanya enak.",positive,positive-18,4,synthetic_template
+"Sudah beberapa kali pesan, rasanya amis banget, anak saya tidak mau minum, amis banget sih.",negative,negative-00,0,synthetic_template
+"Kemarin pesan, rasanya hambar dan amis, tidak enak sama sekali, tidak recommended banget.",negative,negative-14,3,synthetic_template
+"Sudah beberapa kali pesan, anak muntah karena rasanya terlalu amis, tidak recommended ya.",negative,negative-10,4,synthetic_template
+"Baru coba, lumayan buat selingan, bukan yang terbaik, belum terasa bedanya sih.",neutral,neutral-27,0,synthetic_template
+"Sudah beberapa kali pesan, rasa susunya gurih, tidak terlalu manis, pengiriman cepat",positive,positive-09,0,synthetic_template
+"Sudah beberapa kali pesan, harganya wajar untuk ukuran segini, belum terasa bedanya ya.",neutral,neutral-19,2,synthetic_template
+"Sudah beberapa kali pesan, anak saya minum setengah, sisanya tidak habis, belum bisa menilai sih.",neutral,neutral-18,1,synthetic_template
+"Sudah beberapa kali pesan, kecewa, biasanya enak kali ini amis banget, pengiriman lama ya.",negative,negative-22,1,synthetic_template
+"Baru coba, tidak enak banget, tidak jelek juga, belum bisa menilai.",neutral,neutral-12,2,synthetic_template
+"Baru coba, rasanya creamy dan tidak amis sama sekali, bakal pesan lagi",positive,positive-00,0,synthetic_template
+"Baru coba, lumayan buat selingan, bukan yang terbaik, biasa saja.",neutral,neutral-27,0,synthetic_template
+"Baru coba, belum terasa efek apa-apa, masih observasi sih.",neutral,neutral-22,3,synthetic_template
+"Baru coba, admin slow respon, ditanya tidak dibalas-balas, admin slow respon banget.",negative,negative-04,1,synthetic_template
+"Baru coba, biasa saja, mungkin perlu coba lagi.",neutral,neutral-15,1,synthetic_template
+"Baru coba, kualitasnya sebanding dengan harganya, belum terasa bedanya ya.",neutral,neutral-08,0,synthetic_template
+"Kemarin pesan, tidak ada bau prengus seperti yang saya takutkan, kemasan rapi.",positive,positive-13,2,synthetic_template
+"Kemarin pesan, orderan salah kirim dan lama diganti, tidak recommended.",negative,negative-26,1,synthetic_template
+"Sudah beberapa kali pesan, pelayanannya bagus, dikirim sesuai jadwal, recommended.",positive,positive-15,0,synthetic_template
+"Tidak sesuai deskripsi, isinya kurang, kapok pesan lagi banget.",negative,negative-17,0,synthetic_template
+"Baru coba, pengirimannya cepat, kemasan rapi dan aman, recommended",positive,positive-03,2,synthetic_template
+"Rasanya mirip susu kambing pada umumnya, belum terasa bedanya",neutral,neutral-10,4,synthetic_template
+"Sudah beberapa kali pesan, lumayan buat selingan, bukan yang terbaik, biasa saja ya.",neutral,neutral-27,0,synthetic_template
+"Baru coba, enak dicampur madu, anak-anak suka, segar banget banget.",positive,positive-21,1,synthetic_template
+Suami diare setelah minum semalam.,negative,negative-18,3,synthetic_template
+"Sudah beberapa kali pesan, orderan salah kirim dan lama diganti, kecewa banget.",negative,negative-26,1,synthetic_template
+"Sudah beberapa kali pesan, kualitas menurun, tidak segar seperti dulu, admin slow respon.",negative,negative-28,2,synthetic_template
+"Baru coba, harganya wajar untuk ukuran segini, biasa saja",neutral,neutral-19,2,synthetic_template
+"Kemarin pesan, susu sampai dalam keadaan baik, rasa standar, cukup oke.",neutral,neutral-17,0,synthetic_template
+"Cukup puas, walau ekspektasi saya lebih tinggi, biasa saja",neutral,neutral-25,2,synthetic_template
+"Baru coba, rasanya amis banget, anak saya tidak mau minum, tidak recommended banget.",negative,negative-00,0,synthetic_template
+"Kemarin pesan, kualitas menurun, tidak segar seperti dulu, admin slow respon.",negative,negative-28,2,synthetic_template
+"Sudah beberapa kali pesan, pengiriman oke, produk sesuai pesanan, standar saja.",neutral,neutral-28,3,synthetic_template
+"Baru coba, admin slow respon, ditanya tidak dibalas-balas ya.",negative,negative-04,1,synthetic_template
+"Baru coba, baru dibuka sudah bau asam menyengat, admin slow respon ya.",negative,negative-16,3,synthetic_template
+"Kemarin pesan, tidak bikin perut kembung seperti susu sapi, tidak amis",positive,positive-23,2,synthetic_template
+"Baru coba, anak saya minum setengah, sisanya tidak habis, tidak istimewa.",neutral,neutral-18,1,synthetic_template
+"Teksturnya lembut, enak diminum hangat, rasanya enak sih.",positive,positive-16,3,synthetic_template
+"Sudah beberapa kali pesan, rasanya mirip susu kambing pada umumnya ya.",neutral,neutral-10,4,synthetic_template
+"Baru coba, rasanya biasa saja, standar susu kambing, lumayan ya.",neutral,neutral-00,4,synthetic_template
+"Baru coba, kualitasnya bagus, terasa beda dari yang di pasaran, bakal pesan lagi.",positive,positive-24,1,synthetic_template
+"Perut saya mules setelah minum ini, amis banget ya.",negative,negative-06,2,synthetic_template
+"Kemasan rapi, rasa susu kambing biasa, tidak istimewa ya.",neutral,neutral-23,0,synthetic_template
+"Sudah beberapa kali pesan, anak minta dibuatkan lagi, doyan banget, pengiriman cepat ya.",positive,positive-14,3,synthetic_template
+"Datang dalam keadaan hangat, ice gel sudah cair semua, tidak recommended sih.",negative,negative-21,3,synthetic_template
+"Sudah beberapa kali pesan, rasa gurihnya terasa, tapi agak enek sedikit, lumayan sih.",neutral,neutral-14,1,synthetic_template
+"Kemarin pesan, pengiriman agak lama tapi masih dalam estimasi, standar saja",neutral,neutral-13,3,synthetic_template
+"Pengemasan rapi pakai ice gel, tetap segar, bakal pesan lagi.",positive,positive-28,1,synthetic_template
+"Kemarin pesan, segar, tidak asam, rasanya pas, tidak mengecewakan.",positive,positive-25,4,synthetic_template
+"Sudah beberapa kali pesan, orderan salah kirim dan lama diganti, tidak enak banget.",negative,negative-26,1,synthetic_template
+"Sudah beberapa kali pesan, botolnya pecah di jalan, kecewa banget, kemasan rusak ya.",negative,negative-08,1,synthetic_template
+"Baru coba, ibu saya cocok, katanya badan terasa lebih enak, segar banget",positive,positive-10,3,synthetic_template
+"Sudah beberapa kali pesan, pengemasan rapi pakai ice gel, tetap segar, tidak mengecewakan.",positive,positive-28,1,synthetic_template
+"Tidak ada keluhan, tapi juga tidak ada yang spesial, belum bisa menilai",neutral,neutral-16,2,synthetic_template
+"Sudah beberapa kali pesan, sudah repeat order tiga kali, puas ya.",positive,positive-17,4,synthetic_template
+"Sudah beberapa kali pesan, rasanya mirip susu kambing pada umumnya, masih wajar sih.",neutral,neutral-10,4,synthetic_template
+"Kemarin pesan, rasanya tidak berubah dari pembelian sebelumnya, masih wajar ya.",neutral,neutral-26,1,synthetic_template
+"Sudah beberapa kali pesan, pengirimannya cepat, kemasan rapi dan aman, kemasan rapi",positive,positive-03,2,synthetic_template
+"Susu sampai dalam keadaan baik, rasa standar, belum bisa menilai",neutral,neutral-17,0,synthetic_template
+"Sudah beberapa kali pesan, susu sampai dalam keadaan baik, rasa standar, lumayan.",neutral,neutral-17,0,synthetic_template
+"Sudah beberapa kali pesan, kemasan penyok dan segelnya rusak, kemasan rusak",negative,negative-15,4,synthetic_template
+"Baru coba, enak dicampur madu, anak-anak suka, pengiriman cepat ya.",positive,positive-21,1,synthetic_template
+"Baru coba, rasanya tidak berubah dari pembelian sebelumnya, cukup oke.",neutral,neutral-26,1,synthetic_template
+"Kemarin pesan, lumayan buat selingan, bukan yang terbaik, belum bisa menilai.",neutral,neutral-27,0,synthetic_template
+"Baru coba, pengirimannya cepat, kemasan rapi dan aman, anak suka ya.",positive,positive-03,2,synthetic_template
+"Tidak bikin perut kembung seperti susu sapi, kemasan rapi.",positive,positive-23,2,synthetic_template
+"Sudah beberapa kali pesan, belum bisa menilai, baru minum dua kali, biasa saja sih.",neutral,neutral-09,4,synthetic_template
+"Baru coba, admin slow respon, ditanya tidak dibalas-balas, kemasan rusak.",negative,negative-04,1,synthetic_template
+"Baru coba, rasa gurihnya terasa, tapi agak enek sedikit, lumayan.",neutral,neutral-14,1,synthetic_template
+"Kemasan oke, rasa tidak istimewa, standar saja banget.",neutral,neutral-01,1,synthetic_template
+"Rasanya mirip susu kambing pada umumnya, tidak istimewa ya.",neutral,neutral-10,4,synthetic_template
+"Sudah beberapa kali pesan, tidak ada keluhan, tapi juga tidak ada yang spesial, cukup oke ya.",neutral,neutral-16,2,synthetic_template
+"Baru coba, belum terasa efek apa-apa, masih observasi, belum terasa bedanya.",neutral,neutral-22,3,synthetic_template
+"Baru coba, pengiriman oke, produk sesuai pesanan ya.",neutral,neutral-28,3,synthetic_template
+"Kemarin pesan, tidak ada keluhan, tapi juga tidak ada yang spesial, cukup oke.",neutral,neutral-16,2,synthetic_template
+"Kemarin pesan, kirain bakal prengus, ternyata segar dan enak, segar banget banget.",positive,positive-01,4,synthetic_template
+"Baru coba, datang masih dingin, segar pas diminum, tidak mengecewakan.",positive,positive-12,1,synthetic_template
+"Baru coba, susunya asam, sepertinya sudah basi pas sampai, tidak enak banget.",negative,negative-01,4,synthetic_template
+"Kemarin pesan, rasanya terlalu enek, tidak bisa dihabiskan sih.",negative,negative-25,3,synthetic_template
+"Baru coba, kirain bakal prengus, ternyata segar dan enak, kemasan rapi banget.",positive,positive-01,4,synthetic_template
+"Baru coba, anak saya minum setengah, sisanya tidak habis, biasa saja sih.",neutral,neutral-18,1,synthetic_template
+"Susu sampai dalam keadaan baik, rasa standar, tidak istimewa sih.",neutral,neutral-17,0,synthetic_template
+"Kemasan rapi, rasa susu kambing biasa, lumayan banget.",neutral,neutral-23,0,synthetic_template
+"Baru coba, rasanya biasa saja, standar susu kambing, belum bisa menilai.",neutral,neutral-00,4,synthetic_template
+"Sudah beberapa kali pesan, tidak ada keluhan, tapi juga tidak ada yang spesial, tidak istimewa",neutral,neutral-16,2,synthetic_template
+"Cukup puas, walau ekspektasi saya lebih tinggi, tidak istimewa.",neutral,neutral-25,2,synthetic_template
+"Sudah beberapa kali pesan, pengiriman oke, produk sesuai pesanan, masih wajar banget.",neutral,neutral-28,3,synthetic_template
+"Baru coba, tidak amis parah, tapi tetap terasa khas kambingnya, lumayan banget.",neutral,neutral-24,0,synthetic_template
+"Kemasan oke, rasa tidak istimewa, belum bisa menilai",neutral,neutral-01,1,synthetic_template
+"Sudah beberapa kali pesan, rasa susunya aneh, seperti sudah basi, kemasan rusak",negative,negative-20,0,synthetic_template
+"Susunya asam, sepertinya sudah basi pas sampai, amis banget.",negative,negative-01,4,synthetic_template
+"Baru coba, kemasan sederhana, isinya sesuai deskripsi, belum bisa menilai ya.",neutral,neutral-11,3,synthetic_template
+"Sudah beberapa kali pesan, rasa susunya aneh, seperti sudah basi, tidak enak ya.",negative,negative-20,0,synthetic_template
+"Sudah beberapa kali pesan, tidak recommended, pengiriman dan rasa sama-sama buruk, tidak enak banget.",negative,negative-29,2,synthetic_template
+"Biasa saja, mungkin perlu coba lagi sih.",neutral,neutral-15,1,synthetic_template
+"Kemarin pesan, susunya menggumpal, sepertinya tidak segar, kecewa banget",negative,negative-12,1,synthetic_template
+"Ada sedikit rasa amis tapi masih wajar, lumayan sih.",neutral,neutral-07,3,synthetic_template
+"Kemarin pesan, awalnya ragu karena takut amis, ternyata tidak, rasanya enak sih.",positive,positive-08,2,synthetic_template
+"Kemarin pesan, baru dibuka sudah bau asam menyengat sih.",negative,negative-16,3,synthetic_template
+"Kemarin pesan, anak mau minum tapi tidak terlalu antusias, lumayan ya.",neutral,neutral-06,4,synthetic_template
+"Baru coba, tidak recommended, pengiriman dan rasa sama-sama buruk, tidak recommended.",negative,negative-29,2,synthetic_template
+"Kemarin pesan, anak saya minum setengah, sisanya tidak habis",neutral,neutral-18,1,synthetic_template
+"Kemarin pesan, rasanya hambar dan amis, tidak enak sama sekali, admin slow respon.",negative,negative-14,3,synthetic_template
+"Baru coba, rasanya creamy dan tidak amis sama sekali, tidak amis ya.",positive,positive-00,0,synthetic_template
+"Baru coba, pengiriman lama banget, sampai rumah sudah tidak dingin, kecewa banget banget.",negative,negative-03,1,synthetic_template
+"Kualitasnya sebanding dengan harganya, tidak istimewa.",neutral,neutral-08,0,synthetic_template
+"Sudah beberapa kali pesan, recommended buat yang baru mau coba susu kambing, rasanya enak",positive,positive-26,4,synthetic_template
+"Kemarin pesan, sudah komplain tapi tidak ada tindak lanjut, kemasan rusak banget.",negative,negative-11,4,synthetic_template
+"Suami yang awalnya tidak suka susu kambing jadi ikut minum, tidak amis",positive,positive-20,4,synthetic_template
+"Baru coba, sudah repeat order tiga kali, puas",positive,positive-17,4,synthetic_template
+"Kemarin pesan, rasanya creamy dan tidak amis sama sekali ya.",positive,positive-00,0,synthetic_template
+"Sudah beberapa kali pesan, bau prengusnya kuat, enek pas diminum, kemasan rusak.",negative,negative-05,4,synthetic_template
+"Sudah beberapa kali pesan, rasanya kecut, beda jauh dari pembelian sebelumnya, tidak recommended banget.",negative,negative-07,4,synthetic_template
+"Sudah beberapa kali pesan, kecewa, biasanya enak kali ini amis banget, amis banget ya.",negative,negative-22,1,synthetic_template
+"Baru coba, suami diare setelah minum semalam banget.",negative,negative-18,3,synthetic_template
+"Kemarin pesan, harga segini kualitasnya mengecewakan, tidak enak sih.",negative,negative-09,0,synthetic_template
+"Admin fast respon, pengiriman juga cepat, bakal pesan lagi sih.",positive,positive-22,2,synthetic_template
+"Kemarin pesan, rasanya biasa saja, standar susu kambing, cukup oke.",neutral,neutral-00,4,synthetic_template
+"Kemarin pesan, recommended buat yang baru mau coba susu kambing, tidak amis.",positive,positive-26,4,synthetic_template
+"Sudah beberapa kali pesan, biasa saja, mungkin perlu coba lagi sih.",neutral,neutral-15,1,synthetic_template
+Tidak ada bau prengus seperti yang saya takutkan.,positive,positive-13,2,synthetic_template
+"Sudah beberapa kali pesan, harga segini kualitasnya oke, tidak mengecewakan, rasanya enak",positive,positive-11,3,synthetic_template
+"Baru coba, pelayanannya buruk, admin judes pas ditanya, amis banget sih.",negative,negative-19,0,synthetic_template
+"Kemasan penyok dan segelnya rusak, admin slow respon ya.",negative,negative-15,4,synthetic_template
+"Harganya wajar untuk ukuran segini, cukup oke ya.",neutral,neutral-19,2,synthetic_template
+"Kemarin pesan, perut saya mules setelah minum ini, tidak enak",negative,negative-06,2,synthetic_template
+"Kemarin pesan, rasanya tidak berubah dari pembelian sebelumnya, standar saja",neutral,neutral-26,1,synthetic_template
+"Baru coba, rasanya kecut, beda jauh dari pembelian sebelumnya, tidak enak ya.",negative,negative-07,4,synthetic_template
+"Kemarin pesan, bau prengusnya nempel, gelas saja masih bau.",negative,negative-27,2,synthetic_template
+"Sudah beberapa kali pesan, admin ramah tapi balasnya agak lama, belum terasa bedanya ya.",neutral,neutral-21,4,synthetic_template
+"Kemarin pesan, teksturnya lembut, enak diminum hangat, bakal pesan lagi ya.",positive,positive-16,3,synthetic_template
+"Pelayanannya bagus, dikirim sesuai jadwal, admin ramah banget.",positive,positive-15,0,synthetic_template
+"Sudah beberapa kali pesan, anak muntah karena rasanya terlalu amis sih.",negative,negative-10,4,synthetic_template
+"Kemarin pesan, suami diare setelah minum semalam, kapok pesan lagi",negative,negative-18,3,synthetic_template
+"Sudah beberapa kali pesan, pelayanannya buruk, admin judes pas ditanya, tidak enak banget.",negative,negative-19,0,synthetic_template
+"Admin fast respon, pengiriman juga cepat, recommended.",positive,positive-22,2,synthetic_template
+"Kemarin pesan, rasanya terlalu enek, tidak bisa dihabiskan, amis banget",negative,negative-25,3,synthetic_template
+"Kemarin pesan, tidak bikin perut kembung seperti susu sapi, rasanya enak",positive,positive-23,2,synthetic_template
+"Sudah beberapa kali pesan, kemasan penyok dan segelnya rusak banget.",negative,negative-15,4,synthetic_template
+"Sudah beberapa kali pesan, ibu saya cocok, katanya badan terasa lebih enak, tidak mengecewakan sih.",positive,positive-10,3,synthetic_template
+"Kemarin pesan, susu sampai dalam keadaan baik, rasa standar, standar saja sih.",neutral,neutral-17,0,synthetic_template
+"Baru coba, tidak ada keluhan, tapi juga tidak ada yang spesial, belum bisa menilai banget.",neutral,neutral-16,2,synthetic_template
+"Teksturnya lembut, enak diminum hangat, admin ramah sih.",positive,positive-16,3,synthetic_template
+"Sudah beberapa kali pesan, kualitasnya bagus, terasa beda dari yang di pasaran, recommended banget.",positive,positive-24,1,synthetic_template
+"Kualitas menurun, tidak segar seperti dulu, amis banget banget.",negative,negative-28,2,synthetic_template
+"Sudah beberapa kali pesan, recommended buat yang baru mau coba susu kambing, anak suka sih.",positive,positive-26,4,synthetic_template
+"Anak kapok, tidak mau susu kambing lagi, kemasan rusak.",negative,negative-23,2,synthetic_template
+"Baru coba, admin fast respon, pengiriman juga cepat, recommended banget.",positive,positive-22,2,synthetic_template
+"Belum bisa menilai, baru minum dua kali, lumayan ya.",neutral,neutral-09,4,synthetic_template
+"Baru coba, sudah langganan, rasanya konsisten enak, tidak amis ya.",positive,positive-05,0,synthetic_template
+"Kemarin pesan, kemasan sederhana, isinya sesuai deskripsi, biasa saja.",neutral,neutral-11,3,synthetic_template
+"Baru coba, teksturnya lembut, enak diminum hangat, recommended sih.",positive,positive-16,3,synthetic_template
+"Harga segini kualitasnya mengecewakan, admin slow respon banget.",negative,negative-09,0,synthetic_template
+"Baru coba, harga segini kualitasnya mengecewakan, admin slow respon sih.",negative,negative-09,0,synthetic_template
+"Kemasan bocor lagi, sudah dua kali kejadian.",negative,negative-24,2,synthetic_template
+"Kemarin pesan, recommended buat yang baru mau coba susu kambing, recommended ya.",positive,positive-26,4,synthetic_template
+"Sudah beberapa kali pesan, ada sedikit rasa amis tapi masih wajar, cukup oke.",neutral,neutral-07,3,synthetic_template
+"Sudah beberapa kali pesan, tidak recommended, pengiriman dan rasa sama-sama buruk, admin slow respon.",negative,negative-29,2,synthetic_template
+"Baru coba, rasanya hambar dan amis, tidak enak sama sekali, amis banget ya.",negative,negative-14,3,synthetic_template
+"Baru coba, tidak sesuai deskripsi, isinya kurang, amis banget ya.",negative,negative-17,0,synthetic_template
+"Baru coba, kemasan oke, rasa tidak istimewa, biasa saja sih.",neutral,neutral-01,1,synthetic_template
+"Sudah komplain tapi tidak ada tindak lanjut, admin slow respon.",negative,negative-11,4,synthetic_template
+"Kirain bakal prengus, ternyata segar dan enak, kemasan rapi",positive,positive-01,4,synthetic_template
+"Baru coba, tidak ada keluhan, tapi juga tidak ada yang spesial, standar saja ya.",neutral,neutral-16,2,synthetic_template
+"Sudah beberapa kali pesan, awalnya ragu karena takut amis, ternyata tidak banget.",positive,positive-08,2,synthetic_template
+"Ada sedikit rasa amis tapi masih wajar, standar saja sih.",neutral,neutral-07,3,synthetic_template
+"Kemarin pesan, rasanya kecut, beda jauh dari pembelian sebelumnya, tidak recommended banget.",negative,negative-07,4,synthetic_template
+"Baru coba, kemasan oke, rasa tidak istimewa, masih wajar",neutral,neutral-01,1,synthetic_template
+"Kemarin pesan, kualitasnya sebanding dengan harganya, belum bisa menilai ya.",neutral,neutral-08,0,synthetic_template
+"Kemarin pesan, rasanya ringan, tidak enek sama sekali",positive,positive-27,3,synthetic_template
+"Kualitas menurun, tidak segar seperti dulu, tidak enak sih.",negative,negative-28,2,synthetic_template
+"Kemarin pesan, rasanya creamy dan tidak amis sama sekali, pengiriman cepat",positive,positive-00,0,synthetic_template
+"Tidak enek, diminum pagi enak banget, kemasan rapi.",positive,positive-06,3,synthetic_template
+"Baru coba, sudah langganan, rasanya konsisten enak, tidak mengecewakan sih.",positive,positive-05,0,synthetic_template
+"Kemarin pesan, pelayanannya buruk, admin judes pas ditanya.",negative,negative-19,0,synthetic_template
+"Baru coba, botolnya pecah di jalan, kecewa banget, admin slow respon",negative,negative-08,1,synthetic_template
+"Sudah beberapa kali pesan, ada sedikit rasa amis tapi masih wajar, lumayan ya.",neutral,neutral-07,3,synthetic_template
+Tidak bikin perut kembung seperti susu sapi,positive,positive-23,2,synthetic_template
+"Kemarin pesan, kemasan bocor, isinya tumpah di kardus banget.",negative,negative-02,3,synthetic_template
+"Sudah beberapa kali pesan, rasanya hambar dan amis, tidak enak sama sekali, kemasan rusak",negative,negative-14,3,synthetic_template
+"Baru coba, datang masih dingin, segar pas diminum, rasanya enak banget.",positive,positive-12,1,synthetic_template
+"Kemasan tidak bocor, sampai rumah aman, rasanya enak ya.",positive,positive-19,1,synthetic_template
+"Baru coba, rasanya ringan, tidak enek sama sekali, admin ramah sih.",positive,positive-27,3,synthetic_template
+"Baru coba, rasanya hambar dan amis, tidak enak sama sekali banget.",negative,negative-14,3,synthetic_template
+"Sudah beberapa kali pesan, recommended buat yang baru mau coba susu kambing, segar banget",positive,positive-26,4,synthetic_template
+"Segar, tidak asam, rasanya pas, tidak amis sih.",positive,positive-25,4,synthetic_template
+"Sudah beberapa kali pesan, kemasan bocor lagi, sudah dua kali kejadian, pengiriman lama sih.",negative,negative-24,2,synthetic_template
+"Sudah beberapa kali pesan, rasanya creamy dan tidak amis sama sekali, anak suka banget.",positive,positive-00,0,synthetic_template
+"Segar, tidak asam, rasanya pas, segar banget banget.",positive,positive-25,4,synthetic_template
+"Kemarin pesan, perut saya mules setelah minum ini",negative,negative-06,2,synthetic_template
+"Kemarin pesan, tidak enek, diminum pagi enak banget",positive,positive-06,3,synthetic_template
+"Kemarin pesan, rasanya terlalu enek, tidak bisa dihabiskan, kapok pesan lagi.",negative,negative-25,3,synthetic_template
+"Rasa susunya aneh, seperti sudah basi, kecewa banget.",negative,negative-20,0,synthetic_template
+"Baru coba, tidak ada keluhan, tapi juga tidak ada yang spesial, belum bisa menilai ya.",neutral,neutral-16,2,synthetic_template
+"Sudah beberapa kali pesan, harga segini kualitasnya mengecewakan",negative,negative-09,0,synthetic_template
+"Sudah beberapa kali pesan, kualitasnya sebanding dengan harganya, belum bisa menilai sih.",neutral,neutral-08,0,synthetic_template
+"Sudah beberapa kali pesan, kualitas menurun, tidak segar seperti dulu, kemasan rusak.",negative,negative-28,2,synthetic_template
+"Admin balasnya standar, cukup membantu, masih wajar banget.",neutral,neutral-05,1,synthetic_template
+"Tidak bikin perut kembung seperti susu sapi, admin ramah.",positive,positive-23,2,synthetic_template
+"Kemarin pesan, teksturnya lembut, enak diminum hangat, tidak mengecewakan sih.",positive,positive-16,3,synthetic_template
+"Sudah beberapa kali pesan, rasanya amis banget, anak saya tidak mau minum, kapok pesan lagi sih.",negative,negative-00,0,synthetic_template
+"Sudah beberapa kali pesan, pengiriman sesuai estimasi, tidak cepat tidak lambat, masih wajar banget.",neutral,neutral-02,2,synthetic_template
+"Sudah beberapa kali pesan, bau prengusnya nempel, gelas saja masih bau, kecewa banget",negative,negative-27,2,synthetic_template
+"Sudah beberapa kali pesan, sudah komplain tapi tidak ada tindak lanjut, kapok pesan lagi sih.",negative,negative-11,4,synthetic_template
+"Kemarin pesan, anak minta dibuatkan lagi, doyan banget, recommended",positive,positive-14,3,synthetic_template
+"Susunya asam, sepertinya sudah basi pas sampai, kecewa banget ya.",negative,negative-01,4,synthetic_template
