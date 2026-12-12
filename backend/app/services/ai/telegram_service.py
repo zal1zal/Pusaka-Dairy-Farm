@@ -129,6 +129,8 @@ class TelegramService:
         try:
             with httpx.Client(timeout=self.timeout_seconds) as client:
                 response = client.post(url, json=payload)
+                return response.is_success
+        except httpx.HTTPError:
                 if response.is_success:
                     return True
                 # Fallback to plain text if Telegram rejects HTML entities/tags
