@@ -25,8 +25,8 @@ Sesuai ketentuan **Asah 2026 Capstone Playbook**, seluruh file dataset di folder
 
 | Kategori | Item | Sumber / Keterangan |
 | --- | --- | --- |
-| **Data Primer UMKM** | Data riwayat penjualan Shopee/Tokopedia, insight Meta Ads, daftar harga, & FAQ produk | Diperoleh dari wawancara dan export manual pemilik UMKM Pusaka Dairy Farm (Rizky Alfariedy); tanpa identitas pribadi (PII) pelanggan dan tidak dipublikasikan ke GitHub. |
-| **Data Sintetis** | Dataset klasifikasi intent (`intent_synthetic.csv`, 720 baris, 6 kelas), data contoh penjualan, iklan, & ulasan | Dibangkitkan secara lokal (`backend/scripts/generate_intent_synthetic_data.py` & `generate_synthetic_data.py`) berlabel `synthetic_template` khusus untuk pengembangan dan pengujian MVP. |
+| **Data Primer UMKM** | Workbook Shopee Seller Center bersih (`shopee_daily`, `asal_penjualan`, `ringkasan_periode`, `qc_report`, periode `2026-11-11` s.d. `2026-12-10`, 145 pesanan `dibayar`, total Rp 8.693.255) & FAQ produk | Diperoleh dari export Seller Center pemilik UMKM Pusaka Dairy Farm dan telah melewati *data wrangling* + 10 cek QC tim Data Science; tanpa PII pelanggan dan tidak diunggah ke GitHub. Digunakan untuk Dashboard, Forecasting, serta pengujian `WeeklyReportService`. |
+| **Data Sintetis / Tambahan** | Dataset klasifikasi intent (`intent_synthetic.csv`, 720 baris, 6 kelas) & dataset ulasan sentimen (`sample_reviews.csv`, 612 baris, 3 kelas tidak seimbang) | Karena export Shopee primer baru memuat data numerik penjualan/trafik (belum memuat teks chat & teks ulasan), tim Gen AI membangkitkan dataset sintetis berlabel jelas (`synthetic_template` & `synthetic_ecommerce_review`) lewat skrip di `backend/scripts/` agar pipeline AI dapat dilatih, diuji, dan dibandingkan secara transparan. |
 | **Knowledge Base** | Katalog varian produk, FAQ resmi, & materi edukasi nutrisi susu kambing | Disusun tim dari hasil wawancara UMKM untuk kebutuhan RAG AI Chatbot (edukasi nutrisi umum, bukan diagnosis medis). |
 | **API Eksternal** | Google Gemini API (LLM & Embedding), Meta WhatsApp Cloud API (nomor uji) | Diakses hanya melalui sisi backend menggunakan environment variables (`.env` tidak di-commit). |
 | **Pustaka Utama** | Next.js, Tailwind CSS, Axios, FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL, `scikit-learn`, `numpy`, `httpx`, `pytest` | Perangkat lunak dan pustaka sumber terbuka (*open-source*). |
@@ -51,8 +51,20 @@ Eksperimen lengkap berada di [`notebooks/gen-ai/02_intent_classification_compari
 
 > *Catatan kejujuran data:* seluruh metrik di atas berasal dari data sintetis hasil template untuk memvalidasi pipeline; evaluasi akan diulang ketika data percakapan pelanggan asli berlabel tersedia.
 
-### C. Perbandingan Model Klasifikasi Sentimen (`TF-IDF + LR` vs `IndoBERT`)
-> `[TODO - Menunggu dataset ulasan dari tim Data Science]` Eksperimen dan tabel perbandingan `F1-score` antara `TF-IDF + Logistic Regression` dan `IndoBERT` fine-tuned akan dicatat di sini setelah [`notebooks/gen-ai/03_sentiment_tfidf_lr_vs_indobert.ipynb`](notebooks/gen-ai/03_sentiment_tfidf_lr_vs_indobert.ipynb) dijalankan.
+### C. Model Tambahan: Klasifikasi Sentimen & Priority Alert (Imbalance Handling + Hyperparameter Tuning)
+Eksperimen dijalankan melalui [`backend/scripts/evaluate_sentiment_models.py`](backend/scripts/evaluate_sentiment_models.py) pada **612 ulasan sintetis** (`source: synthetic_ecommerce_review`, 56 `template_family`) dengan distribusi kelas tidak seimbang yang meniru kondisi e-commerce nyata: **`positive` 384 (62.7%)**, **`neutral` 120 (19.6%)**, dan **`negative` 108 (17.6%)**.
+
+- **Pencegahan *data leakage*:** dataset dibagi dengan `GroupShuffleSplit` (75% latih = 459 baris, 25% uji disisihkan = 153 baris) berdasarkan `template_family`, ditambah validasi silang 5-lipatan `StratifiedGroupKFold`.
+- **Penanganan *class imbalance* & penyetelan hyperparameter:** menambahkan `class_weight="balanced"`, fitur gabungan TF-IDF kata (`1–2 gram`) + karakter (`char_wb 3–5 gram`, `sublinear_tf=True`, `min_df=2`), serta `C=3.0` meningkatkan 5-fold CV Macro F1 dari **0.9669** (baseline tanpa pembobotan) menjadi **0.9905** (**+0.0236**) dan Held-out Test Macro F1 dari **0.9851** menjadi **1.0000**.
+
+| Model / Konfigurasi | 5-Fold CV Macro F1 | Held-Out Test Macro F1 | Recall `negative` | Ukuran Model | Keterangan |
+| --- | :---: | :---: | :---: | :---: | --- |
+| TF-IDF (word 1-1) + Logistic Regression *(baseline unweighted)* | 0.9669 ± 0.0210 | 0.9851 | 1.0000 | 14.4 KB | Baseline awal tanpa penanganan *imbalance* dan tanpa n-gram karakter. |
+| **TF-IDF (word+char, sublinear) + Logistic Regression (`balanced`, `C=3.0`)** | **0.9905 ± 0.0116** | **1.0000** | **1.0000** | **196.2 KB** | **Dipilih untuk serving** — peningkatan signifikan atas baseline (+0.0236 CV Macro F1), probabilitas terkalibrasi untuk *showcase threshold* (`>= 0.65`), dan ukuran ~2x lebih kecil dari LinearSVC (aman di Render 512 MB RAM). |
+| TF-IDF (word+char) + LinearSVC (`CalibratedClassifierCV`, `balanced`) | 1.0000 ± 0.0000 | 1.0000 | 1.0000 | 412.6 KB | Performa setara, tetapi ukuran artefak lebih dari 2x lebih besar. |
+| TF-IDF (word+char) + ComplementNB (`alpha=0.5`) | 1.0000 ± 0.0000 | 0.9926 | 1.0000 | 338.8 KB | Held-out Test Macro F1 sedikit lebih rendah dari Logistic Regression tuned. |
+
+> *Catatan keterbatasan data:* skor evaluasi tinggi mencerminkan pola terstruktur pada data sintetis (`synthetic_ecommerce_review`). Ketika teks ulasan primer Shopee/Tokopedia dari UMKM tersedia, skrip yang sama siap dijalankan ulang dengan `SENTIMENT_DATA_PATH` untuk evaluasi dunia nyata.
 
 ### D. Pengujian Guardrails & Pertanyaan di Luar Konteks (12 Skenario)
 Chatbot menerapkan **4 lapis guardrails deterministik** (`backend/app/services/ai/guardrails.py`): validasi input & anti *prompt injection*, pemblokiran batas medis (*fail-closed*), gate *out-of-context* terhubung ke `intent_classifier`, dan *post-LLM output scan*. Hasil pengujian otomatis via `python backend/scripts/evaluate_out_of_context.py` (**12/12 PASS**):
@@ -76,8 +88,8 @@ Chatbot menerapkan **4 lapis guardrails deterministik** (`backend/app/services/a
 
 ## 4. Tautan Model Machine Learning / AI (Google Drive)
 
-- **Model Intent Classification:** dilatih ulang secara ringan & deterministik saat runtime dari `data/synthetic/intent_synthetic.csv` (`371 KB`, tanpa perlu unduh bobot besar).
-- **Model Sentiment & Forecasting Final:** `[TODO — Tautan Google Drive dengan akses lihat & unduh untuk capstone@student.devacademy.id]`
+- **Model Intent & Sentiment Classification:** dilatih secara ringan & deterministik saat runtime (`371 KB` dan `227 KB`, aman di Render 512 MB RAM tanpa perlu mengunduh bobot besar).
+- **Model Forecasting Final (Data Science):** `[TODO — Tautan Google Drive dengan akses lihat & unduh untuk capstone@student.devacademy.id]`
 
 ---
 
@@ -91,10 +103,12 @@ Chatbot menerapkan **4 lapis guardrails deterministik** (`backend/app/services/a
    pip install -r requirements-dev.txt
    ```
 2. Salin `backend/.env.example` menjadi `backend/.env` dan isi `GEMINI_API_KEY` (opsional; tanpa API key, RAG dan Reports tetap berjalan menggunakan mode *fallback* deterministik).
-3. Bangun indeks *knowledge base* lokal dan jalankan seluruh *automated tests*:
+3. Jalankan pengujian evaluasi AI (Knowledge Base, Guardrails, Sentiment, Weekly Report Shopee) dan seluruh *automated tests*:
    ```powershell
    python scripts/ingest_knowledge_base.py
    python scripts/evaluate_out_of_context.py
+   python scripts/evaluate_sentiment_models.py
+   python scripts/evaluate_weekly_report_shopee.py
    pytest -v
    ```
 4. Dokumentasi endpoint & cara membuka Swagger UI (`/docs`) tersedia di [`docs/api-documentation.md`](docs/api-documentation.md), panduan pengguna di [`docs/user-guide.md`](docs/user-guide.md), dan pemetaan lengkap proyek di [`docs/feature-and-techstack-mapping.md`](docs/feature-and-techstack-mapping.md).

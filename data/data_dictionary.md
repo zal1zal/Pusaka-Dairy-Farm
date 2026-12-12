@@ -9,11 +9,9 @@
 
 | Folder / File (Lokal) | Jenis Data | Sumber / Cara Pembuatan | Batasan & Privasi |
 | --- | --- | --- | --- |
-| `data/raw/` | Data primer mentah (export penjualan Shopee/Tokopedia & insight Meta Ads) | Export manual dari Seller Center & Meta Ads oleh pemilik UMKM (Rizky Alfariedy) | Hanya untuk keperluan pengembangan capstone, **tanpa identitas pelanggan (PII)**, dilarang disebarluaskan atau di-push ke GitHub. |
-| `data/processed/` | Data bersih hasil *data wrangling* & *train/test split* | Dihasilkan dari notebook `notebooks/data-science/01_data_gathering_assessing_cleaning.ipynb` | Turunan data primer/olahan lokal; tidak di-push ke GitHub. |
-| `data/synthetic/intent_synthetic.csv` | Dataset sintetis klasifikasi intent (720 baris, 6 kelas) | Dibangkitkan secara lokal via `backend/scripts/generate_intent_synthetic_data.py` | **Data sintetis** (`source: synthetic_template`), bukan percakapan pelanggan asli; digunakan untuk melatih dan menguji `intent_classifier.py`. |
-| `data/synthetic/sample_sales.csv` & `sample_ads_insights.csv` | Dataset sintetis penjualan & insight Meta Ads | Dibangkitkan via `backend/scripts/generate_synthetic_data.py` | **Data sintetis/dummy** untuk pengembangan & pengujian Dashboard Penjualan serta Time Series Forecasting tanpa memakai data operasional asli. |
-| `data/synthetic/sample_reviews.csv` | Dataset sintetis/uji ulasan pelanggan | Disusun tim DS & AI untuk pengujian sentimen & priority alert | **Data sintetis/publik berlabel jelas**; digunakan untuk eksperimen perbandingan `TF-IDF + Logistic Regression` vs `IndoBERT`. |
+| `data/raw/` & `data/processed/` (Workbook Shopee UMKM) | **Data primer UMKM** (export Shopee Seller Center bersih & terverifikasi QC oleh tim Data Science, periode `2026-11-11` s.d. `2026-12-10`) | Export resmi Seller Center Pusaka Dairy Farm yang dibersihkan menjadi 5 sheet (`shopee_daily`, `asal_penjualan`, `ringkasan_periode`, `data_dictionary`, `qc_report`). | Hanya untuk keperluan pengembangan capstone, **tanpa identitas pelanggan (PII)**, tidak di-push ke GitHub. Catatan QC: tanggal `2026-12-10` ditandai `hari_tidak_lengkap=TRUE` (seluruh metrik nol, dikecualikan dari modeling) dan `2026-11-12` & `2026-12-01` memiliki `anomali_potensi_negatif=TRUE`. |
+| `data/synthetic/intent_synthetic.csv` | Dataset sintetis klasifikasi intent (720 baris, 6 kelas seimbang) | Dibangkitkan secara lokal via `backend/scripts/generate_intent_synthetic_data.py` | **Data sintetis** (`source: synthetic_template`), bukan percakapan pelanggan asli; digunakan untuk melatih dan menguji `intent_classifier.py`. |
+| `data/synthetic/sample_reviews.csv` | **Data sintetis/eksternal-style** ulasan pelanggan (612 baris, 3 kelas tidak seimbang: 62.7% positif, 19.6% netral, 17.6% negatif) | Dibangkitkan secara reproduktif via `backend/scripts/generate_sentiment_synthetic_data.py` karena export Shopee primer saat ini baru memuat data numerik penjualan/trafik (belum memuat teks ulasan pembeli). | **Data sintetis berlabel jelas** (`source: synthetic_ecommerce_review`) dengan pengelompokan `template_family` (56 kelompok) untuk mencegah *data leakage*. Keterbatasan: belum mencerminkan sepenuhnya bahasa slang/campuran ulasan pembeli asli; siap dilatih ulang begitu teks ulasan primer UMKM tersedia. |
 | `data/knowledge_base/products_catalog.json`, `faq_pusaka_dairy.md`, `goat_milk_benefits.md` | Materi pengetahuan produk, FAQ, & edukasi nutrisi susu kambing | Disusun tim berdasarkan hasil wawancara UMKM (26 Oktober 2026) & informasi produk resmi pemilik UMKM | Hanya untuk keperluan edukasi produk non-medis pada RAG AI Chatbot; tidak mengandung data pribadi pelanggan. |
 
 ---
@@ -26,22 +24,28 @@
 - `template_family` (`string`): ID kelompok template untuk mencegah *data leakage* saat *train/test split*.
 - `source` (`string`): Penanda asal data (`synthetic_template`).
 
-### B. Data Penjualan (`sample_sales.csv` / Export Seller Center)
-- `order_date` (`YYYY-MM-DD`): Tanggal transaksi.
-- `product_name` (`string`): Nama varian produk susu kambing pasteurisasi beku.
-- `quantity` (`integer`): Jumlah unit terjual.
-- `total_price_idr` (`integer`): Total nilai transaksi dalam Rupiah.
-- `channel` (`string`): Kanal marketplace (`Shopee` / `Tokopedia`).
-- `buyer_region` (`string`, opsional): Wilayah/kota pembeli secara agregat (tanpa nama, alamat lengkap, atau nomor telepon).
+### B. Data Penjualan Primer Shopee UMKM (`shopee_daily` & `asal_penjualan`, 30 hari: `2026-11-11` s.d. `2026-12-10`)
+- **`shopee_daily` (90 baris = 30 hari x 3 status `dibayar` / `dibuat` / `siap_dikirim`):**
+  - `tanggal` (`YYYY-MM-DD`), `status_pesanan` (`str`), `hari` (`str`), `is_weekend` (`bool`).
+  - Metrik transaksi & trafik: `penjualan_idr`, `pesanan`, `aov_idr`, `produk_diklik`, `pengunjung`, `konversi_pct`, `pesanan_batal`, `penjualan_batal_idr`, `pesanan_retur`, `penjualan_retur_idr`, `pembeli`, `pembeli_baru`, `pembeli_lama`, `potensi_pembeli`, `repeat_rate_pct`.
+  - Kolom turunan & QC: `konversi_hitung_pct` (`pesanan / produk_diklik * 100`), `ctr_produk_pct` (`produk_diklik / pengunjung * 100`), `hari_tidak_lengkap` (`TRUE` pada `2026-12-10`), `anomali_potensi_negatif` (`TRUE` pada `2026-11-12` dan `2026-12-01`).
+  - Ringkasan periode (`dibayar`): total penjualan **Rp 8.693.255**, **145 pesanan**, **731 pengunjung**, **844 produk diklik**, **8 pesanan batal**, rata-rata **Rp 299.767,41/hari**.
+- **`asal_penjualan` (360 baris = 30 hari x 3 status x 4 sumber):**
+  - `sumber` (`Halaman Produk`, `Live Penjual`, `Video Penjual`, `Live & Video Affiliate`), `rasio_penjualan_pct`, `penjualan_idr`, `tayangan`, `produk_diklik`, `pesanan`, `produk_terjual`, `ctr_pct`, `konversi_pct`, `aov_idr`, `pembeli`, `penonton_unik`, `produk_unik_diklik`.
 
-### C. Data Ulasan (`sample_reviews.csv`)
-- `review_text` (`string`): Teks ulasan pembeli (sudah dianonimkan).
-- `sentiment` (`enum`): Label sentimen (`positif`, `netral`, `negatif`).
-- `benefit_topic` (`string`): Topik manfaat yang disebut (mis. `tulang_sendi`, `vitalitas`, `pencernaan`, `pet_care`, `pengiriman`).
+### C. Data Ulasan Sintetis (`sample_reviews.csv` — 612 baris)
+- `review_id` (`string`): ID unik ulasan sintetis (`syn-rev-0001` s.d. `syn-rev-0612`).
+- `review_text` (`string`): Teks ulasan pembeli Bahasa Indonesia terkait produk susu kambing pasteurisasi beku & pengiriman *cold-chain*.
+- `sentiment` (`enum`): Label sentimen (`positive`, `neutral`, `negative`).
+- `benefit_topic` (`string`): Topik utama (`rasa_tidak_prengus`, `pengiriman_cold_chain`, `pencernaan`, `vitalitas`, `tulang_sendi`, `pet_care`, `kemasan`, `harga_paket`, `layanan_order`).
+- `template_family` (`string`): ID kelompok template (56 kelompok) untuk pembagian data uji berbasis grup (*leakage-safe*).
+- `source` (`string`): Penanda asal data (`synthetic_ecommerce_review`).
 
 ---
 
 ## 3. Cara Meregenerasi Data Lokal untuk Pengembangan
 - **Intent dataset sintetis:** jalankan `python backend/scripts/generate_intent_synthetic_data.py` dari root repository.
+- **Sentiment dataset sintetis & evaluasi model:** jalankan `python backend/scripts/evaluate_sentiment_models.py` dari root repository.
+- **Verifikasi Weekly Report dengan data Shopee UMKM:** jalankan `python backend/scripts/evaluate_weekly_report_shopee.py`.
 - **Indeks RAG (setelah menempatkan file `data/knowledge_base/` secara lokal):** jalankan `python backend/scripts/ingest_knowledge_base.py`.
 
