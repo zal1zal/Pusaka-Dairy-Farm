@@ -205,6 +205,12 @@ def predict_sentiment(
     confidence = scores[best]
 
     is_alert, priority_level, alert_reason = _detect_alert_details(text, best)
+    # Fail-safe for public UMKM dashboard: a severe spoilage/leakage complaint
+    # must never be displayed with a "positive" badge alongside a HIGH alert.
+    if is_alert and priority_level == PriorityLevel.HIGH and best == SentimentLabel.POSITIVE:
+        best = SentimentLabel.NEGATIVE
+        confidence = max(scores.get(SentimentLabel.NEGATIVE, 0.0), 0.75)
+
     is_showcase = (
         best == SentimentLabel.POSITIVE
         and confidence >= _SHOWCASE_MIN_CONFIDENCE
