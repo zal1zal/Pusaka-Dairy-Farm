@@ -105,10 +105,13 @@ def test_vector_store_persists_and_retrieves_relevant_chunks(
     index_file = tmp_path / "knowledge_index.json"
     store = build_and_save_index(kb_dir=sample_kb_dir, index_path=index_file)
     assert index_file.exists()
+    assert store.backend == "faiss"
+    assert index_file.with_suffix(".faiss").exists()
     assert store.count() >= 6
 
     reloaded = VectorStore(index_path=index_file)
     assert reloaded.load() is True
+    assert reloaded.backend == "faiss"
     results = reloaded.search("cara mencairkan susu kambing beku di chiller", top_k=3)
     assert len(results) == 3
     assert all(0.0 <= item.relevance_score <= 1.0 for item in results)

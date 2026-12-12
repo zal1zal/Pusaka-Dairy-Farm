@@ -29,7 +29,7 @@ Sesuai ketentuan **Asah 2026 Capstone Playbook**, seluruh file dataset di folder
 | **Data Sintetis / Tambahan** | Dataset klasifikasi intent (`intent_synthetic.csv`, 720 baris, 6 kelas) & dataset ulasan sentimen (`sample_reviews.csv`, 612 baris, 3 kelas tidak seimbang) | Karena export Shopee primer baru memuat data numerik penjualan/trafik (belum memuat teks chat & teks ulasan), tim Gen AI membangkitkan dataset sintetis berlabel jelas (`synthetic_template` & `synthetic_ecommerce_review`) lewat skrip di `backend/scripts/` agar pipeline AI dapat dilatih, diuji, dan dibandingkan secara transparan. |
 | **Knowledge Base** | Katalog varian produk, FAQ resmi, & materi edukasi nutrisi susu kambing | Disusun tim dari hasil wawancara UMKM untuk kebutuhan RAG AI Chatbot (edukasi nutrisi umum, bukan diagnosis medis). |
 | **API Eksternal** | Google Gemini API (LLM & Embedding), Meta WhatsApp Cloud API (nomor uji) | Diakses hanya melalui sisi backend menggunakan environment variables (`.env` tidak di-commit). |
-| **Pustaka Utama** | Next.js, Tailwind CSS, Axios, FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL, `scikit-learn`, `numpy`, `httpx`, `pytest` | Perangkat lunak dan pustaka sumber terbuka (*open-source*). |
+| **Pustaka Utama** | Next.js, Tailwind CSS, Axios, FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL, `scikit-learn`, `faiss-cpu` (Vector DB untuk RAG), `numpy`, `httpx`, `pytest` | Perangkat lunak dan pustaka sumber terbuka (*open-source*). |
 
 ---
 
