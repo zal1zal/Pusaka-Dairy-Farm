@@ -97,3 +97,10 @@ Desktop.ini
 *.swo
 *~
 
+
+# Real UMKM shop data stays local only (mentor's rule): never commit the
+# Shopee export or anything derived from it.
+data/private/*
+!data/private/.gitkeep
+data/**/*.xlsx
+data/**/*.xls
