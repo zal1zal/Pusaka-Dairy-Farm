@@ -2,3 +2,6 @@ streamlit>=1.40
 pandas
 openpyxl>=3.1.5
 plotly
+scikit-learn
+scipy
+joblib
