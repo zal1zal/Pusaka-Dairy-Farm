@@ -22,7 +22,7 @@ test("status page distinguishes API errors from database readiness and recovers"
   }, { times: 1 });
   const liveResponse = page.waitForResponse(health);
   const dbResponse = page.waitForResponse(ready);
-  await page.goto("http://localhost:3000");
+  await page.goto("http://localhost:3000/status");
   await show("Pusaka Dairy Farm");
   await show("Memeriksa…");
   release();

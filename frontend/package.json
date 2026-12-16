@@ -2,7 +2,9 @@
   "name": "pusaka-dairy-web",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -12,21 +14,22 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
     "next": "16.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@next/eslint-plugin-next": "16.5.1",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@next/eslint-plugin-next": "16.5.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "typescript-eslint": "^8.76.0",
     "playwright-core": "^1.56.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0"
   }
 }

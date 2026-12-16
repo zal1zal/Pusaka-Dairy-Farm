@@ -1,0 +1,75 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { getProduct } from "@/services/catalogService";
+import type { ProductDetail, ProductSummary } from "@/types/catalog";
+import MarketplaceBuyButton from "./MarketplaceBuyButton";
+
+const rupiah = new Intl.NumberFormat("id-ID", {
+  style: "currency", currency: "IDR", maximumFractionDigits: 0,
+});
+
+function Details({ slug }: { slug: string }) {
+  const [detail, setDetail] = useState<ProductDetail>();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    getProduct(slug, controller.signal).then(setDetail).catch(() => {
+      if (!controller.signal.aborted) setFailed(true);
+    });
+    return () => controller.abort();
+  }, [slug]);
+
+  if (failed) return <p role="alert">Detail belum tersedia. Tutup dan coba lagi.</p>;
+  if (!detail) return <p role="status">Memuat detail…</p>;
+  return (
+    <div className="space-y-2 border-t border-teal-900/15 pt-4 text-sm leading-relaxed">
+      <p>{detail.description}</p>
+      {detail.packaging && <p>Kemasan: {detail.packaging}</p>}
+      {detail.storage && <p>Penyimpanan: {detail.storage}</p>}
+      {detail.target_audience.length > 0 && <p>Untuk: {detail.target_audience.join(", ")}</p>}
+      <ul className="list-disc pl-4">
+        {detail.highlights.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+      <div className="flex flex-wrap gap-2">
+        {detail.images.slice(1).map((photo) => (
+          <Image key={photo.position} src={photo.url} alt={photo.alt_text}
+            width={120} height={120} className="rounded-md object-contain" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function ProductCard({ product }: { product: ProductSummary }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <article className="space-y-4 rounded-2xl border border-teal-900/15 bg-white p-5 wrap-anywhere">
+      {product.cover && (
+        <Image src={product.cover.url} alt={product.cover.alt_text} width={480} height={320}
+          className="max-h-64 w-full rounded-lg object-contain" />
+      )}
+      <header>
+        <p className="text-sm text-teal-800">
+          {product.category}{product.volume_ml !== null && ` · ${product.volume_ml} ml`}
+        </p>
+        <h2 className="mt-1 text-xl font-semibold">{product.name}</h2>
+      </header>
+      <div>
+        <p className="font-medium">{product.price_idr === null
+          ? "Cek harga di marketplace" : rupiah.format(product.price_idr)}</p>
+        {product.price_note && product.price_note !== "Cek harga di marketplace" &&
+          <p className="text-sm text-slate-600">{product.price_note}</p>}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {product.links.map((link) => <MarketplaceBuyButton key={link.id} link={link} />)}
+      </div>
+      <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}
+        className="min-h-11 cursor-pointer text-sm font-semibold underline underline-offset-4">
+        {expanded ? "Tutup detail" : "Detail produk"}
+      </button>
+      {expanded && <Details slug={product.slug} />}
+    </article>
+  );
+}
