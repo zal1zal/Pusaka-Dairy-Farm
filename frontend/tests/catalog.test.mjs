@@ -2,6 +2,34 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { chromium } from "playwright-core";
 
+test("an empty catalog offers filterable examples without purchase links; errors never do", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 760 } });
+  page.setDefaultTimeout(5000);
+  const api = "**/api/v1/catalog/products?*";
+  const headers = { "Access-Control-Allow-Origin": "http://localhost:3000" };
+  await page.route(api, route => route.fulfill({ headers, json: { data: { items: [], next_cursor: null } } }));
+  await page.goto("http://localhost:3000/katalog");
+  await page.getByText("Belum ada produk.", { exact: true }).waitFor();
+  assert.equal(await page.locator("article").count(), 3);
+  await page.getByLabel("Varian").selectOption("Cokelat");
+  assert.equal(await page.locator("article h2").innerText(), "Cokelat");
+  await page.getByRole("button", { name: "Hapus filter" }).click();
+  await page.getByLabel("Kategori").selectOption("Susu kambing");
+  await page.getByLabel("Ukuran").selectOption("250");
+  assert.equal(await page.locator("article").count(), 1);
+  await page.getByRole("link", { name: /Original/ }).click();
+  await page.waitForURL("**/katalog/contoh/original");
+  await page.getByRole("button", { name: "Foto 2" }).click();
+  assert.equal(await page.locator('main a[href^="https:"]').count(), 0);
+  await page.route(api, route => route.fulfill({ headers, status: 503 }));
+  await page.reload();
+  await page.waitForURL("**/katalog");
+  await page.getByText("Katalog belum bisa dimuat.").waitFor();
+  assert.equal(await page.locator("article").count(), 0);
+});
+
 test("catalog shows real API results and resolves listing and store labels", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -17,7 +45,7 @@ test("catalog shows real API results and resolves listing and store labels", asy
   await page.getByText(items[0]?.name ?? "Belum ada produk.", { exact: true }).first().waitFor();
 
   const product = {
-    code: "DEMO", slug: "demo", category: "susu", name: "Produk uji",
+    code: "DEMO", slug: "demo", category: "s".repeat(80), name: "Produk uji",
     price_idr: null, volume_ml: 200, price_note: null, cover: null,
     links: [
       { platform: "shopee", destination: "listing", id: "5014e120-32b3-4029-85c2-36eef11c75e1", url: "https://shopee.co.id/product/123/456" },

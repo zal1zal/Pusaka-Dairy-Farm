@@ -135,6 +135,17 @@ Liveness should still return 200. No tables or migrations are needed for this ch
 and `cursor`. Pass the returned `data.next_cursor` unchanged with the same filters.
 `GET /api/v1/catalog/products/{slug}` includes full product details and ordered
 images. See [the architecture](DATABASE_ARCHITECTURE.md) for examples and constraints.
+The Next.js server and browser both need access to `NEXT_PUBLIC_API_URL` for
+product detail and listing requests respectively. Filters apply to loaded items.
+When a successful list response has no published products, `/katalog` shows
+clearly marked, non-purchasable packaging examples from `frontend/src/components/catalog/examples.ts`.
+These do not seed PostgreSQL. Remove the preview before public launch.
+
+Optional public footer settings in `frontend/.env.local`: `PUSAKA_PUBLIC_WHATSAPP`
+(international number, digits only) and `PUSAKA_PUBLIC_INSTAGRAM` (handle without `@`).
+Only use verified, public business contact details. Rebuild after changes.
+Search indexing remains disabled pending launch approval.
+
 Missing, archived and future products return 404. Missing database or migration
 returns 503; a configured catalog with no published rows returns an empty list.
 

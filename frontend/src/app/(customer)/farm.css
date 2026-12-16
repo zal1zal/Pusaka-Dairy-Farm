@@ -21,7 +21,7 @@ html:has(.farm) { --nav-height: 96px; scroll-padding-top: var(--nav-height); }
   backdrop-filter: blur(14px);
   box-shadow: 0 4px 20px rgb(16 67 61 / 8%);
 }
-.top .wrap, .top nav, .farm footer .wrap, .farm footer .wrap div {
+.top .wrap, .top nav, .farm footer .wrap {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .top .wrap { min-height: var(--nav-height); }
@@ -81,6 +81,28 @@ html:has(.farm) { --nav-height: 96px; scroll-padding-top: var(--nav-height); }
 .mint { background: var(--mint); }
 .mint .pill, .guide .pill { margin-top: 15px; }
 .guide, .catalog { padding-block: clamp(48px, 6vw, 105px); }
+.filters { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+.filters label { min-width: 0; max-width: min(100%, 280px); font-size: 14px; font-weight: 600; }
+.filters select {
+  display: block; margin-top: 6px; padding: 10px 14px; width: 100%;
+  font-weight: 400; font-size: 16px; min-height: 48px; background: white;
+  border: 1px solid #72908a; border-radius: 10px; cursor: pointer;
+}
+.filters button, .filters span { line-height: 1.5; padding-block: 12px; }
+.filters button { text-decoration: underline; }
+.filters span { margin-left: auto; }
+.notice { background: var(--mint); padding: 18px 22px; border-radius: 12px; margin: 12px 0 28px; }
+.product-photo { overflow: hidden; border-radius: 20px; background: var(--mint); margin-bottom: 20px; }
+.product-photo img { width: 100%; aspect-ratio: 4/3; object-fit: contain; transition: transform .45s ease; }
+.product a:is(:hover, :focus-visible) img { transform: scale(1.045); }
+.product-view { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; margin-top: 30px; }
+.product-view button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.split h1 { margin-bottom: 24px; }
+.purchase ol { list-style: decimal; padding-left: 24px; }
+.purchase li::marker { font-size: 20px; font-weight: 600; color: var(--teal); }
+.purchase h2 { font-size: 22px; margin: 28px 0 8px; letter-spacing: -.02em; }
+.purchase p { font-size: 16px; }
+.purchase img { align-self: start; aspect-ratio: 4/5; }
 .guide { width: min(87%, 760px); margin: auto; }
 .guide h1, .catalog h1 { margin-bottom: 32px; }
 .guide h2 { font-size: 32px; margin: 38px 0 14px; }
@@ -91,6 +113,10 @@ html:has(.farm) { --nav-height: 96px; scroll-padding-top: var(--nav-height); }
 .farm summary::after { content: "+"; font-size: 25px; font-weight: 400; }
 .farm details[open] summary::after { content: "−"; }
 .farm footer { background: var(--ink); color: white; padding-block: 52px; }
+.farm footer .wrap { align-items: flex-start; }
+.farm footer .wrap div { display: flex; flex-direction: column; align-items: flex-start; }
+.farm footer strong { color: #a8dfd2; margin-bottom: 8px; }
+.farm footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .farm footer a:hover { text-decoration: underline; }
 .farm footer small { color: var(--mint); }
 @media (max-width: 960px) {
@@ -106,7 +132,7 @@ html:has(.farm) { --nav-height: 96px; scroll-padding-top: var(--nav-height); }
   }
   .farm .shop { margin-left: auto; font-size: 14px; padding: 10px 17px; }
   .hero > img { object-position: 61% center; }
-  .farm footer .wrap, .farm footer .wrap div { flex-wrap: wrap; }
+  .farm footer .wrap { flex-wrap: wrap; }
   .split { gap: 5%; }
 }
 @media (max-width: 740px) {
@@ -124,8 +150,12 @@ html:has(.farm) { --nav-height: 96px; scroll-padding-top: var(--nav-height); }
   .split > img { aspect-ratio: 1.4; }
   .mint img { grid-row: 1; }
   .split p, .guide p { font-size: 16px; }
-  .farm footer .wrap, .farm footer .wrap div { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .farm footer a { display: flex; align-items: center; min-height: 44px; }
+  .farm footer .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 10px; font-size: 14px; }
+  .farm footer .wrap > a, .farm footer small { grid-column: 1/-1; }
+  .product-view { grid-template-columns: 1fr; gap: 24px; }
+  .filters label { flex: 1 1 155px; max-width: 100%; }
+  .filters span { margin-left: 0; }
+  .purchase img { aspect-ratio: 2/1; }
 }
 /* Tie movement to scroll position; content stays visible without scroll timelines. */
 @keyframes farm-rise {
@@ -152,5 +182,6 @@ html:has(.farm) { --nav-height: 96px; scroll-padding-top: var(--nav-height); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .farm .pill { transition: none; }
+  .farm .pill, .product-photo img { transition: none; }
+  .product a:is(:hover, :focus-visible) img { transform: none; }
 }

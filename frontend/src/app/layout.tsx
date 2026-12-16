@@ -7,7 +7,7 @@ import "@fontsource/poppins/latin-700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Pusaka Dairy Farm",
+  title: { default: "Pusaka Dairy Farm", template: "%s | Pusaka Dairy Farm" },
   description: "Kenali susu kambing Pusaka Dairy Farm, cara menyimpan dan menyajikannya, serta pilihan produk kami.",
   robots: { index: false },
 };

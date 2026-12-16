@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getProduct } from "@/services/catalogService";
 import type { ProductDetail, ProductSummary } from "@/types/catalog";
@@ -42,26 +43,33 @@ function Details({ slug }: { slug: string }) {
   );
 }
 
-export default function ProductCard({ product }: { product: ProductSummary }) {
+export function Price({ product }: { product: ProductSummary }) {
+  return <div>
+    <p className="font-medium">{product.price_idr === null
+      ? "Cek harga di marketplace" : rupiah.format(product.price_idr)}</p>
+    {product.price_note && product.price_note !== "Cek harga di marketplace" &&
+      <p className="text-sm text-slate-600">{product.price_note}</p>}
+  </div>;
+}
+
+export default function ProductCard({ product, preview }: { product: ProductSummary; preview: boolean }) {
   const [expanded, setExpanded] = useState(false);
+  const href = `/katalog/${preview ? "contoh/" : ""}${product.slug}`;
   return (
-    <article className="space-y-4 rounded-2xl border border-teal-900/15 bg-white p-5 wrap-anywhere">
-      {product.cover && (
-        <Image src={product.cover.url} alt={product.cover.alt_text} width={480} height={320}
-          className="max-h-64 w-full rounded-lg object-contain" />
-      )}
-      <header>
+    <article className="product space-y-4 wrap-anywhere">
+      <Link href={href} className="block" prefetch={false}>
+        <div className="product-photo">
+          <Image src={product.cover?.url ?? "/assets/brand/logo.png"} alt={product.cover?.alt_text ?? ""}
+            width={720} height={540} sizes="(max-width: 767px) 90vw, (max-width: 1023px) 44vw, 30vw" />
+        </div>
         <p className="text-sm text-teal-800">
-          {product.category}{product.volume_ml !== null && ` · ${product.volume_ml} ml`}
+          {preview && "Contoh · "}{product.category}{product.volume_ml !== null && ` · ${product.volume_ml} ml`}
         </p>
-        <h2 className="mt-1 text-xl font-semibold">{product.name}</h2>
-      </header>
-      <div>
-        <p className="font-medium">{product.price_idr === null
-          ? "Cek harga di marketplace" : rupiah.format(product.price_idr)}</p>
-        {product.price_note && product.price_note !== "Cek harga di marketplace" &&
-          <p className="text-sm text-slate-600">{product.price_note}</p>}
-      </div>
+        <h2 className="mt-1 text-2xl font-semibold">{product.name}</h2>
+        {preview && <span className="more">Lihat contoh</span>}
+      </Link>
+      {!preview && <>
+      <Price product={product} />
       <div className="flex flex-wrap gap-2">
         {product.links.map((link) => <MarketplaceBuyButton key={link.id} link={link} />)}
       </div>
@@ -70,6 +78,8 @@ export default function ProductCard({ product }: { product: ProductSummary }) {
         {expanded ? "Tutup detail" : "Detail produk"}
       </button>
       {expanded && <Details slug={product.slug} />}
+      <Link className="more ml-4 text-sm" href={href} prefetch={false}>Buka halaman</Link>
+      </>}
     </article>
   );
 }
