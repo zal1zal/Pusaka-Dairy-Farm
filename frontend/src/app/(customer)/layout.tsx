@@ -1,3 +1,4 @@
+import "@fontsource/lora/latin-700.css";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +23,7 @@ export default function CustomerLayout({ children }: { children: ReactNode }) {
         {instagram && /^(?!.*\.\.)[\w](?:[\w.]{0,28}[\w])?$/.test(instagram) &&
           <a href={`https://www.instagram.com/${instagram}/`}>Instagram</a>}
       </div>
-      <small>© Pusaka Dairy Farm<br />Foto dan contoh kemasan<br />digunakan sebagai ilustrasi.</small>
+      <small>© Pusaka Dairy Farm<br />Gambar peternakan buatan AI dan contoh kemasan hanya untuk ilustrasi.</small>
     </div></footer>
   </div>;
 }

@@ -1,7 +1,7 @@
 .farm {
-  --ink: #164e4b;
+  --ink: #073F3B;
   --teal: #287e76;
-  --milk: #fffefa;
+  --milk: #FAF7EE;
   --mint: #e2f2ec;
   background: var(--milk);
   color: var(--ink);
@@ -13,26 +13,63 @@
 .farm .skip { position: absolute; top: -100px; background: white; padding: 12px; z-index: 10; }
 .farm .skip:focus { top: 0; }
 html:has(.farm) { --nav-height: 96px; scroll-padding-top: var(--nav-height); }
-.top {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  background: rgb(255 255 255 / 96%);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 4px 20px rgb(16 67 61 / 8%);
+.farm .top {
+  position: sticky; top: 0; z-index: 9;
+  background: var(--milk); box-shadow: 0 4px 20px #073f3b12;
 }
-.top .wrap, .top nav, .farm footer .wrap {
+.farm .top[data-home=true] { margin-bottom: calc(-1 * var(--nav-height)); }
+.farm .top[data-clear=true]:not(:has([aria-expanded=true])) {
+  background: linear-gradient(#032c2ad9, #032c2a88 72%, transparent);
+  color: white; box-shadow: none;
+}
+.farm .top[data-clear=true]:not(:has([aria-expanded=true])) .wrap > a img { filter: brightness(0) invert(1); }
+.farm .top[data-clear=true] .shop { background: white; color: var(--ink); }
+.farm .top[data-clear=true] .shop:hover { background: var(--mint); }
+.farm .top :focus-visible { outline-color: currentColor; }
+.farm .top .wrap, .farm .top .wrap > nav, .farm footer .wrap {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
-.top .wrap { min-height: var(--nav-height); }
-.top nav { gap: clamp(22px, 3.2vw, 56px); font-weight: 600; }
-.top nav a { position: relative; padding-block: 12px; }
-.top nav a:is(:hover,[aria-current]) { color: var(--teal); }
-.top nav a[aria-current]::after {
-  content: ""; position: absolute; bottom: 6px; height: 3px;
-  background: #398c85; border-radius: 5px; inset-inline: 15%;
+.farm .top .wrap { min-height: var(--nav-height); }
+.farm .top .wrap > nav { gap: clamp(20px, 3vw, 52px); font-size: clamp(14px, 1.15vw, 17px); }
+.farm .top nav { font-weight: 600; }
+.farm .top nav :is(button,a) {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; min-height: 46px;
 }
-.toggle { display: none; }
+.farm .top nav :is(button,a):hover { text-decoration: underline; text-underline-offset: 5px; }
+.farm .top button[aria-expanded=true] svg { transform: rotate(180deg); }
+.farm .top .wrap > nav button { height: var(--nav-height); }
+.farm .farm-links { color: var(--ink); }
+.farm .top .wrap > nav .farm-links {
+  position: absolute; inset: 100% 0 auto; background: var(--milk);
+  display: grid; grid-template-columns: 22% 27% 34%; justify-content: center;
+  gap: 3%; align-items: center; border-top: 1px solid #073f3b24;
+  padding: 30px 5%; box-shadow: 0 18px 30px #073f3b18;
+  max-height: calc(100dvh - var(--nav-height)); overflow: auto;
+}
+.farm .farm-links img { width: 100%; height: 160px; object-fit: cover; }
+.farm .farm-links p { font: 700 clamp(23px, 2vw, 36px)/1.22 Lora, serif; }
+.farm .farm-links a { border-bottom: 1px solid #073f3b24; }
+.farm .farm-links svg { flex-shrink: 0; }
+.farm .top .toggle { display: none; }
+body:has(.farm .top dialog[open]) { overflow: hidden; }
+.farm .top dialog {
+  margin: 0 0 0 auto; width: min(92vw, 420px); max-width: none;
+  height: 100dvh; max-height: none; background: var(--milk); color: var(--ink);
+}
+.farm .top dialog::backdrop { background: #032c2a99; }
+.farm .top dialog > div { padding: 16px 24px 96px; min-height: 100%; }
+.farm .top dialog > div > button { display: block; margin-left: auto; width: 44px; font-size: 32px; }
+.farm .top dialog nav button { width: 100%; }
+.farm .top dialog nav > * { border-bottom: 1px solid #073f3b33; padding-block: 8px; }
+.farm .top dialog .farm-links { padding-left: 12px; font-size: 14px; font-weight: 400; }
+@media (prefers-reduced-motion: no-preference) {
+  .farm .top, .farm .top button svg { transition: color .2s, background-color .2s, transform .2s; }
+  .farm .farm-links { animation: menu-enter .2s ease-out; }
+  .farm .top dialog[open] { animation: drawer-enter .25s ease-out; }
+}
+@keyframes menu-enter { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes drawer-enter { from { transform: translateX(100%); } }
 .farm .pill, .farm .more {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; gap: 16px; font-weight: 700;
@@ -107,29 +144,25 @@ html:has(.farm) { --nav-height: 96px; scroll-padding-top: var(--nav-height); }
 .guide h1, .catalog h1 { margin-bottom: 32px; }
 .guide h2 { font-size: 32px; margin: 38px 0 14px; }
 .guide img { border-radius: 20px; }
-.farm details { border-bottom: 1px solid #164e4b40; }
+.farm details { border-bottom: 1px solid #073F3B40; }
 .farm summary { font-size: 18px; font-weight: 650; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 18px; }
 .farm summary::-webkit-details-marker { display: none; }
 .farm summary::after { content: "+"; font-size: 25px; font-weight: 400; }
 .farm details[open] summary::after { content: "−"; }
-.farm footer { background: var(--ink); color: white; padding-block: 52px; }
+.farm footer { background: var(--ink); color: white; padding-block: 52px 104px; }
 .farm footer .wrap { align-items: flex-start; }
 .farm footer .wrap div { display: flex; flex-direction: column; align-items: flex-start; }
 .farm footer strong { color: #a8dfd2; margin-bottom: 8px; }
 .farm footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .farm footer a:hover { text-decoration: underline; }
-.farm footer small { color: var(--mint); }
+.farm footer small { max-width: 32ch; font-size: 14px; color: var(--mint); }
 @media (max-width: 960px) {
   .farm .wrap { width: 90%; }
   html:has(.farm) { --nav-height: 80px; }
-  .top .wrap { gap: 12px; }
-  .top img { width: 74px; }
-  .toggle { display: grid; place-items: center; width: 44px; height: 44px; order: 3; }
-  .top nav { display: none; position: absolute; inset: 100% 0 auto; padding: 10px 5% 24px; background: white; }
-  .top nav.open {
-    display: flex; flex-direction: column; gap: 0; align-items: flex-start;
-    max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; justify-content: start;
-  }
+  .farm .top .wrap { gap: 12px; }
+  .farm .top img { width: 74px; }
+  .farm .top .toggle { display: grid; place-items: center; width: 44px; height: 44px; }
+  .farm .top .wrap > nav { display: none; }
   .farm .shop { margin-left: auto; font-size: 14px; padding: 10px 17px; }
   .hero > img { object-position: 61% center; }
   .farm footer .wrap { flex-wrap: wrap; }

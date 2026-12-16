@@ -1,13 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
+const origin = process.env.TEST_ORIGIN ?? "http://localhost:3000";
 
 test("visitors can browse farm stories and reach the catalog on mobile", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 360, height: 760 } });
   page.setDefaultTimeout(5000);
-  await page.goto("http://localhost:3000");
+  await page.goto(origin);
   assert.match(await page.locator("h1").innerText(), /Susu Kambing/);
   await page.getByRole("button", { name: "Cerita berikutnya" }).click();
   assert.match(await page.locator("h1").innerText(), /Peternakan/);
@@ -16,6 +17,7 @@ test("visitors can browse farm stories and reach the catalog on mobile", async (
   await page.waitForURL("**/katalog");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.getByRole("button", { name: "Buka menu" }).click();
+  await page.getByRole("button", {name:"Edukasi"}).click();
   await page.getByRole("navigation").getByText("FAQ").click();
   await page.waitForURL("**/#faq");
   const header = await page.getByRole("banner").boundingBox();
@@ -25,4 +27,48 @@ test("visitors can browse farm stories and reach the catalog on mobile", async (
   assert.ok(await page.locator("#faq summary").first().evaluate(el =>
     el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom <= innerHeight
   ));
+});
+
+const groups = {
+  "Tentang Kami": ["/#tentang", "/#kehidupan", "/#komitmen"],
+  "Dari Peternakan": ["/#perjalanan", "/edukasi#pemerahan", "/edukasi#pasteurisasi"],
+  Edukasi: ["/edukasi", "/edukasi#penyajian", "/#faq"],
+};
+
+async function openHome(t, width, height) {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: {width, height} });
+  await page.goto(origin);
+  page.setDefaultTimeout(3500);
+  return page;
+}
+
+test("drawer rotation and focus", async t => {
+  const page = await openHome(t, 360, 600);
+  await page.getByRole("button", {name:"Buka menu"}).click();
+  assert.equal(await page.getByRole("dialog").count(), 1);
+  assert.equal(await page.getByRole("dialog").getByText("Produk").getAttribute("href"), "/katalog");
+  await page.setViewportSize({width:1440,height:900});
+  await page.getByRole("dialog").waitFor({state:"detached"});
+  assert.notEqual(await page.evaluate(() => getComputedStyle(document.body).overflow), "hidden");
+  assert.equal(await page.evaluate(() => document.activeElement.closest("header") !== null), true);
+});
+
+test("desktop menus", async t => {
+  const page = await openHome(t, 1440, 900);
+  const header = page.getByRole("banner");
+  for (const [name, hrefs] of Object.entries(groups)) {
+    const button = header.getByRole("button", {name});
+    await button.click();
+    for (const href of ["/", "/panduan", "/katalog", ...hrefs])
+      await header.locator('a[href="' + href + '"]').waitFor();
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute("href")), hrefs[0]);
+    await page.keyboard.press("Escape");
+    assert.equal(await button.evaluate(el => el === document.activeElement), true);
+    await button.click();
+    await page.mouse.click(10, 750);
+    assert.equal(await button.getAttribute("aria-expanded"), "false");
+  }
 });

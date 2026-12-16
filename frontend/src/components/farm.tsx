@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Arrow() {
   return <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -11,35 +11,118 @@ export function Arrow() {
   </svg>;
 }
 
-const links = [["Beranda", "/"], ["Tentang Kami", "/#tentang"], ["Produk", "/katalog"],
-  ["Edukasi", "/edukasi"], ["FAQ", "/#faq"]];
+const groups = [
+  { label: "Tentang Kami", photo: "farm/goat", intro: "Kenali keseharian kami di Pusaka.", links: [
+    ["Cerita Pusaka", "/#tentang"], ["Kehidupan di Peternakan", "/#kehidupan"], ["Komitmen Kami", "/#komitmen"],
+  ] },
+  { label: "Dari Peternakan", photo: "farm/barn", intro: "Ikuti perjalanan susu hingga ke rumah.", links: [
+    ["Perjalanan Susu", "/#perjalanan"], ["Pemerahan", "/edukasi#pemerahan"], ["Pasteurisasi dan Pembekuan", "/edukasi#pasteurisasi"],
+  ] },
+  { label: "Produk", href: "/katalog" },
+  { label: "Edukasi", photo: "lifestyle/pour", intro: "Pelajari cara menyajikan susu kambing.", links: [
+    ["Semua Panduan", "/edukasi"], ["Penyajian", "/edukasi#penyajian"], ["FAQ", "/#faq"],
+  ] },
+];
+
+function Menu({ mobile = false }: { mobile?: boolean }) {
+  const [active, setActive] = useState("");
+  const nav = useRef<HTMLElement>(null);
+  const hover = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(hover.current), []);
+  useEffect(() => {
+    if (!active || mobile) return;
+    function dismiss(event: Event) {
+      if (!nav.current?.contains(event.target as Node)) setActive("");
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [active, mobile]);
+
+  return <nav ref={nav} aria-label="Utama" onKeyDown={event => {
+    if (!mobile && active && event.key === "Escape") {
+      nav.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+      setActive("");
+    }
+  }}>
+    {groups.map(({label, links, href, photo, intro}) => href ?
+      <Link key={label} href={href} onClick={() => setActive("")}>{label}</Link> :
+      <div key={label}>
+        <button aria-expanded={active === label}
+          onPointerEnter={event => {
+            if (!mobile && event.pointerType === "mouse") hover.current = window.setTimeout(() => setActive(label), 180);
+          }}
+          onPointerLeave={() => clearTimeout(hover.current)}
+          onClick={() => { clearTimeout(hover.current); setActive(active === label ? "" : label); }}>
+          {label}<svg width="14" height="10" aria-hidden="true"><path d="M1 2l6 6 6-6" stroke="currentColor" strokeWidth="2" fill="none" /></svg>
+        </button>
+        {active === label && <div className="farm-links">
+          {!mobile && <>
+            <Image src={`/assets/${photo}.webp`} alt="" width={300} height={160} />
+            <p>{intro}</p>
+          </>}
+          <div>{links?.map(([title, url]) =>
+            <Link key={url} href={url} onClick={() => setActive("")}>{title}<Arrow /></Link>)}</div>
+        </div>}
+      </div>)}
+    {mobile && <Link href="/panduan">Cara Beli</Link>}
+  </nav>;
+}
 
 export function Navigation() {
-  const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
   const path = usePathname();
-  return <header className="top" onKeyDown={e => {
-    if (e.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); }
-  }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+  const drawer = useRef<HTMLDialogElement>(null);
+  const logo = useRef<HTMLAnchorElement>(null);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const desktop = matchMedia("(width > 960px)");
+    function resize() {
+      if (desktop.matches && drawer.current?.open) {
+        drawer.current.close();
+        logo.current?.focus({preventScroll: true});
+      }
+    }
+    function scroll() { setScrolled(scrollY > 16); }
+    scroll();
+    desktop.addEventListener("change", resize);
+    window.addEventListener("scroll", scroll);
+    return () => {
+      desktop.removeEventListener("change", resize);
+      window.removeEventListener("scroll", scroll);
+    };
+  }, []);
+  useEffect(() => {
+    drawer.current?.close();
+  }, [path]);
+
+  return <header className="top" data-home={path === "/"} data-clear={path === "/" && !scrolled}>
     <div className="wrap">
-      <Link href="/" onClick={() => setOpen(false)}>
-        <Image src="/assets/brand/logo.png" width={94} height={72} alt="Pusaka Farm" preload />
+      <Link ref={logo} href="/">
+        <Image src="/assets/brand/logo.png" width={94} height={72} alt="Pusaka Farm" loading="eager" />
       </Link>
-      <button ref={toggle} className="toggle" aria-label={open ? "Tutup menu" : "Buka menu"}
-        aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+      <Menu key={path} />
+      <Link className="pill shop" href="/panduan">Cara Beli <Arrow /></Link>
+      <button className="toggle" aria-label="Buka menu" aria-haspopup="dialog" onClick={() => {
+        drawer.current?.showModal();
+        setOpen(true);
+      }}>
         <svg width="26" height="26" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d={open ? "M4 4L22 22M22 4L4 22" : "M2 6H24M2 13H24M2 20H24"} />
+          <path d="M2 6H24M2 13H24M2 20H24" />
         </svg>
       </button>
-      <nav id="menu" className={open ? "open" : ""}>
-        {links.map(([text, url]) => <Link key={url} href={url} aria-current={path === url ? "page" : undefined}
-          onClick={() => setOpen(false)}>{text}</Link>)}
-      </nav>
-      <Link className="pill shop" href="/panduan" onClick={() => setOpen(false)}>
-        <svg width="20" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true">
-          <path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4" />
-        </svg>Cara Beli
-      </Link>
+      <dialog ref={drawer} aria-label="Menu" onClose={() => setOpen(false)}
+        onClick={event => {
+          if (event.target === event.currentTarget || (event.target as Element).closest("a")) drawer.current?.close();
+        }}>
+        <div>
+          <button aria-label="Tutup menu" onClick={() => drawer.current?.close()}>×</button>
+          {open && <Menu mobile />}
+        </div>
+      </dialog>
     </div>
   </header>;
 }
