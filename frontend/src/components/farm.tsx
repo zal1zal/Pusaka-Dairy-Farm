@@ -12,14 +12,14 @@ export function Arrow() {
 }
 
 const groups = [
-  { label: "Tentang Kami", photo: "farm/goat", intro: "Kenali keseharian kami di Pusaka.", links: [
+  { label: "Tentang Kami", photo: "story/portrait", intro: "Kenali keseharian kami di Pusaka.", links: [
     ["Cerita Pusaka", "/#tentang"], ["Kehidupan di Peternakan", "/#kehidupan"], ["Komitmen Kami", "/#komitmen"],
   ] },
-  { label: "Dari Peternakan", photo: "farm/barn", intro: "Ikuti perjalanan susu hingga ke rumah.", links: [
+  { label: "Dari Peternakan", photo: "story/milking", intro: "Ikuti perjalanan susu hingga ke rumah.", links: [
     ["Perjalanan Susu", "/#perjalanan"], ["Pemerahan", "/edukasi#pemerahan"], ["Pasteurisasi dan Pembekuan", "/edukasi#pasteurisasi"],
   ] },
   { label: "Produk", href: "/katalog" },
-  { label: "Edukasi", photo: "lifestyle/pour", intro: "Pelajari cara menyajikan susu kambing.", links: [
+  { label: "Edukasi", photo: "story/pour", intro: "Pelajari cara menyajikan susu kambing.", links: [
     ["Semua Panduan", "/edukasi"], ["Penyajian", "/edukasi#penyajian"], ["FAQ", "/#faq"],
   ] },
 ];
@@ -137,33 +137,4 @@ export function Navigation() {
       </dialog>
     </div>
   </header>;
-}
-
-const slides = [
-  { photo: "farm/hero", title: "Kebaikan Alami", line: "Susu Kambing", text: "Dari peternakan Pusaka Dairy Farm, hadir susu kambing untuk menemani keseharian keluarga Anda.", action: "Lihat Produk", href: "/katalog" },
-  { photo: "farm/pasture", title: "Cerita dari", line: "Peternakan", text: "Kenali kehidupan kambing perah dan peran peternak di balik segelas susu.", action: "Kenali Kami", href: "#tentang" },
-  { photo: "lifestyle/pour", title: "Segelas Susu", line: "di Rumah", text: "Pelajari cara menyimpan, mencairkan, dan menyajikan susu kambing untuk keluarga.", action: "Baca Panduan", href: "/edukasi" },
-];
-
-export function Hero() {
-  const [index, setIndex] = useState(0);
-  const slide = slides[index];
-  return <section className={`hero scene${index}`} aria-label="Cerita Pusaka">
-    <Image key={slide.photo} src={`/assets/${slide.photo}.webp`} fill sizes="100vw" preload={index === 0} alt="" />
-    <div className="wrap">
-      <div aria-live="polite" className="copy">
-        <h1>{slide.title}<br />{slide.line}</h1>
-        <p>{slide.text}</p>
-        <Link className="pill light" href={slide.href}>{slide.action} <Arrow /></Link>
-      </div>
-      <div className="pager">
-        <button aria-label="Cerita sebelumnya" onClick={() => setIndex((index + slides.length - 1) % slides.length)}><Arrow /></button>
-        <button aria-label="Cerita berikutnya" onClick={() => setIndex((index + 1) % slides.length)}><Arrow /></button>
-        <span>{index + 1} dari {slides.length}</span>
-      </div>
-    </div>
-    <svg className="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="currentColor" d="M0 50Q300 88 725 39T1440 26V72H0Z" />
-    </svg>
-  </section>;
 }

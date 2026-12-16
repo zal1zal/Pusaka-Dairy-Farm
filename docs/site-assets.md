@@ -17,3 +17,17 @@ Keep the main subject on the right for the desktop hero. Check the mobile crop t
 | `farm/barn.webp` | [Casey Lovegrove](https://unsplash.com/photos/qnMt-wmXwy8) |
 | `lifestyle/milk.webp` | [Nikolai Chernichenko](https://unsplash.com/photos/S1HuosAnX-Y) |
 | `lifestyle/pour.webp` | [Eiliv Aceron](https://unsplash.com/photos/_8bnn1GqX70) |
+
+## Storytelling redesign
+
+Reviewed [DFA](https://www.dfamilk.com/) at 1440 and 390 pixels. Its desktop navigation floats over moving footage with compact dropdowns. The mobile menu stacks groups. A statement overlaps the opening scene and leads to a second full-width farm view. Pusaka adapts the sequence to a stable photographic opening, persistent masthead, grouped disclosures and direct catalog access.
+
+The files in frontend/public/assets/story are original AI-generated illustrations made with OpenAI image generation. They do not document Pusaka's actual employees, animals, premises or production methods. The footer discloses illustrative use. The older farm and lifestyle photos above remain available as alternatives. Keep product data and packaging independent of these scenes.
+
+| WebP | Scene |
+| --- | --- |
+| herd, herd-mobile | Morning on a Javanese hillside, with a portrait crop for phones |
+| portrait | Kids looking over a rail |
+| feed, care, milking | Feeding, tending a kid and preparing equipment |
+| handling | Milk processing equipment |
+| pour, table | Serving milk and having breakfast at home |

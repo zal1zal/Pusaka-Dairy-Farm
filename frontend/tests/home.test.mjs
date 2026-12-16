@@ -3,15 +3,26 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 const origin = process.env.TEST_ORIGIN ?? "http://localhost:3000";
 
-test("visitors can browse farm stories and reach the catalog on mobile", async (t) => {
+test("story chapters and motion", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
-  const page = await browser.newPage({ viewport: { width: 360, height: 760 } });
+  const page = await browser.newPage({ viewport: { width: 360, height: 600 }, reducedMotion: "reduce" });
   page.setDefaultTimeout(5000);
   await page.goto(origin);
-  assert.match(await page.locator("h1").innerText(), /Susu Kambing/);
-  await page.getByRole("button", { name: "Cerita berikutnya" }).click();
-  assert.match(await page.locator("h1").innerText(), /Peternakan/);
+  assert.equal(await page.locator("h1").innerText(), "Susu Kambing dari Pusaka");
+  for (const id of ["tentang","perjalanan","kehidupan","komitmen","faq"]) {
+    assert.equal(await page.locator("#"+id).evaluate(el => getComputedStyle(el).opacity), "1");
+  }
+  await page.getByRole("button",{name:"Cerita berikutnya"}).click();
+  assert.match(await page.locator("#kehidupan [role=status]").innerText(), /2\s*\/\s*3/);
+  assert.equal(await page.locator("h1").count(),1);
+  await page.getByRole("button",{name:"Cerita sebelumnya"}).click();
+  assert.match(await page.locator("#kehidupan [role=status]").innerText(), /1\s*\/\s*3/);
+  for (const topic of await page.locator("#komitmen details").all()) {
+    await topic.locator("summary").click();
+    assert.ok(await topic.locator("a").isVisible());
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.getByRole("button", { name: "Buka menu" }).click();
   await page.getByRole("navigation").getByText("Produk").click();
   await page.waitForURL("**/katalog");
@@ -20,6 +31,13 @@ test("visitors can browse farm stories and reach the catalog on mobile", async (
   await page.getByRole("button", {name:"Edukasi"}).click();
   await page.getByRole("navigation").getByText("FAQ").click();
   await page.waitForURL("**/#faq");
+  await checkFAQ(page);
+  await page.goto("about:blank");
+  await page.goto(origin + "/#faq");
+  await checkFAQ(page);
+});
+
+async function checkFAQ(page) {
   const header = await page.getByRole("banner").boundingBox();
   assert.equal(header.y, 0);
   assert.ok(await page.locator("#faq h2").evaluate((el, bottom) =>
@@ -27,7 +45,7 @@ test("visitors can browse farm stories and reach the catalog on mobile", async (
   assert.ok(await page.locator("#faq summary").first().evaluate(el =>
     el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom <= innerHeight
   ));
-});
+}
 
 const groups = {
   "Tentang Kami": ["/#tentang", "/#kehidupan", "/#komitmen"],

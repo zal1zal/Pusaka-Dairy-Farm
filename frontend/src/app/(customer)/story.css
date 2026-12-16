@@ -1,0 +1,122 @@
+.story {
+  --space: clamp(64px, 8vw, 144px);
+  font-size: clamp(16px, 1.25vw, 20px);
+}
+.story :is(h1,h2,h3), .story :is(ol,.reading) span {
+  font: 700 clamp(41px, 5vw, 86px)/1.06 Lora, serif;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.story .morning h1 { font-size: min(7.1vw, 122px); max-width: 6.9em; line-height: 1; }
+.story p { max-width: 43ch; margin-block: 1.2em; }
+.story svg { flex-shrink: 0; }
+.story .scene { position: relative; overflow: hidden; }
+.story .scene img { object-fit: cover; }
+.story .panorama {
+  position: relative; isolation: isolate; display: grid; align-items: center;
+  min-height: clamp(480px, 45vw, 820px);
+  background: var(--ink); color: white; padding-block: 80px;
+}
+.story .morning { min-height: max(92svh, 46vw); padding-block: 148px 116px; }
+.story .panorama .scene { position: absolute; inset: 0; z-index: -2; }
+.story .panorama::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#041e1bc9, #041e1b88 38%, transparent 74%);
+}
+.story .morning::before {
+  background: linear-gradient(#021914a6,transparent 26%), linear-gradient(90deg,#041e1bbc,#041e1b66 43%,transparent 72%);
+}
+.story .morning img { object-position: 68% center; }
+.story .panorama p { max-width: min(41vw, 44ch); font-size: 1.1em; }
+.story .actions { display: flex; align-items: center; gap: 2em; margin-top: 30px; }
+.story .morning .pill svg { transform: rotate(90deg); }
+.story .panorama .more { color: white; }
+.story :is(.panorama,.vignette) :focus-visible { outline-color: white; }
+.story .spread { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8%; padding-block: var(--space); }
+.story .spread .scene { aspect-ratio: 1; background: var(--mint); }
+.story #tentang { padding-top: 0; }
+.story #tentang .scene { border-radius: 50% 50% 0 0; margin-top: -7vw; aspect-ratio: 4/5; }
+.story #tentang img { object-position: 34% center; }
+.story #tentang > div:last-child { padding-top: 5vw; }
+.story #perjalanan { background: var(--mint); padding-block: var(--space); }
+.story #perjalanan h2 { text-align: center; }
+.story ol, .story .reading > div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3vw; margin-top: 4vw; }
+.story ol .scene { aspect-ratio: 1.15; }
+.story ol { list-style: none; counter-reset: step; }
+.story li { counter-increment: step; }
+.story li .scene::after {
+  position: absolute; bottom: 0; left: 0; background: var(--mint); padding: 12px 18px 0 0;
+  content: counter(step, decimal-leading-zero); font: 700 32px/1 Lora, serif;
+}
+.story :is(ol,.reading) span {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 20px; font-size: clamp(23px,2.1vw,38px); line-height: 1.2; letter-spacing: -.03em;
+}
+.story :is(ol,.reading) a { display: block; }
+.story :is(ol,.reading) a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.story #kehidupan { position: relative; display: grid; align-items: end; }
+.story #kehidupan .scene { position: absolute; inset: 0; }
+.story .vignette {
+  position: relative; margin: 22vw 0 0 auto; padding: clamp(32px,4vw,76px);
+  width: max(39%,410px); background: var(--ink); color: white;
+}
+.story .vignette h2 { font: 600 1em Poppins,sans-serif; letter-spacing: 0; color: var(--mint); margin-bottom: 22px; }
+.story .vignette h3 { font-size: clamp(34px,3.2vw,62px); min-height: 2.15em; }
+.story .vignette p { min-height: 8em; }
+.story .vignette span { display: flex; align-items: center; height: 52px; }
+.story .turn { margin-top: -52px; display: flex; gap: 12px; justify-content: end; }
+.story .turn button { border: 1px solid; border-radius: 50%; width: 52px; height: 52px; display: grid; place-items: center; }
+.story .turn button:hover { background: var(--milk); color: var(--ink); }
+.story .turn button:first-child svg { transform: rotate(180deg); }
+.story #komitmen h2 { margin-bottom: 30px; }
+.story details a { text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; }
+.story details p { margin: 0; }
+.story .reading { padding-top: var(--space); }
+.story .reading .scene { aspect-ratio: 1.6; }
+.story #faq { align-items: start; padding-top: 0; margin-top: var(--space); }
+.story .breakfast h2 { max-width: 7em; font-size: clamp(54px,7vw,115px); }
+@media (max-width: 980px) {
+  .story .morning { min-height: min(92svh,78vw); }
+  .story .panorama p { max-width: 48vw; }
+  .story .actions { gap: 18px; }
+  .story .actions :is(.pill,.more) { gap: 8px; font-size: 14px; }
+  .story .actions .pill { padding: 12px 17px; }
+  .story #kehidupan .scene { position: relative; aspect-ratio: 1.5; }
+  .story .vignette { margin-top: -50px; width: 95%; }
+  .story .vignette p { min-height: 6.4em; }
+  .story .vignette h3 { min-height: auto; }
+}
+@media (max-width: 700px) {
+  .story .panorama { align-items: end; padding: 60vw 0 50px; }
+  .story .morning { min-height: 95svh; padding: min(75vw,48svh) 0 76px; }
+  .story .morning h1 { font-size: 12.3vw; }
+  .story .panorama p { max-width: 38ch; font-size: 1em; margin-block: 16px; }
+  .story .actions { margin-top: 18px; gap: 14px; flex-wrap: wrap; }
+  .story .panorama .scene { bottom: 18%; }
+  .story .panorama img { object-position: 75% 30%; }
+  .story .morning img { object-position: center 20%; }
+  .story .panorama::before { background: linear-gradient(#051f1ca8, transparent 24%, #073f3b22 36%, #073f3be6 65%,var(--ink) 82%); }
+  .story .spread, .story ol, .story .reading > div { grid-template-columns: 1fr; grid-auto-flow: row; gap: 32px; }
+  .story ol, .story .reading > div { margin-top: 36px; }
+  .story #tentang .scene { margin: -48px auto 0; width: 90%; aspect-ratio: 1; }
+  .story #tentang > div:last-child { padding: 0; }
+  .story .vignette { padding: 28px 22px; margin-top: -24px; }
+  .story .vignette h3 { min-height: 2.15em; }
+  .story .vignette p { min-height: 8em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.story) { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .story .morning { view-timeline-name: --morning; }
+    .story .morning img {
+      animation: farm-depth linear both;
+      animation-timeline: --morning;
+      animation-range: exit 0% exit 100%;
+    }
+    .story .spread:not(#faq) > div:not(:focus-within), .story li:not(:focus-within) {
+      animation: farm-rise ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}
