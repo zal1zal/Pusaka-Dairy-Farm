@@ -1,1 +1,157 @@
-# Pusaka-Dairy-Farm
+# Pusaka Dairy Farm · A26-CS294
+
+Development foundation for an Indonesian frozen pasteurized goat milk business.
+The planned customer journey is education → consultation → marketplace referral.
+The root page currently checks connectivity only. There is no checkout or payment service.
+
+| Directory | Responsibility |
+| --- | --- |
+| `frontend/src/app`, `components`, `services` | Next.js 16 App Router, React 19, strict TypeScript, Tailwind 4, browser REST client |
+| `backend/app/api/v1`, `core`, `models` | FastAPI modular monolith, Pydantic Settings, SQLAlchemy 2 and psycopg 3 |
+| `backend/alembic`, `backend/tests` | Migration infrastructure (no revisions), offline pytest suite |
+| `contracts`, `notebooks`, `data`, `docs` | Planned contracts, research and supporting material; not loaded by the web app |
+
+## Local setup
+
+Use Node **24 LTS** with npm 11 and Python **3.13**. Version hints are in `.nvmrc`
+and `backend/.python-version`. Use two terminals, each starting at the repository root.
+The copy commands preserve existing environment files. Stop servers with Ctrl+C.
+
+### macOS / Linux
+
+Terminal 1:
+
+```sh
+cd backend
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+cp -n .env.example .env
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+Terminal 2 (skip `nvm use` if Node 24 is already active without nvm):
+
+```sh
+nvm use
+cd frontend
+npm ci
+cp -n .env.example .env.local
+npm run dev -- --hostname 127.0.0.1
+```
+
+### Windows PowerShell
+
+Terminal 1 (direct interpreter paths avoid activation policy changes):
+
+```powershell
+cd backend
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+Terminal 2 with Node 24 active:
+
+```powershell
+cd frontend
+npm ci
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
+npm run dev -- --hostname 127.0.0.1
+```
+
+Open **http://localhost:3000** using `localhost` for CORS. FastAPI serves
+[liveness](http://localhost:8000/api/v1/health),
+[readiness](http://localhost:8000/api/v1/health/ready),
+[Swagger](http://localhost:8000/docs) and [OpenAPI](http://localhost:8000/openapi.json).
+
+## Configuration
+
+| File | Variable | Behavior |
+| --- | --- | --- |
+| `frontend/.env.local` | `NEXT_PUBLIC_API_URL` | Public backend origin only, default `http://localhost:8000`. Restart dev or rebuild after changes. |
+| `backend/.env` | `APP_NAME` | OpenAPI title, default `Pusaka Dairy Farm API`. |
+| `backend/.env` | `APP_ENV` | `development` (default), `test` or `production`. Set explicitly on a host. |
+| `backend/.env` | `DEBUG` | Defaults to `false`. Production rejects true. HTTP tracebacks remain disabled in all modes. |
+| `backend/.env` | `CORS_ORIGINS` | JSON array of exact origins, default `["http://localhost:3000"]`. Production requires explicit HTTPS origins. |
+| `backend/.env` | `DATABASE_URL` | Private PostgreSQL URI. Optional locally, mandatory in production. |
+
+Use host environment variables for production. Never place secrets in `NEXT_PUBLIC_*`,
+examples, screenshots or chat. The root `.env.example` is not used by these apps.
+
+### Neon CLI and local builds
+
+The repository root contains `neon.ts` (Postgres only). With Node 24, run `npm ci`
+at the root for Neon tooling and `npm --prefix frontend ci` for Next.js. `npm run build`
+and `npm start` at the root build and serve Next.js on port 3000. Start FastAPI
+separately as above. Stop the frontend dev server before starting this build.
+
+The Neon CLI is separate from the npm dependencies. From the repository root,
+install it and finish browser sign-in with an account that has project access:
+
+```sh
+npm i -g neon@latest
+neon login
+```
+
+For a fresh checkout, replace `YOUR_PROJECT_ID` with the team's project ID and run
+`neon link --project-id YOUR_PROJECT_ID --branch development`. On an already
+linked checkout, run `neon checkout development`. Both commands pull credentials.
+Confirm `neon status` shows `development` before starting the API. To refresh
+credentials later, run `neon env pull` after checking the branch.
+
+The shared `development` branch was created from the production schema only.
+It has no expiry. The seven-day policy in `neon.ts` applies to new temporary
+branches. Do not reset or recreate the shared branch as a setup step.
+
+FastAPI reads the root `.env` if present, otherwise `.env.local`. `backend/.env`
+overrides those values and process variables take highest priority. A blank
+`DATABASE_URL=` explicitly disables the database. Restart FastAPI after switching
+branches. Keep `.neon` and credentials local. Use a development branch for writes.
+
+Web traffic uses the pooled `DATABASE_URL`. Alembic does not automatically load
+the root Neon files. For future migrations supply a reviewed development branch's
+direct `DATABASE_URL_UNPOOLED` value as `DATABASE_URL` to that process only.
+
+### Connect a Neon development database manually
+
+1. In the Neon console, select an authorized development project or create one within your plan. Choose a dedicated **development** branch, database and role. Confirm it is not production.
+2. In **Connect**, choose a direct PostgreSQL connection for local use. Copy the URI privately, preserving `sslmode=require` (or stronger) and any `channel_binding` option.
+3. Uncomment `DATABASE_URL=` in `backend/.env` and set it to the URI. Restart Uvicorn manually; environment file changes may not trigger reload.
+4. Open the readiness link or run `curl -i http://localhost:8000/api/v1/health/ready` (`curl.exe` in PowerShell). HTTP 200 with `database: ready` means `SELECT 1` succeeded. Retry on the frontend with **Periksa lagi**.
+
+`503 not_configured` means the URL is absent. `503 unavailable` means the probe failed:
+check the project, branch, role, URI encoding, TLS options, connectivity and Neon wake-up time.
+Liveness should still return 200. No tables or migrations are needed for this check.
+
+## Verification and troubleshooting
+
+From `backend` with the virtual environment active (in PowerShell substitute `.\.venv\Scripts\python.exe` for `python`):
+
+```sh
+python -m pip check
+python -m pytest -q
+python -m alembic heads
+```
+
+No Alembic heads is expected. Do not apply schema changes as a setup step.
+The backend suite runs offline and checks the six tracked placeholders under
+`data/knowledge_base/` and `data/synthetic/`. Git ignores do not protect tracked
+files. Leave those empty pending review; keep private inputs in ignored `data/raw/`.
+
+From `frontend` with both servers running on the default ports and Google Chrome installed:
+
+```sh
+npm test
+npm run lint
+npm run typecheck
+npm run build
+```
+
+The browser test uses the default API origin unless `NEXT_PUBLIC_API_URL` is exported
+in the test shell too. It intercepts only selected requests to test failure recovery.
+If the browser cannot connect, check both ports, the exact browser origin, and the
+API URL without `/api/v1`. If npm reports peer conflicts, confirm Node 24 and use
+`npm ci` with the checked-in lockfile. Planned routes intentionally show a 404.
+AI, analytics, customer features and deployment are outside this setup.
