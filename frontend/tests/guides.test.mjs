@@ -13,9 +13,14 @@ for (const [width,height] of [[360,540],[768,1024],[1440,900]]) {
     for (const id of ["pemerahan","pasteurisasi","penyajian"]) {
       await page.locator('#perjalanan a[href="/edukasi#'+id+'"]').first().click();
       await page.waitForURL("**/edukasi#"+id);
-      await page.waitForFunction(id => {
+      await page.waitForFunction(async id => {
         const rect = document.getElementById(id)?.getBoundingClientRect();
-        return rect && rect.top >= document.querySelector("header").getBoundingClientRect().bottom && rect.bottom <= innerHeight;
+        await document.fonts.ready;
+        for (let frame = 0; frame < 6; frame++) {
+          await new Promise(requestAnimationFrame);
+          if (!rect || document.getElementById(id)?.getBoundingClientRect().top !== rect.top) return false;
+        }
+        return rect.top >= document.querySelector("header").getBoundingClientRect().bottom && rect.bottom <= innerHeight;
       }, id);
       assert.ok(await page.locator("#"+id).evaluate(el => el.getBoundingClientRect().top >= document.querySelector("header").getBoundingClientRect().bottom));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

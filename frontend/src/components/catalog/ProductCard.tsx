@@ -65,7 +65,7 @@ export default function ProductCard({ product, preview }: { product: ProductSumm
         <p className="text-sm text-teal-800">
           {preview && "Contoh · "}{product.category}{product.volume_ml !== null && ` · ${product.volume_ml} ml`}
         </p>
-        <h2 className="mt-1 text-2xl font-semibold">{product.name}</h2>
+        <h2 className="mt-1">{product.name}</h2>
         {preview && <span className="more">Lihat contoh</span>}
       </Link>
       {!preview && <>
@@ -73,12 +73,14 @@ export default function ProductCard({ product, preview }: { product: ProductSumm
       <div className="flex flex-wrap gap-2">
         {product.links.map((link) => <MarketplaceBuyButton key={link.id} link={link} />)}
       </div>
-      <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}
-        className="min-h-11 cursor-pointer text-sm font-semibold underline underline-offset-4">
-        {expanded ? "Tutup detail" : "Detail produk"}
-      </button>
+      <div className="flex flex-wrap items-center gap-x-5">
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}
+          className="min-h-11 cursor-pointer text-sm font-semibold underline underline-offset-4">
+          {expanded ? "Tutup detail" : "Detail produk"}
+        </button>
+        <Link className="more text-sm" href={href} prefetch={false}>Buka halaman</Link>
+      </div>
       {expanded && <Details slug={product.slug} />}
-      <Link className="more ml-4 text-sm" href={href} prefetch={false}>Buka halaman</Link>
       </>}
     </article>
   );

@@ -17,16 +17,16 @@ export function ProductView({ product, preview = false }: { product: ProductDeta
       <div>
         <div className="product-photo">
           <Image src={image?.url ?? "/assets/brand/logo.png"} alt={image?.alt_text ?? ""}
-            width={900} height={675} sizes="(max-width: 740px) 90vw, 45vw" preload />
+            width={900} height={675} sizes="(max-width: 740px) 90vw, 45vw" />
         </div>
         {product.images.length > 1 && <div className="flex flex-wrap gap-3">
           {product.images.map((photo, index) => <button key={photo.position} type="button"
             aria-label={`Foto ${index + 1}`} aria-pressed={selected === index} onClick={() => setSelected(index)}>
-            <Image src={photo.url} alt="" width={72} height={72} className="size-16 rounded-md object-cover" />
+            <Image src={photo.url} alt="" width={72} height={72} className="size-16 rounded-md object-contain" />
           </button>)}
         </div>}
       </div>
-      <div className="space-y-5">
+      <div className="product-info space-y-5">
         <p>{product.category}{product.volume_ml && ` · ${product.volume_ml} ml`}</p>
         <h1>{product.name}</h1>
         {!preview && <Price product={product} />}

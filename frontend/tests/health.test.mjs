@@ -3,6 +3,8 @@ import test from "node:test";
 import { chromium } from "playwright-core";
 
 // Use the running development servers. No credentials or DB access in the browser.
+const origin = process.env.TEST_ORIGIN ?? "http://localhost:3000";
+
 test("status page distinguishes API errors from database readiness and recovers", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -22,7 +24,7 @@ test("status page distinguishes API errors from database readiness and recovers"
   }, { times: 1 });
   const liveResponse = page.waitForResponse(health);
   const dbResponse = page.waitForResponse(ready);
-  await page.goto("http://localhost:3000/status");
+  await page.goto(origin + "/status");
   await show("Pusaka Dairy Farm");
   await show("Memeriksa…");
   release();
@@ -41,7 +43,7 @@ test("status page distinguishes API errors from database readiness and recovers"
   await show("Tidak terhubung");
   await page.route(health, (route) => route.fulfill({
     status: 500, json: { detail: "private detail" },
-    headers: { "Access-Control-Allow-Origin": "http://localhost:3000" },
+    headers: { "Access-Control-Allow-Origin": origin },
   }), { times: 1 });
   await retry();
   await show("Kesalahan HTTP 500");

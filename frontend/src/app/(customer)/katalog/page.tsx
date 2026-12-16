@@ -48,7 +48,10 @@ export default function Catalog() {
 
   return (
     <section className="wrap catalog">
-      <h1>Katalog produk</h1>
+      <div className="catalog-intro">
+        <h1>Katalog produk</h1>
+        <p>Pilih varian dan ukuran susu kambing untuk keluarga Anda.</p>
+      </div>
       {preview && <div className="notice"><strong>Belum ada produk.</strong>{" "}
         Berikut contoh kemasan untuk ilustrasi. Produk contoh tidak dijual.</div>}
       {!!items.length && <div className="filters">
@@ -67,7 +70,7 @@ export default function Catalog() {
         {(category || variant || size) && <button onClick={() => {setCategory(""); setVariant(""); setSize("");}}>Hapus filter</button>}
         <span role="status">{visible.length} {preview ? "contoh" : "produk"}{page?.next_cursor && " dari halaman yang dimuat"}</span>
       </div>}
-      <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid items-start gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {visible.map(item => <ProductCard key={item.code} product={item} preview={preview} />)}
       </div>
       <div aria-live="polite" className="mt-6">
@@ -77,7 +80,7 @@ export default function Catalog() {
       </div>
       {!loading && (failed || page?.next_cursor) && (
         <button onClick={() => load(page?.next_cursor ?? undefined)}
-          className="mt-4 min-h-11 cursor-pointer rounded-lg bg-teal-900 px-5 text-white hover:bg-teal-800">
+          className="pill mt-4">
           {failed ? "Coba lagi" : "Muat lebih banyak"}
         </button>
       )}

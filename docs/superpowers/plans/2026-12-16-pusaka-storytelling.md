@@ -117,4 +117,3 @@ assert.equal(await page.locator("main article").count(),2);
 - [ ] Stop only this worktree's dev process. Run npm run lint && npm run typecheck && npm run build. Start npm run start on the selected port and run npm test. Record any unavailable service separately from fixture results.
 - [ ] Compare production screenshots and full scroll to DFA at all specified widths. Check focus, contrast, tap sizes, horizontal overflow, loading stability, anchors, mobile cropping and reduced motion. Verify git diff --check and review changes against 677600c for scope.
 - [ ] Commit task paths with git commit -m "Align catalog and product details with the customer site". Confirm clean branch and record deferred chatbot integration.
-

@@ -10,6 +10,14 @@ test("story chapters and motion", async (t) => {
   page.setDefaultTimeout(5000);
   await page.goto(origin);
   assert.equal(await page.locator("h1").innerText(), "Susu Kambing dari Pusaka");
+  for (const selector of [".story .morning img", ".story .spread:not(#faq) > div", ".story li"]) {
+    const targets = page.locator(selector);
+    assert.ok(await targets.count());
+    assert.ok(await targets.evaluateAll(nodes => nodes.every(el => {
+      const style = getComputedStyle(el);
+      return style.animationName === "none" && style.opacity === "1" && style.transform === "none";
+    })));
+  }
   for (const id of ["tentang","perjalanan","kehidupan","komitmen","faq"]) {
     assert.equal(await page.locator("#"+id).evaluate(el => getComputedStyle(el).opacity), "1");
   }
