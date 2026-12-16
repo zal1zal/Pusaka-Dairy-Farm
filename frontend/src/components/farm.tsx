@@ -25,6 +25,7 @@ const groups = [
 ];
 
 function Menu({ mobile = false }: { mobile?: boolean }) {
+  const path = usePathname();
   const [active, setActive] = useState("");
   const nav = useRef<HTMLElement>(null);
   const hover = useRef<number | undefined>(undefined);
@@ -34,26 +35,37 @@ function Menu({ mobile = false }: { mobile?: boolean }) {
     function dismiss(event: Event) {
       if (!nav.current?.contains(event.target as Node)) setActive("");
     }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      clearTimeout(hover.current);
+      const trigger = nav.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]');
+      if (trigger?.parentElement?.contains(document.activeElement)) trigger.focus();
+      setActive("");
+    }
+    document.addEventListener("keydown", escape);
     document.addEventListener("pointerdown", dismiss);
     document.addEventListener("focusin", dismiss);
     return () => {
+      document.removeEventListener("keydown", escape);
       document.removeEventListener("pointerdown", dismiss);
       document.removeEventListener("focusin", dismiss);
     };
   }, [active, mobile]);
 
-  return <nav ref={nav} aria-label="Utama" onKeyDown={event => {
-    if (!mobile && active && event.key === "Escape") {
-      nav.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
-      setActive("");
-    }
-  }}>
+  return <nav ref={nav} aria-label="Utama">
     {groups.map(({label, links, href, photo, intro}) => href ?
-      <Link key={label} href={href} onClick={() => setActive("")}>{label}</Link> :
-      <div key={label}>
+      <Link key={label} href={href} aria-current={path === href ? "page" : undefined} onClick={() => setActive("")}>{label}</Link> :
+      <div key={label} onPointerLeave={event => {
+        if (!mobile && event.pointerType === "mouse" && active === label &&
+            !event.currentTarget.contains(document.activeElement)) setActive("");
+      }}>
         <button aria-expanded={active === label}
           onPointerEnter={event => {
-            if (!mobile && event.pointerType === "mouse") hover.current = window.setTimeout(() => setActive(label), 180);
+            if (!mobile && event.pointerType === "mouse") {
+              hover.current = window.setTimeout(() => {
+                if (!nav.current?.querySelector(".farm-links:focus-within")) setActive(label);
+              }, 180);
+            }
           }}
           onPointerLeave={() => clearTimeout(hover.current)}
           onClick={() => { clearTimeout(hover.current); setActive(active === label ? "" : label); }}>

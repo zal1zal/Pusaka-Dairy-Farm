@@ -72,3 +72,29 @@ test("desktop menus", async t => {
     assert.equal(await button.getAttribute("aria-expanded"), "false");
   }
 });
+
+test("hover menus dismiss on Escape outside the navigation and on pointer exit", async t => {
+  const page = await openHome(t, 1440, 900);
+  const logo = page.getByRole("banner").getByRole("link", {name:"Pusaka Farm"});
+  const trigger = page.getByRole("button", {name:"Tentang Kami"});
+  const link = page.getByRole("navigation").getByText("Cerita Pusaka");
+  await logo.focus();
+  await trigger.hover();
+  await link.waitFor();
+  await page.keyboard.press("Escape");
+  await link.waitFor({state:"hidden"});
+  assert.ok(await logo.evaluate(el => document.activeElement === el));
+
+  await page.mouse.move(10, 750);
+  await trigger.hover();
+  await link.hover();
+  await page.mouse.move(10, 750);
+  await link.waitFor({state:"hidden"});
+
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await link.hover();
+  await page.mouse.move(10, 750);
+  assert.ok(await link.evaluate(el => document.activeElement === el));
+});
