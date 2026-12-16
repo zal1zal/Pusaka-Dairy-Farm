@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+body {
+  background: #f4f8f6;
+  color: #173f38;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid #117565;
+  outline-offset: 4px;
+}
