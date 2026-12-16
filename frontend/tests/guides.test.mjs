@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+const origin = process.env.TEST_ORIGIN ?? "http://localhost:3000";
+
+for (const [width,height] of [[360,540],[768,1024],[1440,900]]) {
+  test("journey deep links and return at " + width, async t => {
+    const browser = await chromium.launch({ channel: "chrome" });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width,height } });
+    page.setDefaultTimeout(5000);
+    await page.goto(origin + "/#perjalanan");
+    for (const id of ["pemerahan","pasteurisasi","penyajian"]) {
+      await page.locator('#perjalanan a[href="/edukasi#'+id+'"]').first().click();
+      await page.waitForURL("**/edukasi#"+id);
+      await page.waitForFunction(id => {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        return rect && rect.top >= document.querySelector("header").getBoundingClientRect().bottom && rect.bottom <= innerHeight;
+      }, id);
+      assert.ok(await page.locator("#"+id).evaluate(el => el.getBoundingClientRect().top >= document.querySelector("header").getBoundingClientRect().bottom));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.goBack();
+      await page.waitForURL("**/#perjalanan");
+      await page.locator("#perjalanan").waitFor();
+    }
+  });
+
+  test("purchase guide at " + width, async t => {
+    const browser = await chromium.launch({ channel: "chrome" });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width,height } });
+    await page.goto(origin + "/panduan");
+    assert.equal(await page.locator("main ol li").count(),3);
+    assert.equal(await page.locator('main a[href="/katalog"]').count(),1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  });
+}

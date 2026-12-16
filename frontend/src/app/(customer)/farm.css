@@ -135,11 +135,6 @@ body:has(.farm .top dialog[open]) { overflow: hidden; }
 .product-view { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; margin-top: 30px; }
 .product-view button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 .split h1 { margin-bottom: 24px; }
-.purchase ol { list-style: decimal; padding-left: 24px; }
-.purchase li::marker { font-size: 20px; font-weight: 600; color: var(--teal); }
-.purchase h2 { font-size: 22px; margin: 28px 0 8px; letter-spacing: -.02em; }
-.purchase p { font-size: 16px; }
-.purchase img { align-self: start; aspect-ratio: 4/5; }
 .guide { width: min(87%, 760px); margin: auto; }
 .guide h1, .catalog h1 { margin-bottom: 32px; }
 .guide h2 { font-size: 32px; margin: 38px 0 14px; }
@@ -188,7 +183,6 @@ body:has(.farm .top dialog[open]) { overflow: hidden; }
   .product-view { grid-template-columns: 1fr; gap: 24px; }
   .filters label { flex: 1 1 155px; max-width: 100%; }
   .filters span { margin-left: 0; }
-  .purchase img { aspect-ratio: 2/1; }
 }
 /* Tie movement to scroll position; content stays visible without scroll timelines. */
 @keyframes farm-rise {
@@ -217,4 +211,41 @@ body:has(.farm .top dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .farm .pill, .product-photo img { transition: none; }
   .product a:is(:hover, :focus-visible) img { transform: none; }
+}
+
+.farm main h2[id] { scroll-margin-top: 32px; }
+.essay, .purchase { --gutter: clamp(40px, 5vw, 88px); }
+.essay > .wrap, .purchase, .essay section { padding-block: var(--gutter); }
+.essay > .wrap { text-align: center; }
+.essay > .wrap p { max-width: 56ch; margin: 20px auto 0; }
+.essay section:nth-of-type(odd) { background: var(--mint); }
+.essay section .wrap, .purchase {
+  display: grid; grid-template-columns: 47% 47%; gap: 6%; align-items: center;
+}
+.essay img, .purchase img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.essay section:nth-of-type(even) img { order: 1; }
+.farm :is(.essay,.purchase) h1, :is(.essay,.purchase) h2 {
+  font: 700 clamp(38px, 4.6vw, 76px)/1.08 Lora, serif;
+  text-wrap: balance; letter-spacing: -.045em;
+}
+.essay h2 { font-size: clamp(31px, 3.4vw, 56px); margin-bottom: 20px; }
+.essay p { font-size: clamp(16px, 1.25vw, 20px); }
+.guide-actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px;
+  padding: var(--gutter) 5% calc(var(--gutter) + 30px);
+}
+.purchase img { aspect-ratio: 4/5; object-position: 88% center; }
+.purchase ol { margin-block: 32px; }
+.purchase li { border-top: 1px solid #073f3b40; padding: 20px 0 12px 52px; position: relative; }
+.purchase h2, .purchase li::before { font: 700 25px/1.2 Lora, serif; margin-bottom: 8px; }
+.purchase li::before {
+  content: counter(list-item, decimal-leading-zero);
+  position: absolute; left: 0; color: var(--teal);
+}
+@media (max-width: 800px) {
+  .essay section .wrap, .purchase { grid-template-columns: 100%; gap: 28px; }
+  .essay section:nth-of-type(even) img { order: 0; }
+  .purchase img { aspect-ratio: 2/1; }
+  .purchase li { padding-left: 42px; }
+  .purchase h2, .purchase li::before { font-size: 22px; }
 }
