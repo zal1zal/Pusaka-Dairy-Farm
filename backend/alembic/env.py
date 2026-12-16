@@ -4,6 +4,7 @@ from sqlalchemy import create_engine, pool
 from app.core.config import Settings
 from app.core.database import postgres_url
 from app.models.base import Base
+from app.models import product  # noqa: F401 — register catalog metadata
 
 url = postgres_url(Settings())
 target_metadata = Base.metadata

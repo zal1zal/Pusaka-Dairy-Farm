@@ -32,7 +32,8 @@ export async function requestJson<T>(
     if (!response.ok && !expectedErrors.includes(response.status)) {
       throw new ApiError("http", response.status);
     }
-    return decode(await response.json(), response.status);
+    const data: unknown = response.status === 204 ? undefined : await response.json();
+    return decode(data, response.status);
   } catch (error) {
     if (error instanceof ApiError) throw error;
     if (signal?.aborted) throw new ApiError("cancelled");
