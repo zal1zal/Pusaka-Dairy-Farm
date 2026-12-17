@@ -86,6 +86,16 @@ def offer(slug, **overrides):
     return Product(**(values | overrides))
 
 
+def test_chat_retrieves_only_public_products(client, database, monkeypatch):
+    monkeypatch.delenv("CHAT_GEMINI_API_KEY", raising=False)
+    with database.begin() as db:
+        db.add_all([offer("susu-demo", price_idr=25000), offer("private", published_at=None)])
+    result = client.post("/api/v1/chat", json={"message": "Berapa harga produk susu kambing?"})
+    assert result.status_code == 200
+    reply = result.json()["data"]["reply"]
+    assert "susu-demo" in reply and "25.000" in reply and "private" not in reply
+
+
 def test_empty_and_unpublished(client, database):
     assert client.get(PATH).json()["data"] == {"items": [], "next_cursor": None}
     now = datetime.now(timezone.utc)

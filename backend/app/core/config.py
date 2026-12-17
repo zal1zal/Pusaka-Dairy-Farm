@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     app_env: Literal["development", "test", "production"] = "development"
     debug: bool = False
     database_url: SecretStr | None = None
+    chat_gemini_api_key: SecretStr | None = None
     cors_origins: list[str] = ["http://localhost:3000"]
 
     @field_validator("database_url")

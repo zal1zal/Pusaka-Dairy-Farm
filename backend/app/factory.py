@@ -22,10 +22,11 @@ def create_app(settings: Settings) -> FastAPI:
                 engine.dispose()
 
     application = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+    application.state.chat_gemini_api_key = settings.chat_gemini_api_key
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_methods=["GET"],
+        allow_methods=["GET", "POST"],
         allow_headers=["Content-Type"],
     )
     register_handlers(application)
