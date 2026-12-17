@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import "./farm.css";
 import { Navigation } from "@/components/farm";
+import ChatWidget from "@/components/chatbot/ChatWidget";
 
 export default function CustomerLayout({ children }: { children: ReactNode }) {
   const whatsapp = process.env.PUSAKA_PUBLIC_WHATSAPP;
@@ -25,5 +26,6 @@ export default function CustomerLayout({ children }: { children: ReactNode }) {
       </div>
       <small>© Pusaka Dairy Farm<br />Gambar peternakan buatan AI dan contoh kemasan hanya untuk ilustrasi.</small>
     </div></footer>
+    <ChatWidget />
   </div>;
 }
