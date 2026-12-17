@@ -129,6 +129,27 @@ direct `DATABASE_URL_UNPOOLED` value as `DATABASE_URL` to that process only.
 check the project, branch, role, URI encoding, TLS options, connectivity and Neon wake-up time.
 Liveness should still return 200. No tables or migrations are needed for this check.
 
+## Tanya Pusaka
+
+This integrates the web chat subset of `feat/faiz-rag-chatbot` at `336d050`.
+Install the updated backend requirements and restart FastAPI. Open the chat
+button on any customer page or try `POST /api/v1/chat` with
+`{"message":"Bagaimana cara menyimpan susu kambing?"}` in Swagger.
+
+By default, questions use Indonesian keyword routing, local NumPy embeddings,
+and extractive replies from `backend/app/services/ai/website_knowledge.py`.
+Prices use up to 100 recent published offers via the catalog service, not
+the example packaging. Missing prices point to the marketplace. The current
+website material is curated in code, not automatically synced from HTML.
+No external model, trained intent dataset, FAISS file, or chat table is required.
+
+For optional Gemini generation, configure **only** `CHAT_GEMINI_API_KEY` in
+`backend/.env` and restart the API. This sends the current eligible question,
+retrieved excerpts and prior topic labels to Gemini. Leave it unset for local
+testing. The browser keeps messages in memory, sends at most four recent
+non-blocked turns, and provides “Hapus chat”. The API does not persist turns.
+Generation failures revert to local answers. Tests use a simulated provider.
+
 ## Read-only product catalog
 
 `GET /api/v1/catalog/products` accepts an optional exact `category`, `limit` (1–100)

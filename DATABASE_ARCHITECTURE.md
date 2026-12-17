@@ -5,7 +5,9 @@
 **Implementation update:** migration `19e2b9e6585c` implements the three §3.1
 tables on Neon `development`. FastAPI now serves both public catalog GET routes
 in §5, and Next.js `/katalog` consumes them. The remaining 14 tables, tracking,
-administration, publication workflow and AI integrations remain proposals.
+administration, publication workflow and other AI integrations remain proposals.
+`POST /api/v1/chat` now supports stateless website consultation. Signed sessions,
+durable history and idempotency keys are future work. See README for sources.
 The list and detail routes only serve published records. Active links require
 prior ownership verification by a maintainer. See [README](README.md) for setup.
 
@@ -313,7 +315,7 @@ with FastAPI after integration; do not advertise unmounted features as live.
   Never send SQL, keys, raw provider exceptions or unredacted input.
 - Proposed admin operations require authenticated active staff. Use short-lived
   signed HttpOnly Secure cookies, explicit approved browser origins, CSRF checks
-  and credentialed fetch for staff writes. Current CORS permits GET only; extend
+  and credentialed fetch for staff writes. Current CORS permits GET and POST; extend
   narrowly when implementing writes. Anonymous endpoints need limits and abuse
   controls. No public admin signup. Authentication design requires review.
 
