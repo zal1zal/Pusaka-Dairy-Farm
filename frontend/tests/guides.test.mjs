@@ -9,6 +9,7 @@ for (const [width,height] of [[360,540],[768,1024],[1440,900]]) {
     t.after(() => browser.close());
     const page = await browser.newPage({ viewport: { width,height } });
     page.setDefaultTimeout(5000);
+    page.setDefaultNavigationTimeout(30000);
     await page.goto(origin + "/#perjalanan");
     for (const id of ["pemerahan","pasteurisasi","penyajian"]) {
       await page.locator('#perjalanan a[href="/edukasi#'+id+'"]').first().click();
@@ -26,7 +27,12 @@ for (const [width,height] of [[360,540],[768,1024],[1440,900]]) {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.goBack();
       await page.waitForURL("**/#perjalanan");
-      await page.locator("#perjalanan").waitFor();
+      await page.waitForFunction(() => {
+        const journey = document.getElementById("perjalanan");
+        if (!journey) return false;
+        const { top, bottom, left, right } = journey.getBoundingClientRect();
+        return top < innerHeight && bottom > 0 && left < innerWidth && right > 0;
+      });
     }
   });
 

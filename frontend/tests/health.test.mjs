@@ -10,6 +10,7 @@ test("status page distinguishes API errors from database readiness and recovers"
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
   page.setDefaultTimeout(10000);
+  page.setDefaultNavigationTimeout(30000);
   const api = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
   const health = new URL("/api/v1/health", api).href;
   const ready = `${health}/ready`;

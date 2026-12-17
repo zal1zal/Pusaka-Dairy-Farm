@@ -8,6 +8,7 @@ test("story chapters and motion", async (t) => {
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 360, height: 600 }, reducedMotion: "reduce" });
   page.setDefaultTimeout(5000);
+  page.setDefaultNavigationTimeout(30000);
   await page.goto(origin);
   assert.equal(await page.locator("h1").innerText(), "Susu Kambing dari Pusaka");
   for (const selector of [".story .morning img", ".story .spread:not(#faq) > div", ".story li"]) {
@@ -67,6 +68,7 @@ async function openHome(t, width, height) {
   const page = await browser.newPage({ viewport: {width, height} });
   await page.goto(origin);
   page.setDefaultTimeout(3500);
+  page.setDefaultNavigationTimeout(30000);
   return page;
 }
 

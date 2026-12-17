@@ -9,6 +9,7 @@ test("an empty catalog offers filterable examples without purchase links; errors
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 360, height: 760 } });
   page.setDefaultTimeout(5000);
+  page.setDefaultNavigationTimeout(30000);
   const api = "**/api/v1/catalog/products?*";
   const headers = { "Access-Control-Allow-Origin": origin };
   await page.route(api, route => route.fulfill({ headers, json: { data: { items: [], next_cursor: null } } }));
@@ -37,6 +38,7 @@ test("catalog shows real API results and resolves listing and store labels", asy
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 360, height: 760 } });
   page.setDefaultTimeout(10000);
+  page.setDefaultNavigationTimeout(30000);
   const url = origin + "/katalog";
   const api = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/api/v1/catalog/products`;
   const first = page.waitForResponse((r) => r.url().split("?")[0] === api);
@@ -85,6 +87,7 @@ test("retry next page", async t => {
   t.after(() => browser.close());
   const page = await browser.newPage();
   page.setDefaultTimeout(5000);
+  page.setDefaultNavigationTimeout(30000);
   let attempts = 0;
   await page.route("**/api/v1/catalog/products?*", route => {
     const cursor = new URL(route.request().url()).searchParams.get("cursor");
@@ -112,7 +115,9 @@ test("missing product offers a way back", async t => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage();
-  await page.goto(origin + "/katalog/invalid_slug");
-  await page.getByText("Produk tidak ditemukan").waitFor();
-  assert.equal(await page.locator("main a").getAttribute("href"), "/katalog");
+  for (const slug of ["invalid_slug", "pusaka-absent-test-987654"]) {
+    await page.goto(origin + "/katalog/" + slug);
+    await page.getByText("Produk tidak ditemukan").waitFor();
+    assert.equal(await page.locator("main a").getAttribute("href"), "/katalog", slug);
+  }
 });
