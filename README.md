@@ -2,13 +2,17 @@
 
 Development foundation for an Indonesian frozen pasteurized goat milk business.
 The planned customer journey is education → consultation → marketplace referral.
-The root page currently checks connectivity only. There is no checkout or payment service.
+The [homepage](http://localhost:3000) introduces the farm and links to the
+[live catalog](http://localhost:3000/katalog), education, purchasing guide and FAQ.
+Connection checks are at [local status](http://localhost:3000/status).
+See [photo credits and replacement notes](docs/site-assets.md).
+Purchases happen on the marketplace. There is no checkout or payment service.
 
 | Directory | Responsibility |
 | --- | --- |
 | `frontend/src/app`, `components`, `services` | Next.js 16 App Router, React 19, strict TypeScript, Tailwind 4, browser REST client |
 | `backend/app/api/v1`, `core`, `models` | FastAPI modular monolith, Pydantic Settings, SQLAlchemy 2 and psycopg 3 |
-| `backend/alembic`, `backend/tests` | Migration infrastructure (no revisions), offline pytest suite |
+| `backend/alembic`, `backend/tests` | Catalog migration and offline pytest suite with optional isolated PostgreSQL checks |
 | `contracts`, `notebooks`, `data`, `docs` | Planned contracts, research and supporting material; not loaded by the web app |
 
 ## Local setup
@@ -125,6 +129,62 @@ direct `DATABASE_URL_UNPOOLED` value as `DATABASE_URL` to that process only.
 check the project, branch, role, URI encoding, TLS options, connectivity and Neon wake-up time.
 Liveness should still return 200. No tables or migrations are needed for this check.
 
+## Tanya Pusaka
+
+This integrates the web chat subset of `feat/faiz-rag-chatbot` at `336d050`.
+Install the updated backend requirements and restart FastAPI. Open the chat
+button on any customer page or try `POST /api/v1/chat` with
+`{"message":"Bagaimana cara menyimpan susu kambing?"}` in Swagger.
+
+By default, questions use Indonesian keyword routing, local NumPy embeddings,
+and extractive replies from `backend/app/services/ai/website_knowledge.py`.
+Prices use up to 100 recent published offers via the catalog service, not
+the example packaging. Missing prices point to the marketplace. The current
+website material is curated in code, not automatically synced from HTML.
+No external model, trained intent dataset, FAISS file, or chat table is required.
+
+For optional Gemini generation, configure **only** `CHAT_GEMINI_API_KEY` in
+`backend/.env` and restart the API. This sends the current eligible question,
+retrieved excerpts and prior topic labels to Gemini. Leave it unset for local
+testing. The browser keeps messages in memory, sends at most four recent
+non-blocked turns, and provides “Hapus chat”. The API does not persist turns.
+Generation failures revert to local answers. Tests use a simulated provider.
+
+## Read-only product catalog
+
+`GET /api/v1/catalog/products` accepts an optional exact `category`, `limit` (1–100)
+and `cursor`. Pass the returned `data.next_cursor` unchanged with the same filters.
+`GET /api/v1/catalog/products/{slug}` includes full product details and ordered
+images. See [the architecture](DATABASE_ARCHITECTURE.md) for examples and constraints.
+The Next.js server and browser both need access to `NEXT_PUBLIC_API_URL` for
+product detail and listing requests respectively. Filters apply to loaded items.
+When a successful list response has no published products, `/katalog` shows
+clearly marked, non-purchasable packaging examples from `frontend/src/components/catalog/examples.ts`.
+These do not seed PostgreSQL. Remove the preview before public launch.
+
+Optional public footer settings in `frontend/.env.local`: `PUSAKA_PUBLIC_WHATSAPP`
+(international number, digits only) and `PUSAKA_PUBLIC_INSTAGRAM` (handle without `@`).
+Only use verified, public business contact details. Rebuild after changes.
+Search indexing remains disabled pending launch approval.
+
+Missing, archived and future products return 404. Missing database or migration
+returns 503; a configured catalog with no published rows returns an empty list.
+
+Each platform uses its active product listing, then its active official storefront,
+otherwise no button. An authorized maintainer must verify seller ownership before
+activating a link. Supply canonical HTTPS URLs without shorteners, query strings
+or fragments. Images must be served from `frontend/public/assets/` with paths like
+`/assets/products/example.webp`. A missing price never displays as zero.
+There are no public write endpoints, production seed data or click tracking here.
+
+Revision `19e2b9e6585c` creates `products`, `marketplace_links` and `product_images`.
+The shared Neon `development` branch already has this revision. For a **new,
+isolated development database only**, verify its branch and direct connection,
+then from `backend/` supply its direct URI as process-local `DATABASE_URL` and
+run `python -m alembic upgrade head`, followed by `python -m alembic check`.
+Alembic does not use the CLI checkout automatically. Downgrading to base **drops
+catalog data** and is reserved for disposable test databases.
+
 ## Verification and troubleshooting
 
 From `backend` with the virtual environment active (in PowerShell substitute `.\.venv\Scripts\python.exe` for `python`):
@@ -135,7 +195,12 @@ python -m pytest -q
 python -m alembic heads
 ```
 
-No Alembic heads is expected. Do not apply schema changes as a setup step.
+Expect `19e2b9e6585c (head)`. The catalog suite defaults to an in-memory database.
+For integration testing on an empty migrated, disposable Neon child, set
+`CATALOG_TEST_DATABASE_URL` (direct URI), `CATALOG_TEST_ENDPOINT` (endpoint ID)
+and `CATALOG_TEST_BRANCH_ID` (branch ID) in the test process only. Run
+`python -m pytest -q tests/test_catalog_tracking.py`. It checks the endpoint
+and branch identity before using transaction-scoped fixtures.
 The backend suite runs offline and checks the six tracked placeholders under
 `data/knowledge_base/` and `data/synthetic/`. Git ignores do not protect tracked
 files. Leave those empty pending review; keep private inputs in ignored `data/raw/`.
@@ -149,8 +214,9 @@ npm run typecheck
 npm run build
 ```
 
-The browser test uses the default API origin unless `NEXT_PUBLIC_API_URL` is exported
-in the test shell too. It intercepts only selected requests to test failure recovery.
+The browser tests require the migrated catalog and use the default API origin unless
+`NEXT_PUBLIC_API_URL` is exported in the test shell too. They test live responses
+and intercept selected requests for synthetic product and failure scenarios.
 If the browser cannot connect, check both ports, the exact browser origin, and the
 API URL without `/api/v1`. If npm reports peer conflicts, confirm Node 24 and use
 `npm ci` with the checked-in lockfile. Planned routes intentionally show a 404.
