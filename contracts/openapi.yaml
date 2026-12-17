@@ -1,0 +1,1000 @@
+# Generated from the Pydantic schemas in backend/app/schemas.
+# Regenerate instead of editing component schemas by hand.
+openapi: 3.1.0
+info:
+  title: Pusaka Dairy Farm AI API
+  version: 0.1.0
+  description: Draft contract for the AI endpoints owned by the Gen AI team. Schemas mirror the Pydantic
+    models in backend/app/schemas. Endpoint wiring lands in later phases; this contract is the shared
+    reference for frontend and backend work.
+servers:
+- url: http://localhost:8000
+  description: Local development
+paths:
+  /api/v1/chat:
+    post:
+      summary: Consult the AI chatbot
+      operationId: chat
+      tags:
+      - AI Chatbot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Chat reply or guardrail refusal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: LLM quota exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: AI service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/intent/predict:
+    post:
+      summary: Classify consultation intent
+      operationId: predictIntent
+      tags:
+      - AI Chatbot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IntentPredictRequest'
+      responses:
+        '200':
+          description: Intent prediction
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IntentPredictResponse'
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Intent model unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/sentiment/predict:
+    post:
+      summary: Classify one customer review
+      operationId: predictSentiment
+      tags:
+      - Sentiment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SentimentPredictRequest'
+      responses:
+        '200':
+          description: Sentiment prediction
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SentimentPredictResponse'
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Sentiment model unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/sentiment/batch:
+    post:
+      summary: Classify a batch of customer reviews
+      operationId: predictSentimentBatch
+      tags:
+      - Sentiment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SentimentBatchRequest'
+      responses:
+        '200':
+          description: Sentiment predictions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SentimentBatchResponse'
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Sentiment model unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/sentiment/showcase:
+    get:
+      summary: List showcase testimonials
+      operationId: listSentimentShowcase
+      tags:
+      - Sentiment
+      responses:
+        '200':
+          description: Showcase testimonials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SentimentShowcaseResponse'
+  /api/v1/sentiment/priority-alerts:
+    get:
+      summary: List negative reviews needing follow-up
+      operationId: listPriorityAlerts
+      tags:
+      - Sentiment
+      responses:
+        '200':
+          description: Priority alerts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriorityAlertsResponse'
+  /api/v1/reports/question-trends:
+    post:
+      summary: Summarize customer question trends
+      operationId: questionTrends
+      tags:
+      - Reports
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuestionTrendsRequest'
+      responses:
+        '200':
+          description: Question trend summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuestionTrendsResponse'
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: LLM quota exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Report service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/reports/weekly-performance:
+    post:
+      summary: Generate the weekly performance report
+      operationId: weeklyPerformanceReport
+      tags:
+      - Reports
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WeeklyReportRequest'
+      responses:
+        '200':
+          description: Weekly performance report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyReportResponse'
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: LLM quota exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Report service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ChatQuestionLog:
+      additionalProperties: false
+      properties:
+        timestamp:
+          format: date-time
+          title: Timestamp
+          type: string
+        message:
+          maxLength: 500
+          minLength: 1
+          title: Message
+          type: string
+        predicted_intent:
+          anyOf:
+          - $ref: '#/components/schemas/IntentLabel'
+          - type: 'null'
+          default: null
+        guardrail_blocked:
+          default: false
+          title: Guardrail Blocked
+          type: boolean
+      required:
+      - timestamp
+      - message
+      title: ChatQuestionLog
+      type: object
+    ChatReply:
+      additionalProperties: false
+      properties:
+        reply:
+          minLength: 1
+          title: Reply
+          type: string
+        intent:
+          anyOf:
+          - $ref: '#/components/schemas/IntentLabel'
+          - type: 'null'
+          default: null
+        confidence:
+          anyOf:
+          - maximum: 1.0
+            minimum: 0.0
+            type: number
+          - type: 'null'
+          default: null
+          title: Confidence
+        guardrail_action:
+          $ref: '#/components/schemas/GuardrailAction'
+          default: allowed
+        citations:
+          items:
+            $ref: '#/components/schemas/Citation'
+          title: Citations
+          type: array
+        suggested_cta:
+          anyOf:
+          - maxLength: 255
+            type: string
+          - type: 'null'
+          default: null
+          title: Suggested Cta
+      required:
+      - reply
+      title: ChatReply
+      type: object
+    ChatRequest:
+      additionalProperties: false
+      properties:
+        message:
+          maxLength: 500
+          minLength: 1
+          title: Message
+          type: string
+        session_id:
+          anyOf:
+          - maxLength: 128
+            minLength: 1
+            type: string
+          - type: 'null'
+          default: null
+          title: Session Id
+        conversation_history:
+          items:
+            $ref: '#/components/schemas/ChatTurn'
+          maxItems: 20
+          title: Conversation History
+          type: array
+      required:
+      - message
+      type: object
+    ChatResponse:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/ChatReply'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      type: object
+    ChatRole:
+      enum:
+      - user
+      - assistant
+      title: ChatRole
+      type: string
+    ChatTurn:
+      additionalProperties: false
+      properties:
+        role:
+          $ref: '#/components/schemas/ChatRole'
+        content:
+          maxLength: 1000
+          minLength: 1
+          title: Content
+          type: string
+      required:
+      - role
+      - content
+      title: ChatTurn
+      type: object
+    Citation:
+      additionalProperties: false
+      properties:
+        chunk_id:
+          maxLength: 128
+          minLength: 1
+          title: Chunk Id
+          type: string
+        source_title:
+          maxLength: 255
+          minLength: 1
+          title: Source Title
+          type: string
+        relevance_score:
+          maximum: 1.0
+          minimum: 0.0
+          title: Relevance Score
+          type: number
+      required:
+      - chunk_id
+      - source_title
+      - relevance_score
+      title: Citation
+      type: object
+    ErrorCode:
+      enum:
+      - VALIDATION_ERROR
+      - GUARDRAIL_BLOCKED
+      - LLM_TIMEOUT
+      - LLM_QUOTA_EXCEEDED
+      - SERVICE_UNAVAILABLE
+      - NOT_FOUND
+      - UNAUTHORIZED
+      title: ErrorCode
+      type: string
+    ErrorDetail:
+      additionalProperties: false
+      properties:
+        code:
+          $ref: '#/components/schemas/ErrorCode'
+        message:
+          maxLength: 500
+          minLength: 1
+          title: Message
+          type: string
+        field:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Field
+      required:
+      - code
+      - message
+      title: ErrorDetail
+      type: object
+    ErrorResponse:
+      additionalProperties: false
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorDetail'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - error
+      type: object
+    GuardrailAction:
+      enum:
+      - allowed
+      - blocked_medical
+      - blocked_out_of_context
+      - blocked_injection
+      - blocked_invalid_input
+      - fallback
+      title: GuardrailAction
+      type: string
+    IntentDistributionItem:
+      additionalProperties: false
+      properties:
+        intent:
+          $ref: '#/components/schemas/IntentLabel'
+        count:
+          minimum: 0
+          title: Count
+          type: integer
+        percentage:
+          maximum: 100.0
+          minimum: 0.0
+          title: Percentage
+          type: number
+      required:
+      - intent
+      - count
+      - percentage
+      title: IntentDistributionItem
+      type: object
+    IntentLabel:
+      enum:
+      - nutrition_education
+      - product_package_recommendation
+      - dosage_and_serving_guide
+      - purchase_and_order_info
+      - medical_restricted
+      - out_of_context
+      title: IntentLabel
+      type: string
+    IntentPredictRequest:
+      additionalProperties: false
+      properties:
+        text:
+          maxLength: 500
+          minLength: 2
+          title: Text
+          type: string
+      required:
+      - text
+      type: object
+    IntentPredictResponse:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/IntentPrediction'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      type: object
+    IntentPrediction:
+      additionalProperties: false
+      properties:
+        intent:
+          $ref: '#/components/schemas/IntentLabel'
+        confidence:
+          maximum: 1.0
+          minimum: 0.0
+          title: Confidence
+          type: number
+        scores:
+          additionalProperties:
+            type: number
+          propertyNames:
+            $ref: '#/components/schemas/IntentLabel'
+          title: Scores
+          type: object
+      required:
+      - intent
+      - confidence
+      title: IntentPrediction
+      type: object
+    PriorityAlert:
+      additionalProperties: false
+      properties:
+        id:
+          maxLength: 128
+          minLength: 1
+          title: Id
+          type: string
+        text:
+          maxLength: 1000
+          minLength: 1
+          title: Text
+          type: string
+        label:
+          $ref: '#/components/schemas/SentimentLabel'
+        confidence:
+          maximum: 1.0
+          minimum: 0.0
+          title: Confidence
+          type: number
+        benefit_topics:
+          items:
+            type: string
+          maxItems: 10
+          title: Benefit Topics
+          type: array
+        created_at:
+          anyOf:
+          - format: date-time
+            type: string
+          - type: 'null'
+          default: null
+          title: Created At
+        priority_level:
+          $ref: '#/components/schemas/PriorityLevel'
+          default: high
+        alert_reason:
+          maxLength: 255
+          minLength: 1
+          title: Alert Reason
+          type: string
+      required:
+      - id
+      - text
+      - label
+      - confidence
+      - alert_reason
+      title: PriorityAlert
+      type: object
+    PriorityAlertsResponse:
+      additionalProperties: false
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/PriorityAlert'
+          title: Data
+          type: array
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      type: object
+    PriorityLevel:
+      enum:
+      - high
+      - medium
+      - low
+      title: PriorityLevel
+      type: string
+    QuestionTrends:
+      additionalProperties: false
+      properties:
+        period:
+          $ref: '#/components/schemas/ReportPeriod'
+        total_questions:
+          minimum: 0
+          title: Total Questions
+          type: integer
+        guardrail_blocked_count:
+          minimum: 0
+          title: Guardrail Blocked Count
+          type: integer
+        intent_distribution:
+          items:
+            $ref: '#/components/schemas/IntentDistributionItem'
+          title: Intent Distribution
+          type: array
+        key_customer_questions_summary:
+          items:
+            type: string
+          title: Key Customer Questions Summary
+          type: array
+        marketing_and_faq_recommendations:
+          items:
+            type: string
+          title: Marketing And Faq Recommendations
+          type: array
+      required:
+      - period
+      - total_questions
+      - guardrail_blocked_count
+      title: QuestionTrends
+      type: object
+    QuestionTrendsRequest:
+      additionalProperties: false
+      properties:
+        period:
+          $ref: '#/components/schemas/ReportPeriod'
+        questions:
+          items:
+            $ref: '#/components/schemas/ChatQuestionLog'
+          maxItems: 5000
+          title: Questions
+          type: array
+      required:
+      - period
+      type: object
+    QuestionTrendsResponse:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/QuestionTrends'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      type: object
+    ReportPeriod:
+      additionalProperties: false
+      properties:
+        start:
+          format: date
+          title: Start
+          type: string
+        end:
+          format: date
+          title: End
+          type: string
+      required:
+      - start
+      - end
+      title: ReportPeriod
+      type: object
+    ResponseMeta:
+      additionalProperties: false
+      properties:
+        request_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Request Id
+        latency_ms:
+          anyOf:
+          - minimum: 0
+            type: number
+          - type: 'null'
+          default: null
+          title: Latency Ms
+        fallback_used:
+          default: false
+          title: Fallback Used
+          type: boolean
+        model_version:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Model Version
+      title: ResponseMeta
+      type: object
+    SentimentBatchRequest:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/SentimentPredictRequest'
+          maxItems: 100
+          minItems: 1
+          title: Items
+          type: array
+      required:
+      - items
+      type: object
+    SentimentBatchResponse:
+      additionalProperties: false
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/SentimentPrediction'
+          title: Data
+          type: array
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      type: object
+    SentimentLabel:
+      enum:
+      - positive
+      - neutral
+      - negative
+      title: SentimentLabel
+      type: string
+    SentimentPredictRequest:
+      additionalProperties: false
+      properties:
+        text:
+          maxLength: 1000
+          minLength: 2
+          title: Text
+          type: string
+        review_id:
+          anyOf:
+          - maxLength: 128
+            minLength: 1
+            type: string
+          - type: 'null'
+          default: null
+          title: Review Id
+      required:
+      - text
+      type: object
+    SentimentPredictResponse:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/SentimentPrediction'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      type: object
+    SentimentPrediction:
+      additionalProperties: false
+      properties:
+        review_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+          title: Review Id
+        label:
+          $ref: '#/components/schemas/SentimentLabel'
+        confidence:
+          maximum: 1.0
+          minimum: 0.0
+          title: Confidence
+          type: number
+        scores:
+          additionalProperties:
+            type: number
+          propertyNames:
+            $ref: '#/components/schemas/SentimentLabel'
+          title: Scores
+          type: object
+        is_showcase_candidate:
+          default: false
+          title: Is Showcase Candidate
+          type: boolean
+        is_priority_alert:
+          default: false
+          title: Is Priority Alert
+          type: boolean
+        priority_level:
+          anyOf:
+          - $ref: '#/components/schemas/PriorityLevel'
+          - type: 'null'
+          default: null
+        alert_reason:
+          anyOf:
+          - maxLength: 255
+            type: string
+          - type: 'null'
+          default: null
+          title: Alert Reason
+      required:
+      - label
+      - confidence
+      title: SentimentPrediction
+      type: object
+    SentimentShowcaseResponse:
+      additionalProperties: false
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/Testimonial'
+          title: Data
+          type: array
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      type: object
+    Testimonial:
+      additionalProperties: false
+      properties:
+        id:
+          maxLength: 128
+          minLength: 1
+          title: Id
+          type: string
+        text:
+          maxLength: 1000
+          minLength: 1
+          title: Text
+          type: string
+        label:
+          $ref: '#/components/schemas/SentimentLabel'
+        confidence:
+          maximum: 1.0
+          minimum: 0.0
+          title: Confidence
+          type: number
+        benefit_topics:
+          items:
+            type: string
+          maxItems: 10
+          title: Benefit Topics
+          type: array
+        created_at:
+          anyOf:
+          - format: date-time
+            type: string
+          - type: 'null'
+          default: null
+          title: Created At
+      required:
+      - id
+      - text
+      - label
+      - confidence
+      title: Testimonial
+      type: object
+    WeeklyMetrics:
+      additionalProperties: false
+      description: 'Aggregated metrics supplied by the dashboard and sales modules.
+
+
+        Every field is optional: a metric that is not connected yet stays null
+
+        and must be reported as unavailable, never estimated.'
+      properties:
+        total_visitors:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Total Visitors
+        total_chat_sessions:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Total Chat Sessions
+        purchase_intent_sessions:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Purchase Intent Sessions
+        buy_clicks:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Buy Clicks
+        total_orders:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Total Orders
+        total_revenue:
+          anyOf:
+          - minimum: 0
+            type: number
+          - type: 'null'
+          default: null
+          title: Total Revenue
+        new_testimonials:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: New Testimonials
+        positive_testimonials:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Positive Testimonials
+        neutral_testimonials:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Neutral Testimonials
+        negative_testimonials:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Negative Testimonials
+        priority_alerts:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Priority Alerts
+      title: WeeklyMetrics
+      type: object
+    WeeklyReport:
+      additionalProperties: false
+      properties:
+        period:
+          $ref: '#/components/schemas/ReportPeriod'
+        locked_kpis:
+          additionalProperties:
+            anyOf:
+            - type: number
+            - type: integer
+            - type: 'null'
+          title: Locked Kpis
+          type: object
+        executive_summary:
+          minLength: 1
+          title: Executive Summary
+          type: string
+        chatbot_and_conversion_evaluation:
+          minLength: 1
+          title: Chatbot And Conversion Evaluation
+          type: string
+        sentiment_and_alert_review:
+          minLength: 1
+          title: Sentiment And Alert Review
+          type: string
+        next_week_action_items:
+          items:
+            type: string
+          title: Next Week Action Items
+          type: array
+      required:
+      - period
+      - executive_summary
+      - chatbot_and_conversion_evaluation
+      - sentiment_and_alert_review
+      title: WeeklyReport
+      type: object
+    WeeklyReportRequest:
+      additionalProperties: false
+      properties:
+        period:
+          $ref: '#/components/schemas/ReportPeriod'
+        current:
+          $ref: '#/components/schemas/WeeklyMetrics'
+        previous:
+          anyOf:
+          - $ref: '#/components/schemas/WeeklyMetrics'
+          - type: 'null'
+          default: null
+      required:
+      - period
+      - current
+      type: object
+    WeeklyReportResponse:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/WeeklyReport'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      type: object

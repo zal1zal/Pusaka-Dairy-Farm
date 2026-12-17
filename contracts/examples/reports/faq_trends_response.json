@@ -1,0 +1,34 @@
+{
+  "data": {
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-07"
+    },
+    "total_questions": 100,
+    "guardrail_blocked_count": 5,
+    "intent_distribution": [
+      {
+        "intent": "nutrition_education",
+        "count": 60,
+        "percentage": 60.0
+      },
+      {
+        "intent": "product_package_recommendation",
+        "count": 40,
+        "percentage": 40.0
+      }
+    ],
+    "key_customer_questions_summary": [
+      "Customers most often ask about nutrition and available packages."
+    ],
+    "marketing_and_faq_recommendations": [
+      "Add the most common nutrition questions to the FAQ page."
+    ]
+  },
+  "meta": {
+    "request_id": "example-request-005",
+    "latency_ms": 250.0,
+    "fallback_used": false,
+    "model_version": "example-v1"
+  }
+}

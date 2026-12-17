@@ -1,0 +1,17 @@
+{
+  "data": {
+    "intent": "product_package_recommendation",
+    "confidence": 0.91,
+    "scores": {
+      "product_package_recommendation": 0.91,
+      "nutrition_education": 0.05,
+      "out_of_context": 0.04
+    }
+  },
+  "meta": {
+    "request_id": "example-request-002",
+    "latency_ms": 8.2,
+    "fallback_used": false,
+    "model_version": "example-v1"
+  }
+}

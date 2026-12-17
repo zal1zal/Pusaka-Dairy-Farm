@@ -1,0 +1,26 @@
+{
+  "data": {
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-07"
+    },
+    "locked_kpis": {
+      "total_chat_sessions": 100,
+      "purchase_intent_sessions": 40,
+      "priority_alerts": 3,
+      "total_revenue": null
+    },
+    "executive_summary": "Chat sessions reached 100 this week.",
+    "chatbot_and_conversion_evaluation": "Purchase intent appeared in 40 sessions.",
+    "sentiment_and_alert_review": "There were 3 priority alerts to follow up.",
+    "next_week_action_items": [
+      "Follow up the priority alerts."
+    ]
+  },
+  "meta": {
+    "request_id": "example-request-006",
+    "latency_ms": 400.0,
+    "fallback_used": false,
+    "model_version": "example-v1"
+  }
+}
