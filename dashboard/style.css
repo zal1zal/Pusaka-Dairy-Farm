@@ -1,0 +1,74 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: restyle
+ * paper: oklch(97.8% 0.008 95) · accent: oklch(57.5% 0.075 186) · display: Poppins · body: Plus Jakarta Sans
+ * nav: kept (Streamlit sidebar + tabs) · signature: the day ledger, every day searchable · states: empty, error, full
+ * axes: warm paper/geometric sans/brand teal · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, Streamlit's shell fixes the composition; carried variety in the ledger and the weekly table instead */
+/* Hallmark · waive 48 for plot colours: Plotly cannot read CSS custom properties, so app.py mirrors these tokens in one TOKENS dict */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Plus+Jakarta+Sans:wght@400;700&display=swap");
+
+:root {
+  --color-paper: oklch(97.8% 0.008 95);
+  --color-paper-2: oklch(95% 0.01 95);
+  --color-paper-3: oklch(91.5% 0.012 95);
+  --color-ink: oklch(25% 0.015 186);
+  --color-ink-2: oklch(38% 0.014 186);
+  --color-muted: oklch(52% 0.012 186);
+  --color-rule: oklch(88% 0.012 95);
+  --color-accent: oklch(57.5% 0.075 186);
+  --color-accent-ink: oklch(99% 0.004 95);
+  --color-focus: oklch(52% 0.1 186);
+  --color-warn: oklch(58% 0.12 70);
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.266rem; --text-2xl: 1.602rem;
+  --radius-card: 6px; --rule-hair: 1px;
+  --dur-micro: 120ms;
+}
+
+html, body { overflow-x: clip; }
+html, body, .stApp, .stMarkdown, p, li, label, input, button, [data-testid="stWidgetLabel"] { font-family: var(--font-body); }
+.stApp { background: var(--color-paper); color: var(--color-ink); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); }
+:focus-visible { outline: 2px solid var(--color-focus) !important; outline-offset: 2px; }
+
+h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 600 !important; color: var(--color-ink) !important; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: var(--text-2xl) !important; line-height: 1.15 !important; }
+h3 { font-size: var(--text-lg) !important; line-height: 1.25 !important; }
+p, li { text-wrap: pretty; }
+
+/* Sidebar: a quieter neutral, no decoration */
+[data-testid="stSidebar"] { background: var(--color-paper-2); border-right: var(--rule-hair) solid var(--color-rule); }
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { font-size: var(--text-sm); font-weight: 700; color: var(--color-ink-2); }
+
+/* Figures: tabular numerals, the label a step smaller in the body face */
+[data-testid="stMetric"] { padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
+[data-testid="stMetricLabel"] p { font-size: var(--text-sm) !important; color: var(--color-muted) !important; font-weight: 400 !important; }
+[data-testid="stMetricValue"] { font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl) !important; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+[data-testid="stMetricDelta"] { font-variant-numeric: tabular-nums; }
+
+/* Tabs: text, an accent underline on the current one only */
+[data-baseweb="tab-list"] { gap: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+[data-baseweb="tab"] { padding-inline: 0 !important; font-size: var(--text-md); color: var(--color-muted); transition: color var(--dur-micro) ease-out; }
+[data-baseweb="tab"] p { font-size: var(--text-md) !important; }
+[data-baseweb="tab"][aria-selected="true"] { color: var(--color-ink); }
+[data-baseweb="tab-highlight"] { background-color: var(--color-accent) !important; }
+
+/* Containers and expanders: a hairline, never a shadow, never nested cards */
+[data-testid="stVerticalBlockBorderWrapper"] { border-color: var(--color-rule) !important; border-radius: var(--radius-card) !important; background: var(--color-paper); }
+[data-testid="stExpander"] details { border-color: var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+[data-testid="stExpander"] summary p { font-weight: 700; }
+
+/* Captions and findings */
+[data-testid="stCaptionContainer"], .stCaption { color: var(--color-muted) !important; font-size: var(--text-sm); }
+.temuan { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
+.temuan li { padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); max-width: 80ch; }
+.temuan li:last-child { border-bottom: 0; }
+.temuan b { font-variant-numeric: tabular-nums; }
+.catatan { color: var(--color-muted); font-size: var(--text-sm); max-width: 80ch; }
+.catatan.awas { color: var(--color-warn); }
+
+/* Tables: tabular figures */
+[data-testid="stDataFrame"] { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
