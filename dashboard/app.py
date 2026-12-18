@@ -64,8 +64,25 @@ def catatan(teks, awas=False):
 
 @st.cache_data
 def baca_data(file):
-    daily = pd.read_excel(file, sheet_name="daily")
-    sumber = pd.read_excel(file, sheet_name="sumber")
+    xl = pd.ExcelFile(file)
+    sheets = set(xl.sheet_names)
+    daily_sheet = (
+        "daily"
+        if "daily" in sheets
+        else ("shopee_daily" if "shopee_daily" in sheets else None)
+    )
+    sumber_sheet = (
+        "sumber"
+        if "sumber" in sheets
+        else ("asal_penjualan" if "asal_penjualan" in sheets else None)
+    )
+    if not daily_sheet or not sumber_sheet:
+        raise ValueError(
+            f"Sheet tidak ditemukan (tersedia: {xl.sheet_names}; "
+            "harus berisi 'daily'/'shopee_daily' dan 'sumber'/'asal_penjualan')."
+        )
+    daily = pd.read_excel(xl, sheet_name=daily_sheet)
+    sumber = pd.read_excel(xl, sheet_name=sumber_sheet)
     daily["tanggal"] = pd.to_datetime(daily["tanggal"])
     sumber["tanggal"] = pd.to_datetime(sumber["tanggal"])
     return daily, sumber
