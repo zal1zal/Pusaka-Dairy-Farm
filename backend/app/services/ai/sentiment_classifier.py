@@ -18,10 +18,7 @@ import re
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
-
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import FeatureUnion, Pipeline
+from typing import Any
 
 from app.schemas.sentiment import (
     PriorityAlert,
@@ -41,7 +38,7 @@ _ARTIFACT_PATH = Path(__file__).resolve().parents[2] / "models_store" / "sentime
 _SHOWCASE_MIN_CONFIDENCE = 0.55
 
 _lock = threading.Lock()
-_pipeline: Pipeline | None = None
+_pipeline: Any = None
 _recent_showcase: list[Testimonial] = []
 _recent_alerts: list[PriorityAlert] = []
 
@@ -121,8 +118,12 @@ def _load_rows() -> tuple[list[str], list[str]]:
     return texts, labels
 
 
-def build_pipeline() -> Pipeline:
+def build_pipeline() -> Any:
     """Word + character TF-IDF with balanced Logistic Regression for Indonesian reviews."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import FeatureUnion, Pipeline
+
     features = FeatureUnion(
         [
             (
@@ -154,7 +155,7 @@ def build_pipeline() -> Pipeline:
     )
 
 
-def _get_pipeline() -> Pipeline:
+def _get_pipeline() -> Any:
     global _pipeline
     if _pipeline is None:
         with _lock:
@@ -169,6 +170,20 @@ def _get_pipeline() -> Pipeline:
                     pipeline.fit(texts, labels)
                     _pipeline = pipeline
     return _pipeline
+
+
+def _fallback_sentiment_scores(text: str) -> dict[SentimentLabel, float]:
+    """Lightweight pure-Python lexicon fallback when scikit-learn is absent (e.g. Vercel)."""
+    low = text.lower()
+    pos_words = ("enak", "gurih", "segar", "mantap", "mantul", "cocok", "suka", "beku", "cepat", "rapi", "recommended", "repeat order", "bagus", "ramah")
+    neg_words = ("kecewa", "basi", "asam", "kecut", "bocor", "pecah", "tumpah", "cair total", "hangat", "salah kirim", "kurang", "lambat", "parah", "kapok", "buruk")
+    pos_hits = sum(1 for w in pos_words if w in low)
+    neg_hits = sum(1 for w in neg_words if w in low)
+    if neg_hits > pos_hits:
+        return {SentimentLabel.NEGATIVE: 0.80, SentimentLabel.NEUTRAL: 0.12, SentimentLabel.POSITIVE: 0.08}
+    if pos_hits > neg_hits:
+        return {SentimentLabel.POSITIVE: 0.82, SentimentLabel.NEUTRAL: 0.12, SentimentLabel.NEGATIVE: 0.06}
+    return {SentimentLabel.NEUTRAL: 0.66, SentimentLabel.POSITIVE: 0.20, SentimentLabel.NEGATIVE: 0.14}
 
 
 def extract_benefit_topics(text: str) -> list[str]:
@@ -214,12 +229,15 @@ def predict_sentiment(
     record_result: bool = False,
 ) -> SentimentPrediction:
     """Classify one customer review and compute showcase / priority-alert flags."""
-    pipeline = _get_pipeline()
-    probabilities = pipeline.predict_proba([text])[0]
-    scores = {
-        SentimentLabel(label): round(float(probability), 4)
-        for label, probability in zip(pipeline.classes_, probabilities)
-    }
+    try:
+        pipeline = _get_pipeline()
+        probabilities = pipeline.predict_proba([text])[0]
+        scores = {
+            SentimentLabel(label): round(float(probability), 4)
+            for label, probability in zip(pipeline.classes_, probabilities)
+        }
+    except ImportError:
+        scores = _fallback_sentiment_scores(text)
     best = max(scores, key=lambda label: scores[label])
     confidence = scores[best]
 

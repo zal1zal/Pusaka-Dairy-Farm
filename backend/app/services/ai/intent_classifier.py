@@ -14,10 +14,7 @@ import csv
 import os
 import threading
 from pathlib import Path
-
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import FeatureUnion, Pipeline
+from typing import Any
 
 from app.schemas.intent import IntentLabel, IntentPrediction
 
@@ -26,7 +23,7 @@ _DATA_ENV = "INTENT_DATA_PATH"
 _DATA_RELATIVE = Path("data") / "synthetic" / "intent_synthetic.csv"
 
 _lock = threading.Lock()
-_pipeline: Pipeline | None = None
+_pipeline: Any = None
 
 
 def _find_data_file() -> Path | None:
@@ -67,9 +64,13 @@ def _load_rows() -> tuple[list[str], list[str]]:
     return texts, labels
 
 
-def build_pipeline() -> Pipeline:
+def build_pipeline() -> Any:
     """Word features catch keywords, character features catch typos and
     informal spellings that are common in chat messages."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import FeatureUnion, Pipeline
+
     features = FeatureUnion(
         [
             (
@@ -95,7 +96,7 @@ def build_pipeline() -> Pipeline:
     )
 
 
-def _get_pipeline() -> Pipeline:
+def _get_pipeline() -> Any:
     global _pipeline
     if _pipeline is None:
         with _lock:
@@ -107,8 +108,31 @@ def _get_pipeline() -> Pipeline:
     return _pipeline
 
 
+def _fallback_predict_intent(text: str) -> IntentPrediction:
+    """Lightweight pure-Python fallback when scikit-learn is absent (e.g. Vercel)."""
+    low = text.lower()
+    if any(w in low for w in ("sembuh", "obat", "asma", "tbc", "diabetes", "dokter", "resep", "penyakit")):
+        best = IntentLabel.MEDICAL_RESTRICTED
+    elif any(w in low for w in ("beli", "order", "pesan", "shopee", "harga", "ongkir", "checkout", "kirim")):
+        best = IntentLabel.PURCHASE_AND_ORDER_INFO
+    elif any(w in low for w in ("cair", "simpan", "freezer", "chiller", "takaran", "dosis", "berapa kali")):
+        best = IntentLabel.DOSAGE_AND_SERVING_GUIDE
+    elif any(w in low for w in ("paket", "varian", "pemula", "ukuran", "botol", "pcs", "katalog")):
+        best = IntentLabel.PRODUCT_PACKAGE_RECOMMENDATION
+    elif any(w in low for w in ("nutrisi", "gizi", "manfaat", "kalsium", "fosfor", "protein", "prengus", "susu kambing")):
+        best = IntentLabel.NUTRITION_EDUCATION
+    else:
+        best = IntentLabel.OUT_OF_CONTEXT
+
+    scores = {label: (0.78 if label is best else 0.044) for label in IntentLabel}
+    return IntentPrediction(intent=best, confidence=scores[best], scores=scores)
+
+
 def predict_intent(text: str) -> IntentPrediction:
-    pipeline = _get_pipeline()
+    try:
+        pipeline = _get_pipeline()
+    except ImportError:
+        return _fallback_predict_intent(text)
     probabilities = pipeline.predict_proba([text])[0]
     scores = {
         IntentLabel(label): round(float(probability), 4)
