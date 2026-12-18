@@ -173,7 +173,7 @@ def test_rag_service_falls_back_cleanly_without_llm_api_key(
     response = rag.answer(ChatRequest(message="Bagaimana cara pesan di Shopee?"))
     assert response.meta.fallback_used is True
     assert response.data.guardrail_action is GuardrailAction.FALLBACK
-    assert "Pusaka Dairy Farm" in response.data.reply
+    assert "shopee" in response.data.reply.lower() or "katalog" in response.data.reply.lower()
 
 
 def test_whatsapp_service_verification_and_webhook_processing(

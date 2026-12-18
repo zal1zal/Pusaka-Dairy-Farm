@@ -29,27 +29,37 @@ _lock = threading.Lock()
 _pipeline: Pipeline | None = None
 
 
-def _find_data_file() -> Path:
+def _find_data_file() -> Path | None:
     override = os.environ.get(_DATA_ENV)
     if override:
-        return Path(override)
+        path = Path(override)
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"configured {_DATA_ENV} not found: {path}"
+            )
+        return path
     # Walk up from this file so the lookup works whether the process starts
-    # in the repo root, in backend/, or inside the Render container.
+    # in the repo root, in backend/, or inside Vercel/Render.
     for parent in Path(__file__).resolve().parents:
         candidate = parent / _DATA_RELATIVE
         if candidate.is_file():
             return candidate
-    raise FileNotFoundError(
-        "intent training data not found; expected data/synthetic/"
-        "intent_synthetic.csv in the repository"
-    )
+    return None
 
 
 def _load_rows() -> tuple[list[str], list[str]]:
     texts: list[str] = []
     labels: list[str] = []
-    with _find_data_file().open(newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
+    data_path = _find_data_file()
+    if data_path is not None:
+        with data_path.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                texts.append(row["text"])
+                labels.append(row["intent"])
+    else:
+        from scripts.generate_intent_synthetic_data import build_rows
+
+        for row in build_rows():
             texts.append(row["text"])
             labels.append(row["intent"])
     if not texts:

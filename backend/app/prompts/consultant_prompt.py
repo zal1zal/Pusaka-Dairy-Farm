@@ -3,6 +3,20 @@ import json
 from app.prompts.guardrail_prompt import GUARDRAIL_SYSTEM_PROMPT
 from app.schemas.intent import IntentLabel
 
+SHOPEE_STORE_URL = "https://shopee.co.id/pusakadairyfarm"
+PRODUCT_200ML_URL = (
+    "https://shopee.co.id/Susu-Kambing-Murni-100-Pasteurisasi-Susu-Kambing-Organik-"
+    "Tanpa-Gula-NoSugar-200ml-PUSAKA-DAIRY-FARM-i.1120389506.25452651606"
+)
+PRODUCT_5PCS_URL = (
+    "https://shopee.co.id/Paket-Coba-Nikmat-(5pcs)-SUSU-KAMBING-100-Murni-"
+    "Tanpa-Gula-i.1120389506.51752563601"
+)
+PRODUCT_50PCS_URL = (
+    "https://shopee.co.id/Paket-Promo-Dahsyat-(50pcs)-Susu-Kambing-100-Murni-"
+    "i.1120389506.47752693941"
+)
+
 
 def get_suggested_cta(intent: IntentLabel | None) -> str:
     if intent == IntentLabel.PURCHASE_AND_ORDER_INFO:
