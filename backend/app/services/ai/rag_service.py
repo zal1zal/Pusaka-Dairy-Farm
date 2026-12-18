@@ -222,6 +222,8 @@ _SLANG_TYPO_MAP: dict[str, str] = {
     "lmbng": "lambung",
     "krm": "kirim",
     "ongkr": "ongkir",
+    "caar": "cara",
+    "car": "cara",
 }
 
 _FUZZY_DOMAIN_VOCAB = (
@@ -251,25 +253,32 @@ def normalize_indonesian_chat(text: str) -> str:
             normalized_parts.append(token)
             continue
         low = token.lower()
+        squeezed = re.sub(r"(.)\1+", r"\1", low)
         if low in _SLANG_TYPO_MAP:
             normalized_parts.append(_SLANG_TYPO_MAP[low])
             continue
+        if squeezed in _SLANG_TYPO_MAP:
+            normalized_parts.append(_SLANG_TYPO_MAP[squeezed])
+            continue
         # Strip colloquial possessive suffixes "-ny" / "-nya" on known stems
-        if len(low) >= 5 and (low.endswith("nya") or low.endswith("ny")):
-            stem = low[:-3] if low.endswith("nya") else low[:-2]
-            if stem in _SLANG_TYPO_MAP:
-                normalized_parts.append(_SLANG_TYPO_MAP[stem])
-                continue
-            if stem in _FUZZY_DOMAIN_VOCAB:
-                normalized_parts.append(stem)
-                continue
-        # Fuzzy match 1-character typos for domain terms (len >= 5 to avoid false positives)
-        if len(low) >= 5 and low not in _FUZZY_DOMAIN_VOCAB:
-            matches = difflib.get_close_matches(low, _FUZZY_DOMAIN_VOCAB, n=1, cutoff=0.8)
-            if matches:
-                normalized_parts.append(matches[0])
-                continue
-        normalized_parts.append(token)
+        for candidate in (low, squeezed):
+            if len(candidate) >= 5 and (candidate.endswith("nya") or candidate.endswith("ny")):
+                stem = candidate[:-3] if candidate.endswith("nya") else candidate[:-2]
+                if stem in _SLANG_TYPO_MAP:
+                    normalized_parts.append(_SLANG_TYPO_MAP[stem])
+                    break
+                if stem in _FUZZY_DOMAIN_VOCAB:
+                    normalized_parts.append(stem)
+                    break
+        else:
+            # Fuzzy match 1-character typos for domain terms (len >= 5 to avoid false positives)
+            if len(low) >= 5 and low not in _FUZZY_DOMAIN_VOCAB:
+                matches = difflib.get_close_matches(low, _FUZZY_DOMAIN_VOCAB, n=1, cutoff=0.8)
+                if matches:
+                    normalized_parts.append(matches[0])
+                    continue
+            normalized_parts.append(token)
+        continue
     return "".join(normalized_parts)
 
 

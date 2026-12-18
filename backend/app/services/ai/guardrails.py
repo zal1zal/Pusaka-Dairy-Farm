@@ -132,6 +132,7 @@ _CONSULTATION_SIGNALS = [
     "ongkir",
     "shopee",
     "tokopedia",
+    "link",
 ]
 
 _OUTPUT_CLAIM_PATTERNS = [
@@ -320,7 +321,15 @@ def check_output(text: str) -> GuardrailDecision:
     normalized = normalize_text(text)
     lowered = normalized.lower()
 
-    if _CONTACT.search(normalized):
+    # Allow only the verified official Pusaka Dairy Farm Shopee store & product URLs
+    # while still blocking all unverified links, phone numbers, and social handles.
+    unverified_check = re.sub(
+        r"https://shopee\.co\.id/(?:pusakadairyfarm|[^\s]*i\.1120389506\.\d+)[^\s]*",
+        "",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    if _CONTACT.search(unverified_check):
         return _blocked(
             GuardrailAction.FALLBACK,
             "unverified_contact",
