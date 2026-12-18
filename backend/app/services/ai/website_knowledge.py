@@ -29,8 +29,12 @@ def _products(factory: sessionmaker | None) -> list[dict[str, str]]:
         return [
             _doc(
                 "catalog",
-                "Katalog produk",
-                "Belum ada produk resmi yang ditampilkan. Contoh kemasan di katalog tidak dijual.",
+                "Katalog produk Pusaka Dairy Farm",
+                "Produk resmi Pusaka Dairy Farm (100% susu kambing murni pasteurisasi organik tanpa gula, beku): "
+                "1) Satuan 200 ml untuk coba dulu/konsumsi harian, "
+                "2) Paket Coba Nikmat (5 pcs x 200 ml) untuk pemula & stok mingguan, dan "
+                "3) Paket Promo Dahsyat (50 pcs x 200 ml) untuk stok bulanan/keluarga besar/reseller. "
+                "Cek harga & promo terbaru langsung di toko resmi Shopee Pusaka Dairy Farm.",
             )
         ]
     docs = []
@@ -76,9 +80,10 @@ def website_documents(intent: IntentLabel, factory: sessionmaker | None) -> list
         return [
             _doc(
                 "storage",
-                "Cara menyimpan susu kambing",
-                "Simpan susu beku di freezer. Cairkan di bagian pendingin kulkas, bukan di meja dapur. "
-                "Ikuti petunjuk penyajian dan batas konsumsi pada kemasan.",
+                "Cara mencairkan & menyimpan susu kambing beku",
+                "Simpan susu kambing beku di freezer. Untuk mencairkan, pindahkan dari freezer ke kulkas bawah (chiller) "
+                "beberapa jam/semalaman atau rendam botol tertutup di air suhu ruang/hangat suam-suam kuku. "
+                "Jangan direbus hingga mendidih; kocok perlahan sebelum diminum dan habiskan dalam 24-48 jam setelah cair di chiller.",
             ),
             _doc(
                 "serving",
@@ -96,8 +101,11 @@ def website_documents(intent: IntentLabel, factory: sessionmaker | None) -> list
         ),
         _doc(
             "nutrition",
-            "Kandungan dan manfaat nutrisi susu kambing",
-            "Untuk informasi gizi, protein, dan kandungan per sajian, periksa label kemasan. "
-            "Kami belum memiliki rincian nilai gizi tiap produk di katalog.",
+            "Kandungan dan manfaat nutrisi susu kambing (Kemenkes RI, Alodokter, Halodoc)",
+            "Susu kambing pasteurisasi kaya kalsium, fosfor, magnesium, kalium, zat besi, selenium, zinc, serta vitamin A, B, dan D "
+            "yang mendukung kepadatan tulang & gigi, stamina, serta daya tahan tubuh. "
+            "Globula lemaknya lebih kecil dan protein kaseinnya lebih lembut sehingga lebih mudah dicerna & ramah di lambung, "
+            "ditambah oligosakarida sebagai prebiotik alami dan asam lemak rantai sedang (MCT). "
+            "Produk ini adalah pangan bernutrisi sebagai bagian pola makan seimbang, bukan obat.",
         ),
     ]
