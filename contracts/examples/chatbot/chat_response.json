@@ -1,0 +1,22 @@
+{
+  "data": {
+    "reply": "Susu kambing mengandung protein, lemak, dan mineral sebagai bagian dari asupan nutrisi harian umum.",
+    "intent": "nutrition_education",
+    "confidence": 0.92,
+    "guardrail_action": "allowed",
+    "citations": [
+      {
+        "chunk_id": "example-chunk-001",
+        "source_title": "Knowledge base example",
+        "relevance_score": 0.88
+      }
+    ],
+    "suggested_cta": "Lihat katalog produk"
+  },
+  "meta": {
+    "request_id": "example-request-001",
+    "latency_ms": 120.5,
+    "fallback_used": false,
+    "model_version": "example-v1"
+  }
+}
