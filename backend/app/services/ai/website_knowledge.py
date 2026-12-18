@@ -94,18 +94,18 @@ def website_documents(intent: IntentLabel, factory: sessionmaker | None) -> list
         ]
     return [
         _doc(
+            "nutrition",
+            "Manfaat dan kandungan nutrisi susu kambing",
+            "Manfaat susu kambing pasteurisasi Pusaka Dairy Farm: kaya kalsium, fosfor, magnesium, kalium, zat besi, selenium, zinc, "
+            "serta vitamin A, B, dan D untuk mendukung kepadatan tulang & gigi, stamina, dan daya tahan tubuh. "
+            "Globula lemak susu kambing lebih kecil dan protein kaseinnya lebih lembut sehingga lebih mudah dicerna & ramah di lambung, "
+            "ditambah oligosakarida prebiotik alami dan MCT (rujukan Kemenkes RI, Alodokter, Halodoc). "
+            "Produk ini adalah pangan bernutrisi sebagai bagian pola makan seimbang, bukan obat.",
+        ),
+        _doc(
             "education",
             "Pasteurisasi susu kambing",
             "Pasteurisasi memanaskan susu pada suhu dan waktu tertentu untuk mengurangi mikroba berbahaya. "
             "Pembekuan membantu memperpanjang masa simpan, tetapi tidak menggantikan pasteurisasi.",
-        ),
-        _doc(
-            "nutrition",
-            "Kandungan dan manfaat nutrisi susu kambing (Kemenkes RI, Alodokter, Halodoc)",
-            "Susu kambing pasteurisasi kaya kalsium, fosfor, magnesium, kalium, zat besi, selenium, zinc, serta vitamin A, B, dan D "
-            "yang mendukung kepadatan tulang & gigi, stamina, serta daya tahan tubuh. "
-            "Globula lemaknya lebih kecil dan protein kaseinnya lebih lembut sehingga lebih mudah dicerna & ramah di lambung, "
-            "ditambah oligosakarida sebagai prebiotik alami dan asam lemak rantai sedang (MCT). "
-            "Produk ini adalah pangan bernutrisi sebagai bagian pola makan seimbang, bukan obat.",
         ),
     ]

@@ -36,7 +36,7 @@ class LLMClient:
         self,
         api_key: str | None = None,
         model_name: str | None = None,
-        timeout_seconds: float = 5.0,
+        timeout_seconds: float = 12.0,
     ) -> None:
         self.api_key = (api_key or "").strip()
         self.model_name = model_name or DEFAULT_LLM_MODEL
@@ -61,6 +61,7 @@ class LLMClient:
             "generationConfig": {
                 "temperature": 0.3,
                 "maxOutputTokens": 650,
+                "thinkingConfig": {"thinkingBudget": 0},
             },
         }
 
