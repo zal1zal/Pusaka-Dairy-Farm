@@ -27,19 +27,19 @@ Manual Render releases, exact HTTPS CORS origins, `/api/v1/health` liveness, dum
 **Files:** `frontend/vercel.json`, `frontend/scripts/check-api-origin.mjs`, `frontend/tests/deployment.test.mjs`.
 **Interface:** `NEXT_PUBLIC_API_URL` → Node process status 0 on a clean HTTPS origin, 1 otherwise.
 
-- [ ] Add `node:test` cases with `assert.equal(result.status, 1)` for missing, loopback, HTTP, path, credentials, query, fragment; require 0 for `https://api.example.org`.
-- [ ] Run `node --test tests/deployment.test.mjs` from `frontend/`; verify red.
-- [ ] Add the validator and run it before `npm run build` only in Vercel's build command.
-- [ ] Repeat the tests and run the hosted build with a dummy URL, lint and typecheck. Commit verified files.
+- [x] Add `node:test` cases with `assert.equal(result.status, 1)` for missing, loopback, HTTP, path, credentials, query, fragment; require 0 for `https://api.example.org`.
+- [x] Run `node --test tests/deployment.test.mjs` from `frontend/`; verify red.
+- [x] Add the validator and run it before `npm run build` only in Vercel's build command.
+- [x] Repeat the tests and run the hosted build command locally with a dummy URL, lint and typecheck. Commit verified files.
 
 ### Task 2: Render and handover
 
 **Files:** `render.yaml`, `backend/tests/test_deployment.py`, `backend/requirements-dev.txt`, `docs/deployment.md`, `docs/branch-audit.md`.
 **Interface:** Render Blueprint → production `Settings`, `app.main:app`, platform port.
 
-- [ ] Parse YAML in pytest, assert `service["autoDeployTrigger"] == "off"` and `service["healthCheckPath"] == "/api/v1/health"`; check repository access, port, private inputs, CORS and liveness with dummy settings.
-- [ ] Run `python -m pytest -q tests/test_deployment.py` from `backend/`; expect empty blueprint failure.
-- [ ] Configure a single free Python service, production mode, manual secrets, explicit backend working directory, no automatic migration.
-- [ ] Run `python -m pytest -q` and locally exercise the startup command, liveness and CORS. Validate provider schemas where available.
-- [ ] Document setup order, direct manual migrations, pre-demo warm-up, readiness, catalog, rollback and admin prerequisites. Verify branch overlaps by Git object IDs and document integration checks.
-- [ ] Review the diff, run `git diff --check` and commit only the prepared files.
+- [x] Parse YAML in pytest, assert `service["autoDeployTrigger"] == "off"` and `service["healthCheckPath"] == "/api/v1/health"`; check repository access, port, private inputs, CORS and liveness with dummy settings.
+- [x] Run `python -m pytest -q tests/test_deployment.py` from `backend/`; expect empty blueprint failure.
+- [x] Configure a single free Python service, production mode, manual secrets, explicit backend working directory, no automatic migration.
+- [x] Run `python -m pytest -q` and locally exercise the startup command, liveness and CORS. Validate provider schemas where available.
+- [x] Document setup order, direct manual migrations, pre-demo warm-up, readiness, catalog, rollback and admin prerequisites. Verify branch overlaps by Git object IDs and document integration checks.
+- [x] Review the diff, run `git diff --check` and commit only the prepared files.

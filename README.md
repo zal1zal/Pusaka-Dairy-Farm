@@ -6,6 +6,8 @@ The [homepage](http://localhost:3000) introduces the farm and links to the
 [live catalog](http://localhost:3000/katalog), education, purchasing guide and FAQ.
 Connection checks are at [local status](http://localhost:3000/status).
 See [photo credits and replacement notes](docs/site-assets.md).
+For the capstone demo, see the [Vercel and Render release guide](docs/deployment.md)
+and [teammate branch audit](docs/branch-audit.md).
 Purchases happen on the marketplace. There is no checkout or payment service.
 
 | Directory | Responsibility |
